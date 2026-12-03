@@ -11,18 +11,31 @@ export async function uploadImage(req, res) {
     // Try uploading to Supabase Storage if configured
     if (isSupabaseConfigured() && supabase) {
       try {
-        const fileBuffer = fs.readFileSync(req.file.path);
+        const fileBuffer = req.file.buffer || fs.readFileSync(req.file.path);
         const publicUrl = await uploadImageToSupabase(
           fileBuffer,
           req.file.originalname,
           req.file.mimetype
         );
-        // Clean up temp local file
-        fs.unlink(req.file.path, () => {});
+        // Clean up temp local file when present
+        if (req.file.path) {
+          fs.unlink(req.file.path, () => {});
+        }
         return res.json({ url: publicUrl, storage: 'supabase' });
       } catch (uploadErr) {
-        console.warn('Supabase storage upload failed, keeping local file:', uploadErr.message);
+        console.warn('Supabase storage upload failed:', uploadErr.message);
+        if (process.env.VERCEL) {
+          return res.status(502).json({
+            error: `Supabase Storage upload failed: ${uploadErr.message}`,
+          });
+        }
       }
+    }
+
+    if (process.env.VERCEL || !req.file.filename) {
+      return res.status(500).json({
+        error: 'Supabase Storage is required for uploads in production.',
+      });
     }
 
     // Fallback: Return local upload URL

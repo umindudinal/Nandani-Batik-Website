@@ -24,6 +24,15 @@ app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 // Static file serving for saree images
 app.use('/uploads', express.static(uploadsDir));
 
+// Root API Status Endpoint
+app.get('/', (req, res) => {
+  res.json({
+    status: 'online',
+    service: 'Nandani Batik Backend API',
+    health: '/api/health',
+  });
+});
+
 // API Endpoints
 app.use('/api', systemRoutes);
 app.use('/api/sarees', sareeRoutes);
@@ -31,23 +40,25 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/upload', uploadRoutes);
 
-// Start Server
-const server = app.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(` Nandani Batik Backend API running on port ${PORT}`);
-  console.log(` Health: http://localhost:${PORT}/api/health`);
-  console.log(` Supabase Configured: ${isSupabaseConfigured()}`);
-  console.log(` Mode: ${isSupabaseConfigured() ? 'Supabase' : 'Local JSON Database'}`);
-  console.log(`====================================================`);
-});
+// Start Server locally (Vercel invokes the exported Express app directly)
+if (!process.env.VERCEL) {
+  const server = app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(` Nandani Batik Backend API running on port ${PORT}`);
+    console.log(` Health: http://localhost:${PORT}/api/health`);
+    console.log(` Supabase Configured: ${isSupabaseConfigured()}`);
+    console.log(` Mode: ${isSupabaseConfigured() ? 'Supabase' : 'Local JSON Database'}`);
+    console.log(`====================================================`);
+  });
 
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.error(`\n❌ Error: Port ${PORT} is already in use by another process.`);
-    console.error(`Another terminal or background server is already running on port ${PORT}.\n`);
-  } else {
-    console.error('Server error:', err);
-  }
-});
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`\n❌ Error: Port ${PORT} is already in use by another process.`);
+      console.error(`Another terminal or background server is already running on port ${PORT}.\n`);
+    } else {
+      console.error('Server error:', err);
+    }
+  });
+}
 
 export default app;
