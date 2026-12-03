@@ -104,7 +104,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
             </div>
 
             <p className="text-xs text-stone-400 leading-relaxed max-w-md font-light">
-              Nandani Batik celebrates the timeless elegance of Sri Lankan textile artistry. We craft authentic pure silk, handloom cotton, and ceremonial bridal sarees with hot beeswax, immersion dyes, and dedicated master artisans.
+              Nandani Batik celebrates the timeless elegance of Sri Lankan textile artistry. We craft authentic pure silk, super voile, and handloom cotton batik sarees with hot beeswax, immersion dyes, and dedicated master artisans.
             </p>
 
             {/* Newsletter Subscription */}
@@ -113,7 +113,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                 Atelier Journal & New Arrivals
               </span>
               <p className="text-[11px] text-stone-400 mb-3 font-light">
-                Receive private previews of limited-edition sarees and bespoke bridal releases.
+                Receive private previews of limited-edition sarees and seasonal artisan releases.
               </p>
 
               {subscribed ? (
@@ -186,10 +186,10 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
               </li>
               <li>
                 <button
-                  onClick={() => handlePageClick('bridal')}
+                  onClick={() => handlePageClick('shop', 'all')}
                   className="hover:text-amber-200 transition-colors"
                 >
-                  Bespoke Bridal Sarees
+                  View All Sarees
                 </button>
               </li>
             </ul>
@@ -231,14 +231,6 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                   className="hover:text-amber-200 transition-colors"
                 >
                   Exchange & Return Policy
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handlePageClick('bridal')}
-                  className="hover:text-amber-200 transition-colors"
-                >
-                  Bridal Troupe Orders
                 </button>
               </li>
               <li>

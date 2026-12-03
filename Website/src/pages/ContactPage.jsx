@@ -40,15 +40,6 @@ export default function ContactPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const goToBridal = () => {
-    if (navigateTo) {
-      navigateTo('bridal');
-    } else if (setActivePage) {
-      setActivePage('bridal');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
@@ -97,7 +88,7 @@ export default function ContactPage() {
       lines: [
         'Monday – Saturday: 9:30 AM – 7:00 PM',
         'Sundays & Mercantile Holidays: 10:00 AM – 5:00 PM',
-        'Private after-hours bridal viewings available upon prior reservation.',
+        'Private after-hours showroom viewings available upon prior reservation.',
       ],
     },
     {
@@ -105,7 +96,7 @@ export default function ContactPage() {
       icon: Globe,
       lines: [
         'Express Doorstep Delivery via DHL Express (3–5 business days).',
-        'Serving brides and saree connoisseurs across Australia, UK, USA, Canada, UAE & Europe.',
+        'Serving saree connoisseurs across Australia, UK, USA, Canada, UAE & Europe.',
         'Custom currency invoicing and video inspections available.',
       ],
     },
@@ -134,14 +125,14 @@ export default function ContactPage() {
 
           {/* Lead Paragraph */}
           <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-            Whether you are curating a bespoke bridal trousseau, selecting a signature drape for a cultural ceremony, or arranging international DHL courier dispatch, our atelier team provides dedicated, personalized guidance with traditional Sri Lankan warmth.
+            Whether you are selecting a signature drape for a special ceremony, requesting a custom colorway, or arranging international DHL courier dispatch, our atelier team provides dedicated, personalized guidance with traditional Sri Lankan warmth.
           </p>
 
           {/* Atelier Reassurance Badges */}
           <div className="mt-8 pt-6 border-t border-stone-200/70 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-widest text-stone-500 font-medium">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-stone-700" />
-              Private Bridal Appointments
+              Personal Styling Guidance
             </span>
             <span>•</span>
             <span className="flex items-center gap-1.5">
@@ -319,8 +310,8 @@ export default function ContactPage() {
                       className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     >
                       <option value="General Saree Inquiry">General Saree Inquiry</option>
-                      <option value="Bespoke Bridal / Kandyan Osariya">Bespoke Bridal / Kandyan Osariya</option>
-                      <option value="Bridesmaid Group Coordination">Bridesmaid Troupe Coordination</option>
+                      <option value="Custom Colorway Request">Custom Colorway & Motif Request</option>
+                      <option value="Group or Bulk Orders">Group or Bulk Saree Inquiry</option>
                       <option value="Overseas DHL Shipping">Overseas Courier Shipping (DHL)</option>
                       <option value="Saree Care & Restoration">Saree Care & Preservation</option>
                     </select>
@@ -338,7 +329,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    placeholder="Tell us about the sarees you are interested in, wedding colors, or specific event dates..."
+                    placeholder="Tell us about the sarees you are interested in, preferred colors, or fabric types..."
                     className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none resize-none"
                   />
                 </div>
@@ -420,7 +411,7 @@ export default function ContactPage() {
               Experience the Craftsmanship of Ceylon
             </h3>
             <p className="text-xs text-stone-500 font-light max-w-lg mx-auto pt-1 leading-relaxed">
-              Discover our latest collection of handcrafted pure silk, bridal Kandyan Osariyas, and breathable handloom cotton sarees.
+              Discover our latest collection of handcrafted pure silk, super voile, and breathable handloom cotton batik sarees.
             </p>
           </div>
 
@@ -431,13 +422,6 @@ export default function ContactPage() {
             >
               <span>Explore Saree Collection</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              onClick={goToBridal}
-              className="w-full sm:w-auto border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <span>Bridal & Bespoke Atelier</span>
             </button>
           </div>
         </section>

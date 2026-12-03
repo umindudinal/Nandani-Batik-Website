@@ -3,7 +3,7 @@ import { MessageCircle, ArrowRight } from 'lucide-react';
 
 export default function CustomOrderBanner({ setActivePage }) {
   const whatsappCustomMessage = encodeURIComponent(
-    'Hello Nandani Batik! I would like to consult with your design team about a custom-made batik saree / wedding troupe design.'
+    'Hello Nandani Batik! I would like to consult with your design team about a custom-made batik saree colorway.'
   );
 
   return (
@@ -12,19 +12,19 @@ export default function CustomOrderBanner({ setActivePage }) {
         <div className="bg-[#0b1a30] p-8 sm:p-12 lg:p-16 text-white relative">
           <div className="max-w-3xl space-y-4">
             <span className="text-[11px] font-mono tracking-widest uppercase text-amber-300">
-              Bespoke Studio
+              Atelier Consultation
             </span>
 
             <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-medium text-white leading-tight">
-              Commission a Custom Colorway or Wedding Troupe Saree
+              Commission a Custom Colorway or Signature Batik Saree
             </h2>
 
             <p className="text-amber-200/90 text-sm sm:text-base font-normal">
-              Create bespoke batik sarees tailored exclusively for your wedding or special occasion.
+              Create handcrafted batik sarees tailored exclusively to your preferred colour palette and fabric weave.
             </p>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl pt-1">
-              Whether you wish to coordinate a custom Kandyan Osariya, harmonize bridesmaid saree tones, or commission a bespoke pallu motif for a special gala, our atelier craftsmen work directly with your color swatch.
+              Whether you wish to commission a custom colorway, coordinate matching sarees for a family celebration or group event, or request a bespoke pallu motif, our atelier craftsmen work directly with your vision.
             </p>
 
             <div className="pt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
@@ -40,12 +40,12 @@ export default function CustomOrderBanner({ setActivePage }) {
 
               <button
                 onClick={() => {
-                  setActivePage('bridal');
+                  setActivePage('shop');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 border border-white/25 hover:bg-white/10 text-white font-medium px-6 py-3.5 text-xs uppercase tracking-wider transition-all"
+                className="inline-flex items-center justify-center gap-2 border border-white/25 hover:bg-white/10 text-white font-medium px-6 py-3.5 text-xs uppercase tracking-wider transition-all cursor-pointer"
               >
-                <span>View Bridal Studio</span>
+                <span>Explore Full Collection</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

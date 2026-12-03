@@ -16,7 +16,7 @@ export const faqs = [
     answer: 'Yes, each of our 6-yard sarees includes a generous unstitched 1.0m to 1.25m matching blouse piece, specially detailed with matching hand-batik sleeve and back borders.',
   },
   {
-    question: 'Can I request a custom color or design for weddings & bridesmaid groups?',
-    answer: 'Absolutely! Nandani Batik specializes in bespoke bridal sarees and synchronized bridesmaid sarees tailored to your exact wedding theme and color swatch codes.',
+    question: 'Can I request a custom colorway or special batik design?',
+    answer: 'Yes! You can reach out to our atelier via WhatsApp to inquire about custom colour combinations or specific fabric weaves crafted by our artisans.',
   },
 ];

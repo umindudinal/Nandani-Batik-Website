@@ -7,7 +7,6 @@ import Footer from './components/layout/Footer';
 // Pages
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
-import BridalPage from './pages/BridalPage';
 import AboutPage from './pages/AboutPage';
 import CareGuidePage from './pages/CareGuidePage';
 import ContactPage from './pages/ContactPage';
@@ -45,8 +44,6 @@ function MainApp() {
             setSelectedCategory={setSelectedCategory}
           />
         );
-      case 'bridal':
-        return <BridalPage setActivePage={setActivePage} />;
       case 'about':
         return <AboutPage setActivePage={setActivePage} />;
       case 'care':

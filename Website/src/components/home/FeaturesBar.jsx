@@ -12,8 +12,8 @@ export default function FeaturesBar() {
       description: 'Lustrous mulberry silks and breathable combed cottons dyed in rich, colorfast reactive baths.',
     },
     {
-      title: 'Bespoke Bridal Sarees',
-      description: 'Custom color matching, tailored Osariya drapes, and synchronized bridesmaid collections.',
+      title: 'Colorfast Artisan Dyeing',
+      description: 'Immersion-dyed in temperature-controlled baths to ensure vibrant, lasting shades that resist fading.',
     },
     {
       title: 'Doorstep Islandwide Delivery',

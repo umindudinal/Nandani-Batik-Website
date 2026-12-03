@@ -425,7 +425,7 @@ export default function CustomerProfilePage() {
                 </h3>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Need color customization, bridal draping consultation, or instant updates regarding your package?
+                Need color customization, fabric guidance, or instant updates regarding your package?
               </p>
               <a
                 href={`https://wa.me/94778924115?text=${encodeURIComponent(

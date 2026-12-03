@@ -34,7 +34,7 @@ export default function CareGuidePage() {
 
   const fabrics = {
     silk: {
-      title: 'Pure Mulberry & Bridal Silk Batik',
+      title: 'Pure Mulberry & Artisan Silk Batik',
       description:
         'Pure silk is a natural protein fiber that possesses incomparable drape, natural thermal balance, and a rich, soft sheen. Authentic wax crackles on silk are precious and require gentle, mindful handling.',
       laundering: 'Professional Dry Clean Recommended (or cold water dip with baby shampoo)',
@@ -148,7 +148,7 @@ export default function CareGuidePage() {
       a: 'While our handloom cotton is naturally durable, we strongly recommend gentle hand washing for the first 3 washes. If using a modern washing machine thereafter, always place the saree inside a protective laundry mesh bag, select the "Delicates" or "Hand Wash" cycle in cold water, and use a mild liquid detergent without bleach.',
     },
     {
-      q: 'How do I maintain the crisp, elegant fall of a Kandyan Osariya or pleated pleats?',
+      q: 'How do I maintain the crisp, elegant fall of pleated silk or cotton batik sarees?',
       a: 'After wear, hang the saree on a broad padded hanger in a well-ventilated room for 4 hours to let body heat and moisture dissipate naturally before folding. Press the pleats on the reverse side with a warm iron over a damp pressing cloth. Never iron over safety pins.',
     },
   ];
@@ -272,7 +272,7 @@ export default function CareGuidePage() {
                     : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
-                Pure Silk & Bridal
+                Pure Silk Batik
               </button>
               <button
                 onClick={() => setActiveFabric('cotton')}
@@ -492,7 +492,7 @@ export default function CareGuidePage() {
               Have an Heirloom Nandani Saree Needing Advice?
             </h3>
             <p className="text-xs text-stone-500 font-light max-w-lg mx-auto pt-1 leading-relaxed">
-              If you are uncertain about laundering an older vintage piece, treating a specific stain, or preparing a bridal Osariya for storage, send our master atelier team a photo on WhatsApp.
+              If you are uncertain about laundering an older vintage piece, treating a specific stain, or preparing a pure silk saree for storage, send our master atelier team a photo on WhatsApp.
             </p>
           </div>
 

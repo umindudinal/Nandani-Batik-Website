@@ -29,15 +29,6 @@ export default function AboutPage({ setActivePage }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleBridalNavigation = () => {
-    if (navigateTo) {
-      navigateTo('bridal');
-    } else if (setActivePage) {
-      setActivePage('bridal');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const steps = [
     {
       num: '01',
@@ -187,7 +178,7 @@ export default function AboutPage({ setActivePage }) {
                 The distinctive micro-crackle veins running through our motifs are born from the natural flexing of dried beeswax during cold dyeing. No two sarees can ever be identical; every single piece holds subtle, unrepeatable variations that serve as the fingerprint of its maker.
               </p>
               <p>
-                From bespoke Kandyan Osariyas for brides walking down the poruwa to featherweight handloom cottons for daily grace, our creations carry forward a proud legacy of Sri Lankan cultural identity.
+                From luminous pure silk drapes for special evening occasions to featherweight handloom cottons and voile for everyday grace, our creations carry forward a proud legacy of Sri Lankan cultural identity.
               </p>
             </div>
 
@@ -201,10 +192,10 @@ export default function AboutPage({ setActivePage }) {
               </button>
 
               <button
-                onClick={handleBridalNavigation}
+                onClick={() => handleShopNavigation('silk-batik')}
                 className="border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
               >
-                Bridal & Osariya
+                Silk Batik Collection
               </button>
             </div>
           </div>
@@ -255,25 +246,25 @@ export default function AboutPage({ setActivePage }) {
           </div>
         </section>
 
-        {/* SECTION 3: Visual Editorial Interlude — Bridal Heritage */}
+        {/* SECTION 3: Visual Editorial Interlude — Silk & Ceremonial Heritage */}
         <section className="relative bg-[#0b1a30] text-white overflow-hidden p-8 sm:p-14 border border-stone-800 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7 space-y-4">
               <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-semibold block">
-                Bridal & Ceremonial Legacy
+                Silk & Ceremonial Heritage
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight">
-                Bespoke Bridal Drapes & Kandyan Osariya
+                Pure Mulberry Silk & Signature Batik Drapes
               </h3>
               <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed max-w-xl pt-1">
-                For over a decade, Nandani Batik has hand-crafted bespoke wedding sarees for brides seeking deep cultural authenticity. Each bridal ensemble is custom-dyed to harmonize with traditional Nilame attires, bridal jewelry, and floral themes.
+                For over a decade, Nandani Batik has hand-crafted luminous silk and fine cotton sarees celebrating Sri Lankan cultural artistry. Every signature piece is hand-waxed and immersion-dyed in rich, enduring colourways for unforgettable occasions.
               </p>
               <div className="pt-2">
                 <button
-                  onClick={handleBridalNavigation}
+                  onClick={() => handleShopNavigation('silk-batik')}
                   className="bg-white hover:bg-stone-100 text-[#0b1a30] px-6 py-3 text-xs uppercase tracking-widest font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <span>Explore Bridal Atelier</span>
+                  <span>Explore Silk Collection</span>
                   <ArrowRight className="w-3.5 h-3.5 text-stone-900" />
                 </button>
               </div>
@@ -283,7 +274,7 @@ export default function AboutPage({ setActivePage }) {
               <div className="aspect-4/5 bg-stone-900 overflow-hidden border border-white/20 shadow-lg">
                 <img
                   src={bg_2}
-                  alt="Nandani Batik Bridal Saree"
+                  alt="Nandani Batik Pure Silk Saree"
                   className="w-full h-full object-cover object-top filter brightness-95"
                 />
               </div>

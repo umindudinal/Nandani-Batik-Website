@@ -76,7 +76,7 @@ export const CRAFTING_DURATION_OPTIONS = [
   '4-5 days of multi-bath wax immersion',
   '5-7 days of master heirloom wax batik',
   '1-2 days of artisanal crackle detailing',
-  '7-10 days of bespoke bridal handcraft',
+  '7-10 days of bespoke heirloom handcraft',
 ];
 
 export const PALLU_DETAILS_OPTIONS = [
@@ -752,9 +752,6 @@ export default function SareeModal({
                     <label className="block text-[11px] font-mono text-slate-700 font-bold uppercase tracking-wider">
                       SELECT SAREE COLOUR PALETTE (MULTI-SELECT) <span className="text-rose-500">*</span>
                     </label>
-                    <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">
-                      Look at your saree photos above and click all the colours present in this saree design:
-                    </p>
                   </div>
 
                   {getSelectedColours().length > 0 && (

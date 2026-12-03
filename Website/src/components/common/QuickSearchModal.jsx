@@ -54,7 +54,7 @@ export default function QuickSearchModal() {
         {/* Quick Suggestion Pills */}
         <div className="px-5 py-3 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs text-slate-600 bg-white">
           <span className="font-semibold text-slate-400 shrink-0">Popular:</span>
-          {['Pure Silk', 'Dark Blue', 'Handloom Cotton', 'Bridal', 'Emerald', 'Nil Manel'].map(
+          {['Pure Silk', 'Dark Blue', 'Handloom Cotton', 'Silk Batik', 'Emerald', 'Nil Manel'].map(
             (tag) => (
               <button
                 key={tag}
