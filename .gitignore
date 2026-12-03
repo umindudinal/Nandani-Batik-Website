@@ -47,6 +47,7 @@ build/
 # Backend Runtime Database & Dynamic Uploads
 # ------------------------------------------------------------------------------
 Backend/data/db.json
+Backend/data/sarees_cache.json
 Backend/uploads/*
 !Backend/uploads/sarees/
 !Backend/uploads/.gitkeep

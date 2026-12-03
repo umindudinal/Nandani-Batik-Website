@@ -1,110 +1,134 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { supabase, isSupabaseConfigured, getLocalDb, saveLocalDb } from '../config/db.js';
 import { mapDbSareeToJs, mapJsSareeToDb } from '../utils/mappers.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const CACHE_SNAPSHOT_PATH = path.join(__dirname, '..', 'data', 'sarees_cache.json');
+const CACHE_FRESH_TTL_MS = 5000;
+
+let sareesCache = {
+  data: null,
+  updatedAt: 0,
+};
+
+function readCacheSnapshot() {
+  if (Array.isArray(sareesCache.data)) return sareesCache.data;
+  try {
+    if (fs.existsSync(CACHE_SNAPSHOT_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(CACHE_SNAPSHOT_PATH, 'utf8'));
+      if (Array.isArray(parsed)) {
+        sareesCache.data = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // Ignore disk cache read errors (e.g. serverless)
+  }
+  return null;
+}
+
+function writeCacheSnapshot(list) {
+  if (!Array.isArray(list)) return;
+  sareesCache = { data: list, updatedAt: Date.now() };
+  try {
+    fs.writeFileSync(CACHE_SNAPSHOT_PATH, JSON.stringify(list));
+  } catch {
+    // Ignore disk cache write errors on read-only filesystems
+  }
+}
+
+function upsertCachedSaree(saree) {
+  if (!saree) return;
+  const current = readCacheSnapshot() || [];
+  const next = [saree, ...current.filter((item) => item.id !== saree.id)];
+  writeCacheSnapshot(next);
+}
+
+function removeCachedSaree(id) {
+  const current = readCacheSnapshot();
+  if (!current) return;
+  writeCacheSnapshot(current.filter((item) => item.id !== id));
+}
+
+function applySareeFilters(items, queryParams = {}) {
+  const { category, fabricType, designType, colourType, mainColour, inStock, search } = queryParams;
+  let result = Array.isArray(items) ? [...items] : [];
+
+  if (category && category !== 'all') {
+    result = result.filter((s) => s.category === category || s.fabricType === category);
+  }
+  if (fabricType && fabricType !== 'all') {
+    result = result.filter((s) => s.fabricType === fabricType || s.categoryLabel === fabricType);
+  }
+  if (designType && designType !== 'all') {
+    result = result.filter((s) => s.designType === designType);
+  }
+  if (colourType && colourType !== 'all') {
+    result = result.filter((s) => s.colourType === colourType);
+  }
+  if (mainColour && mainColour !== 'all') {
+    result = result.filter((s) => s.mainColour === mainColour || s.primaryColor === mainColour);
+  }
+  if (inStock !== undefined) {
+    result = result.filter((s) => String(s.inStock) === String(inStock));
+  }
+  if (search) {
+    const s = search.toLowerCase();
+    result = result.filter(
+      (item) =>
+        (item.name && item.name.toLowerCase().includes(s)) ||
+        (item.sinhalaName && item.sinhalaName.toLowerCase().includes(s)) ||
+        (item.fabricType && item.fabricType.toLowerCase().includes(s)) ||
+        (item.designType && item.designType.toLowerCase().includes(s)) ||
+        (item.colourType && item.colourType.toLowerCase().includes(s)) ||
+        (item.mainColour && item.mainColour.toLowerCase().includes(s)) ||
+        (item.fabric && item.fabric.toLowerCase().includes(s))
+    );
+  }
+  return result;
+}
 
 // 1. List All Sarees (with filters)
 export async function getSarees(req, res) {
   try {
-    const { category, fabricType, designType, colourType, mainColour, inStock, search } = req.query;
-
     if (isSupabaseConfigured() && supabase) {
-      let query = supabase.from('sarees').select('*').order('created_at', { ascending: false });
-
-      if (category && category !== 'all') {
-        query = query.or(`category.eq.${category},fabric_type.eq.${category}`);
-      }
-      if (fabricType && fabricType !== 'all') {
-        query = query.eq('fabric_type', fabricType);
-      }
-      if (designType && designType !== 'all') {
-        query = query.eq('design_type', designType);
-      }
-      if (colourType && colourType !== 'all') {
-        query = query.eq('colour_type', colourType);
-      }
-      if (mainColour && mainColour !== 'all') {
-        query = query.or(`main_colour.eq.${mainColour},primary_color.eq.${mainColour}`);
-      }
-      if (inStock !== undefined) {
-        query = query.eq('in_stock', inStock === 'true');
+      // Serve immediately if fetched very recently
+      if (sareesCache.data && Date.now() - sareesCache.updatedAt < CACHE_FRESH_TTL_MS) {
+        res.set('X-Data-Source', 'memory-cache');
+        return res.json(applySareeFilters(sareesCache.data, req.query));
       }
 
-      let { data, error } = await query;
-      if (error && error.message && error.message.includes('schema cache')) {
-        console.warn('Supabase query schema cache notice. Falling back to select * query...');
-        const fallback = await supabase.from('sarees').select('*').order('created_at', { ascending: false });
-        if (!fallback.error) {
-          data = fallback.data;
-          error = null;
+      try {
+        const { data, error } = await supabase
+          .from('sarees')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        const mappedAll = (data || []).map(mapDbSareeToJs);
+        writeCacheSnapshot(mappedAll);
+        res.set('X-Data-Source', 'supabase');
+        return res.json(applySareeFilters(mappedAll, req.query));
+      } catch (supabaseErr) {
+        console.warn('Supabase getSarees failed/timed out, checking cache fallback:', supabaseErr.message);
+        const snapshot = readCacheSnapshot();
+        if (snapshot) {
+          res.set('X-Data-Source', 'stale-cache');
+          return res.json(applySareeFilters(snapshot, req.query));
         }
+        const localFallback = getLocalDb().sarees || [];
+        res.set('X-Data-Source', 'local-fallback');
+        return res.json(applySareeFilters(localFallback, req.query));
       }
-      if (error) throw error;
-
-      let result = (data || []).map(mapDbSareeToJs);
-      if (fabricType && fabricType !== 'all') {
-        result = result.filter((s) => s.fabricType === fabricType || s.categoryLabel === fabricType);
-      }
-      if (designType && designType !== 'all') {
-        result = result.filter((s) => s.designType === designType);
-      }
-      if (colourType && colourType !== 'all') {
-        result = result.filter((s) => s.colourType === colourType);
-      }
-      if (mainColour && mainColour !== 'all') {
-        result = result.filter((s) => s.mainColour === mainColour || s.primaryColor === mainColour);
-      }
-      if (search) {
-        const s = search.toLowerCase();
-        result = result.filter(
-          (item) =>
-            item.name.toLowerCase().includes(s) ||
-            (item.sinhalaName && item.sinhalaName.toLowerCase().includes(s)) ||
-            (item.fabricType && item.fabricType.toLowerCase().includes(s)) ||
-            (item.designType && item.designType.toLowerCase().includes(s)) ||
-            (item.colourType && item.colourType.toLowerCase().includes(s)) ||
-            (item.mainColour && item.mainColour.toLowerCase().includes(s)) ||
-            (item.fabric && item.fabric.toLowerCase().includes(s))
-        );
-      }
-      return res.json(result);
     }
 
     // Local DB fallback
     const db = getLocalDb();
-    let list = db.sarees || [];
-
-    if (category && category !== 'all') {
-      list = list.filter((s) => s.category === category || s.fabricType === category);
-    }
-    if (fabricType && fabricType !== 'all') {
-      list = list.filter((s) => s.fabricType === fabricType);
-    }
-    if (designType && designType !== 'all') {
-      list = list.filter((s) => s.designType === designType);
-    }
-    if (colourType && colourType !== 'all') {
-      list = list.filter((s) => s.colourType === colourType);
-    }
-    if (mainColour && mainColour !== 'all') {
-      list = list.filter((s) => s.mainColour === mainColour || s.primaryColor === mainColour);
-    }
-    if (inStock !== undefined) {
-      list = list.filter((s) => String(s.inStock) === inStock);
-    }
-    if (search) {
-      const s = search.toLowerCase();
-      list = list.filter(
-        (item) =>
-          item.name.toLowerCase().includes(s) ||
-          (item.sinhalaName && item.sinhalaName.toLowerCase().includes(s)) ||
-          (item.fabricType && item.fabricType.toLowerCase().includes(s)) ||
-          (item.designType && item.designType.toLowerCase().includes(s)) ||
-          (item.colourType && item.colourType.toLowerCase().includes(s)) ||
-          (item.mainColour && item.mainColour.toLowerCase().includes(s)) ||
-          (item.fabric && item.fabric.toLowerCase().includes(s))
-      );
-    }
-
-    res.json(list);
+    res.json(applySareeFilters(db.sarees || [], req.query));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -116,9 +140,16 @@ export async function getSareeById(req, res) {
     const { id } = req.params;
 
     if (isSupabaseConfigured() && supabase) {
-      const { data, error } = await supabase.from('sarees').select('*').eq('id', id).single();
-      if (error) return res.status(404).json({ error: 'Saree not found' });
-      return res.json(mapDbSareeToJs(data));
+      try {
+        const { data, error } = await supabase.from('sarees').select('*').eq('id', id).single();
+        if (error) throw error;
+        return res.json(mapDbSareeToJs(data));
+      } catch (supabaseErr) {
+        const snapshot = readCacheSnapshot();
+        const cachedItem = snapshot?.find((s) => s.id === id);
+        if (cachedItem) return res.json(cachedItem);
+        return res.status(404).json({ error: 'Saree not found' });
+      }
     }
 
     const db = getLocalDb();
@@ -163,18 +194,22 @@ export async function createSaree(req, res) {
           delete fallbackPayload.main_colour;
           const retry = await supabase.from('sarees').insert([fallbackPayload]).select().single();
           if (!retry.error) {
-            return res.status(201).json({
+            const mapped = {
               ...mapDbSareeToJs(retry.data),
               fabricType: newSaree.fabricType,
               designType: newSaree.designType,
               colourType: newSaree.colourType,
               mainColour: newSaree.mainColour,
-            });
+            };
+            upsertCachedSaree(mapped);
+            return res.status(201).json(mapped);
           }
         }
         throw error;
       }
-      return res.status(201).json(mapDbSareeToJs(data));
+      const mapped = mapDbSareeToJs(data);
+      upsertCachedSaree(mapped);
+      return res.status(201).json(mapped);
     }
 
     // Local DB
@@ -217,18 +252,22 @@ export async function updateSaree(req, res) {
             .select()
             .single();
           if (!retry.error) {
-            return res.json({
+            const mapped = {
               ...mapDbSareeToJs(retry.data),
               fabricType: body.fabricType,
               designType: body.designType,
               colourType: body.colourType,
               mainColour: body.mainColour,
-            });
+            };
+            upsertCachedSaree(mapped);
+            return res.json(mapped);
           }
         }
         throw error;
       }
-      return res.json(mapDbSareeToJs(data));
+      const mapped = mapDbSareeToJs(data);
+      upsertCachedSaree(mapped);
+      return res.json(mapped);
     }
 
     // Local DB
@@ -273,7 +312,9 @@ export async function toggleSaree(req, res) {
         .select()
         .single();
       if (error) throw error;
-      return res.json(mapDbSareeToJs(data));
+      const mapped = mapDbSareeToJs(data);
+      upsertCachedSaree(mapped);
+      return res.json(mapped);
     }
 
     const db = getLocalDb();
@@ -297,6 +338,7 @@ export async function deleteSaree(req, res) {
     if (isSupabaseConfigured() && supabase) {
       const { error } = await supabase.from('sarees').delete().eq('id', id);
       if (error) throw error;
+      removeCachedSaree(id);
       return res.json({ success: true, message: `Saree ${id} deleted successfully` });
     }
 

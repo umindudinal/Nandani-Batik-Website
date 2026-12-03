@@ -1,15 +1,25 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
+const fetchWithTimeout = async (url, options = {}, timeoutMs = 10000) => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
+
 export const api = {
   // Health & System
   async getHealth() {
-    const res = await fetch(`${API_BASE_URL}/health`);
+    const res = await fetchWithTimeout(`${API_BASE_URL}/health`, {}, 8000);
     if (!res.ok) throw new Error('Failed to fetch health status');
     return res.json();
   },
 
   async getStats() {
-    const res = await fetch(`${API_BASE_URL}/stats`);
+    const res = await fetchWithTimeout(`${API_BASE_URL}/stats`);
     if (!res.ok) throw new Error('Failed to fetch stats');
     return res.json();
   },
@@ -30,7 +40,7 @@ export const api = {
     if (params.inStock !== undefined && params.inStock !== 'all') query.append('inStock', params.inStock);
     if (params.search) query.append('search', params.search);
 
-    const res = await fetch(`${API_BASE_URL}/sarees?${query.toString()}`);
+    const res = await fetchWithTimeout(`${API_BASE_URL}/sarees?${query.toString()}`);
     if (!res.ok) throw new Error('Failed to fetch sarees');
     return res.json();
   },
@@ -106,7 +116,7 @@ export const api = {
     const query = new URLSearchParams();
     if (params.status && params.status !== 'all') query.append('status', params.status);
 
-    const res = await fetch(`${API_BASE_URL}/orders?${query.toString()}`);
+    const res = await fetchWithTimeout(`${API_BASE_URL}/orders?${query.toString()}`);
     if (!res.ok) throw new Error('Failed to fetch orders');
     return res.json();
   },
@@ -131,7 +141,7 @@ export const api = {
 
   // Customers
   async getCustomers() {
-    const res = await fetch(`${API_BASE_URL}/customers`);
+    const res = await fetchWithTimeout(`${API_BASE_URL}/customers`);
     if (!res.ok) throw new Error('Failed to fetch customers');
     return res.json();
   },

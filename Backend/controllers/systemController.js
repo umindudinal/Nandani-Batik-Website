@@ -1,11 +1,6 @@
 import { supabase, isSupabaseConfigured, getLocalDb } from '../config/db.js';
 import { initialSarees } from '../data/initialData.js';
-import {
-  mapDbSareeToJs,
-  mapDbOrderToJs,
-  mapDbCustomerToJs,
-  mapJsSareeToDb,
-} from '../utils/mappers.js';
+import { mapJsSareeToDb } from '../utils/mappers.js';
 
 // 1. Health & Connection Status
 export async function getHealth(req, res) {
@@ -44,20 +39,29 @@ export async function getStats(req, res) {
   try {
     let sarees = [];
     let orders = [];
-    let customers = [];
+    let totalCustomers = 0;
 
     if (isSupabaseConfigured() && supabase) {
-      const { data: sData } = await supabase.from('sarees').select('*');
-      const { data: oData } = await supabase.from('orders').select('*');
-      const { data: cData } = await supabase.from('customers').select('*');
-      sarees = (sData || []).map(mapDbSareeToJs);
-      orders = (oData || []).map(mapDbOrderToJs);
-      customers = (cData || []).map(mapDbCustomerToJs);
+      const [sareesRes, ordersRes, customersRes] = await Promise.all([
+        supabase.from('sarees').select('in_stock, is_bestseller'),
+        supabase.from('orders').select('status, grand_total'),
+        supabase.from('customers').select('id', { count: 'exact', head: true }),
+      ]);
+
+      sarees = (sareesRes.data || []).map((s) => ({
+        inStock: Boolean(s.in_stock ?? true),
+        isBestseller: Boolean(s.is_bestseller ?? false),
+      }));
+      orders = (ordersRes.data || []).map((o) => ({
+        status: o.status || 'pending',
+        grandTotal: Number(o.grand_total || 0),
+      }));
+      totalCustomers = customersRes.count ?? 0;
     } else {
       const db = getLocalDb();
       sarees = db.sarees || [];
       orders = db.orders || [];
-      customers = db.customers || [];
+      totalCustomers = (db.customers || []).length;
     }
 
     const totalSarees = sarees.length;
@@ -69,7 +73,6 @@ export async function getStats(req, res) {
     const pendingOrders = orders.filter((o) => o.status === 'pending').length;
     const processingOrders = orders.filter((o) => o.status === 'processing').length;
     const completedOrders = orders.filter((o) => o.status === 'delivered').length;
-    const totalCustomers = customers.length;
     const totalRevenue = orders.reduce((sum, o) => {
       if (o.status !== 'cancelled') {
         return sum + Number(o.grandTotal || 0);

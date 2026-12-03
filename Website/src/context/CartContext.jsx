@@ -6,9 +6,25 @@ const CartContext = createContext();
 export const MAX_ITEM_QUANTITY = 3;
 
 export const CartProvider = ({ children }) => {
-  const [sarees, setSarees] = useState([]);
+  const [sarees, setSarees] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nandani_sarees_cache');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [categories, setCategories] = useState(staticCategories);
-  const [isSareesLoading, setIsSareesLoading] = useState(true);
+  const [isSareesLoading, setIsSareesLoading] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nandani_sarees_cache');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return !(Array.isArray(parsed) && parsed.length > 0);
+    } catch {
+      return true;
+    }
+  });
 
   const [cart, setCart] = useState(() => {
     try {
@@ -255,20 +271,28 @@ export const CartProvider = ({ children }) => {
   // Fetch sarees dynamically from backend (Supabase or Local DB)
   // Silent background refresh prevents UI flickering or loader flashing
   const refreshSarees = async (isInitial = false) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
     try {
-      if (isInitial) {
+      if (isInitial && sarees.length === 0) {
         setIsSareesLoading(true);
       }
-      const res = await fetch(`${API_BASE_URL}/sarees`);
+      const res = await fetch(`${API_BASE_URL}/sarees`, { signal: controller.signal });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
           setSarees((prev) => (areDataEqual(prev, data) ? prev : data));
+          try {
+            localStorage.setItem('nandani_sarees_cache', JSON.stringify(data));
+          } catch {
+            // Ignore localStorage quota errors
+          }
         }
       }
     } catch (err) {
       console.debug('Backend offline or unreachable:', err);
     } finally {
+      clearTimeout(timeoutId);
       if (isInitial) {
         setIsSareesLoading(false);
       }

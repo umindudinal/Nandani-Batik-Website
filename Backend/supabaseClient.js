@@ -15,9 +15,34 @@ export const isSupabaseConfigured = () => {
   );
 };
 
+const SUPABASE_TIMEOUT_MS = Number(process.env.SUPABASE_TIMEOUT_MS) || 7000;
+
+const fetchWithTimeout = async (url, options = {}) => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(new Error('Supabase request timed out')), SUPABASE_TIMEOUT_MS);
+
+  if (options.signal) {
+    if (options.signal.aborted) {
+      controller.abort(options.signal.reason);
+    } else {
+      options.signal.addEventListener('abort', () => controller.abort(options.signal.reason), { once: true });
+    }
+  }
+
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
+
 export const supabase = isSupabaseConfigured()
   ? createClient(supabaseUrl, supabaseKey, {
       auth: { persistSession: false },
+      global: { fetch: fetchWithTimeout },
     })
   : null;
 

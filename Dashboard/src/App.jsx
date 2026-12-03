@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Overview from './components/Overview';
@@ -68,25 +68,38 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
-  const [sarees, setSarees] = useState([]);
-  const [orders, setOrders] = useState([]);
-  const [customers, setCustomers] = useState([]);
-  const [stats, setStats] = useState(null);
+  const readInitialDashboardCache = () => {
+    try {
+      const saved = localStorage.getItem('nandani_dashboard_cache');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  };
+  const [initialCache] = useState(readInitialDashboardCache);
+
+  const [sarees, setSarees] = useState(() => (Array.isArray(initialCache?.sarees) ? initialCache.sarees : []));
+  const [orders, setOrders] = useState(() => (Array.isArray(initialCache?.orders) ? initialCache.orders : []));
+  const [customers, setCustomers] = useState(() => (Array.isArray(initialCache?.customers) ? initialCache.customers : []));
+  const [stats, setStats] = useState(() => initialCache?.stats || null);
   const [systemHealth, setSystemHealth] = useState(null);
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !(Array.isArray(initialCache?.sarees) && initialCache.sarees.length > 0));
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSaree, setEditingSaree] = useState(null);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
+  const isFetchingRef = useRef(false);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
   };
 
   const loadAllData = useCallback(async (isSilent = false) => {
+    if (isSilent && isFetchingRef.current) return;
+    isFetchingRef.current = true;
     if (!isSilent) setIsRefreshing(true);
     try {
       const [sareesRes, ordersRes, statsRes, healthRes, customersRes] =
@@ -98,15 +111,48 @@ export default function App() {
           api.getCustomers(),
         ]);
 
-      if (sareesRes.status === 'fulfilled') setSarees(sareesRes.value);
-      if (ordersRes.status === 'fulfilled') setOrders(ordersRes.value);
-      if (statsRes.status === 'fulfilled') setStats(statsRes.value);
+      let nextSarees;
+      let nextOrders;
+      let nextStats;
+      let nextCustomers;
+
+      if (sareesRes.status === 'fulfilled') {
+        nextSarees = sareesRes.value;
+        setSarees(sareesRes.value);
+      }
+      if (ordersRes.status === 'fulfilled') {
+        nextOrders = ordersRes.value;
+        setOrders(ordersRes.value);
+      }
+      if (statsRes.status === 'fulfilled') {
+        nextStats = statsRes.value;
+        setStats(statsRes.value);
+      }
       if (healthRes.status === 'fulfilled') setSystemHealth(healthRes.value);
-      if (customersRes.status === 'fulfilled') setCustomers(customersRes.value);
+      if (customersRes.status === 'fulfilled') {
+        nextCustomers = customersRes.value;
+        setCustomers(customersRes.value);
+      }
+
+      try {
+        const prev = JSON.parse(localStorage.getItem('nandani_dashboard_cache') || '{}');
+        localStorage.setItem(
+          'nandani_dashboard_cache',
+          JSON.stringify({
+            sarees: nextSarees ?? prev.sarees ?? [],
+            orders: nextOrders ?? prev.orders ?? [],
+            stats: nextStats ?? prev.stats ?? null,
+            customers: nextCustomers ?? prev.customers ?? [],
+          })
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
     } catch (err) {
       console.error('Failed to load dashboard data:', err);
       showToast('Could not reach backend server. Please make sure Backend is running.', 'error');
     } finally {
+      isFetchingRef.current = false;
       setIsLoading(false);
       setIsRefreshing(false);
     }
@@ -116,10 +162,10 @@ export default function App() {
     if (!isAuthenticated) return;
 
     loadAllData(false);
-    // Auto-poll updates every 4 seconds so database changes show up immediately
+    // Auto-poll updates every 12 seconds without overlapping slow requests
     const interval = setInterval(() => {
       loadAllData(true);
-    }, 4000);
+    }, 12000);
 
     // Instant refresh when user switches tabs or focuses the dashboard window
     const handleFocus = () => {
