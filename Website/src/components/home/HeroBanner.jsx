@@ -54,7 +54,7 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
   };
 
   return (
-    <div className="relative bg-[#0b1a30] text-white overflow-hidden min-h-[500px] sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] flex items-center">
+    <div className="relative bg-[#0b1a30] text-white overflow-hidden min-h-125 sm:min-h-145 md:min-h-160 lg:min-h-175 flex items-center">
       {/* Background Images */}
       {slides.map((item, index) => (
         <div
@@ -74,8 +74,8 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
 
       {/* Atmospheric Overlays */}
       <div className="absolute inset-0 bg-[#0b1a30]/55 sm:bg-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0b1a30] via-[#0b1a30]/80 via-50% to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1a30]/90 via-transparent via-25% to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-r from-[#0b1a30] via-[#0b1a30]/80 via-50% to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-t from-[#0b1a30]/90 via-transparent via-25% to-transparent pointer-events-none" />
 
       {/* Hero Content */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:py-16 md:py-24 z-10 w-full">

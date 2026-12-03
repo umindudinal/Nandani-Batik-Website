@@ -208,7 +208,7 @@ export default function CheckoutModal() {
                 </div>
                 <div className="text-[11px] text-slate-500 flex justify-between">
                   <span>Delivery to:</span>
-                  <span className="text-slate-700 font-medium truncate max-w-[180px]">
+                  <span className="text-slate-700 font-medium truncate max-w-45">
                     {formData.city}, {formData.district}
                   </span>
                 </div>
@@ -241,7 +241,7 @@ export default function CheckoutModal() {
                 </a>
                 <button
                   onClick={handleClose}
-                  className="w-full bg-[#0b1a30] hover:bg-[#162d52] text-white py-2.5 rounded-xl text-xs font-bold transition-all"
+                  className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white py-2.5 rounded-xl text-xs font-bold transition-all"
                 >
                   Continue Shopping
                 </button>
@@ -285,7 +285,7 @@ export default function CheckoutModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, fullName: e.target.value })
                       }
-                      className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:border-[#0b1a30] focus:outline-none"
+                      className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -300,7 +300,7 @@ export default function CheckoutModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:border-[#0b1a30] focus:outline-none"
+                      className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -325,7 +325,7 @@ export default function CheckoutModal() {
                       onChange={(e) =>
                         setFormData({ ...formData, address: e.target.value })
                       }
-                      className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:border-[#0b1a30] focus:outline-none"
+                      className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -338,7 +338,7 @@ export default function CheckoutModal() {
                         onChange={(e) =>
                           setFormData({ ...formData, district: e.target.value })
                         }
-                        className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:border-[#0b1a30] focus:outline-none bg-white"
+                        className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none bg-white"
                       >
                         {districts.map((d) => (
                           <option key={d} value={d}>
@@ -359,7 +359,7 @@ export default function CheckoutModal() {
                         onChange={(e) =>
                           setFormData({ ...formData, city: e.target.value })
                         }
-                        className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:border-[#0b1a30] focus:outline-none"
+                        className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -472,7 +472,7 @@ export default function CheckoutModal() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full bg-[#0b1a30] hover:bg-[#162d52] text-white py-3.5 rounded-2xl text-sm font-bold tracking-wide shadow-lg hover:shadow-xl transition-all"
+                  className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white py-3.5 rounded-2xl text-sm font-bold tracking-wide shadow-lg hover:shadow-xl transition-all"
                 >
                   Confirm & Place Order (Rs. {cartGrandTotal.toLocaleString()})
                 </button>

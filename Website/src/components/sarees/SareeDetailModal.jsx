@@ -59,7 +59,7 @@ export default function SareeDetailModal() {
         {/* Left: Image Gallery */}
         <div className="md:w-1/2 p-4 sm:p-6 bg-slate-50 flex flex-col justify-between overflow-y-auto">
           {/* Main Display Image */}
-          <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-white shadow-inner mb-3">
+          <div className="relative aspect-3/4 w-full rounded-2xl overflow-hidden bg-white shadow-inner mb-3">
             <img
               src={
                 (images[activeImageIndex] && images[activeImageIndex].trim()) ||
@@ -237,7 +237,7 @@ export default function SareeDetailModal() {
                   addToCart(saree, quantity);
                   handleClose();
                 }}
-                className="w-full bg-[#0b1a30] hover:bg-[#162d52] text-white py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+                className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
               >
                 <ShoppingBag className="w-4 h-4 text-amber-300" />
                 <span>Add to Bag</span>

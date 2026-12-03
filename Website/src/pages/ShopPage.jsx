@@ -213,7 +213,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               placeholder="Search by name, motif, fabric, colour..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-stone-200 pl-10 pr-9 py-2 text-xs focus:outline-none focus:border-stone-800 transition-colors"
+              className="w-full bg-white border border-stone-200 pl-10 pr-9 py-2 text-xs focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button

@@ -415,7 +415,7 @@ export default function CustomerProfilePage() {
             </div>
 
             {/* Atelier Concierge & WhatsApp Assistance */}
-            <div className="bg-[#faf8f5] border border-[#ede7df] p-5 sm:p-6 space-y-3">
+            <div className="bg-brand-cream border border-[#ede7df] p-5 sm:p-6 space-y-3">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono tracking-wider uppercase text-stone-500 font-semibold block">
                   Artisan Support
@@ -651,7 +651,7 @@ export default function CustomerProfilePage() {
                         name="fullName"
                         value={formData.fullName}
                         onChange={handleProfileChange}
-                        className="w-full h-11 px-4 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
+                        className="w-full h-11 px-4 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
                       />
                     </div>
 
@@ -666,7 +666,7 @@ export default function CustomerProfilePage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleProfileChange}
-                        className="w-full h-11 px-4 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
+                        className="w-full h-11 px-4 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
                       />
                     </div>
 
@@ -680,7 +680,7 @@ export default function CustomerProfilePage() {
                         name="whatsapp"
                         value={formData.whatsapp}
                         onChange={handleProfileChange}
-                        className="w-full h-11 px-4 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
+                        className="w-full h-11 px-4 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
                       />
                     </div>
 
@@ -694,7 +694,7 @@ export default function CustomerProfilePage() {
                         name="email"
                         value={formData.email}
                         onChange={handleProfileChange}
-                        className="w-full h-11 px-4 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
+                        className="w-full h-11 px-4 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
                       />
                     </div>
 
@@ -710,7 +710,7 @@ export default function CustomerProfilePage() {
                         value={formData.address}
                         onChange={handleProfileChange}
                         placeholder="House No, Road / Street"
-                        className="w-full h-11 px-4 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
+                        className="w-full h-11 px-4 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
                       />
                     </div>
 
@@ -724,7 +724,7 @@ export default function CustomerProfilePage() {
                           name="district"
                           value={formData.district}
                           onChange={handleProfileChange}
-                          className="w-full h-11 px-4 pr-10 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none appearance-none cursor-pointer transition-all"
+                          className="w-full h-11 px-4 pr-10 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none appearance-none cursor-pointer transition-all"
                         >
                           {districts.map((d) => (
                             <option key={d} value={d}>
@@ -747,7 +747,7 @@ export default function CustomerProfilePage() {
                         value={formData.city}
                         onChange={handleProfileChange}
                         placeholder="e.g. Maharagama"
-                        className="w-full h-11 px-4 bg-[#f8f9fa] focus:bg-white border border-stone-200 focus:border-stone-900 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
+                        className="w-full h-11 px-4 bg-[#f8f9fa] border border-stone-200 focus:ring-1 focus:ring-stone-900/15 text-stone-900 text-xs focus:outline-none transition-all"
                       />
                     </div>
                   </div>

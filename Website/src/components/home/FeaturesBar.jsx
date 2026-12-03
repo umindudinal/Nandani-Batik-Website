@@ -22,7 +22,7 @@ export default function FeaturesBar() {
   ];
 
   return (
-    <section className="bg-[#faf8f5] border-y border-stone-200/80 py-8 sm:py-12">
+    <section className="bg-brand-cream border-y border-stone-200/80 py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 sm:gap-8 lg:gap-12 divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80">
           {features.map((f, i) => (

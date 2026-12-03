@@ -1159,7 +1159,6 @@ export default function SareeModal({
                         onChange={(e) => setFormData((prev) => ({ ...prev, palluDetails: e.target.value }))}
                         className="w-full text-xs p-2 bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-400"
                       />
-                      <p className="text-[10px] text-slate-400">Enter custom pallu motif or artwork description.</p>
                     </div>
                   )}
                 </div>

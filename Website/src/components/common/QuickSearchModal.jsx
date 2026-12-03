@@ -33,7 +33,7 @@ export default function QuickSearchModal() {
             placeholder="Search sarees by name, fabric (silk, cotton), color (blue, red)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 placeholder-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 focus:outline-none"
           />
           {query && (
             <button
