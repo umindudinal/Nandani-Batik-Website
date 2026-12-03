@@ -47,9 +47,9 @@ export default function BridalPage({ setActivePage }) {
   const handleConsultation = (e) => {
     e.preventDefault();
     const typeLabels = {
-      'kandyan-osariya': 'Traditional Kandyan Osariya (උඩරට මංගල ඔසරිය)',
-      'reception-saree': 'Going-Away / Reception Drape (දෙවන ගමන සාරිය)',
-      'bridesmaid-troupe': 'Synchronized Bridesmaid Troupe (දෙවෙනි මනමාලියන්)',
+      'kandyan-osariya': 'Traditional Kandyan Osariya',
+      'reception-saree': 'Going-Away / Reception Drape',
+      'bridesmaid-troupe': 'Synchronized Bridesmaid Troupe',
       'full-bridal-package': 'Full Bridal Ensemble (Bride + Bridesmaids)',
     };
 
@@ -69,16 +69,14 @@ export default function BridalPage({ setActivePage }) {
   const silhouettes = [
     {
       title: 'The Royal Kandyan Osariya',
-      sinhalaTitle: 'රාජකීය උඩරට මංගල ඔසරිය',
       description:
-        'Crafted with the traditional scalloped frill (නෙරිය), majestic worked pallu (පොට), and ornamental borders engineered to frame traditional 7-malaya necklaces and padakkam jewelry with flawless balance.',
+        'Crafted with the traditional scalloped frill (neriya), majestic worked pallu (pota), and ornamental borders engineered to frame traditional 7-malaya necklaces and padakkam jewelry with flawless balance.',
       fabrics: 'Pure Mulberry Silk & Heavy Raw Silk',
       leadTime: '4 to 6 Weeks',
       highlight: 'Tailored for Traditional Poruwa Ceremonies',
     },
     {
       title: 'Modern Reception & Going-Away',
-      sinhalaTitle: 'දෙවන ගමන සහ රිසෙප්ෂන් සාරි',
       description:
         'Fluid, luminous drapes featuring rich jewel tones (Maroon, Emerald, Champagne, Royal Sapphire) and signature crackle wax veining for the evening celebration and homecoming reception.',
       fabrics: 'Pure Silk Georgette & Tussar Silk',
@@ -87,7 +85,6 @@ export default function BridalPage({ setActivePage }) {
     },
     {
       title: 'Synchronized Bridesmaid Troupes',
-      sinhalaTitle: 'දෙවෙනි මනමාලියන්ගේ සාරි කට්ටල',
       description:
         'Custom-dyed in synchronized single-lot dye vats to ensure 100% color harmony across all 4, 6, or 8 sarees. Delivered with matching unstitched blouse fabric for each retinue member.',
       fabrics: 'Pure Ceylon Handloom Cotton or Soft Silk Blend',
@@ -100,35 +97,30 @@ export default function BridalPage({ setActivePage }) {
     {
       num: '01',
       title: 'Palette & Moodboard Exchange',
-      sinhala: 'මූලික සාකච්ඡාව හා වර්ණ තේරීම',
       description:
         'Share your wedding date, Nilame attire colors, invitation palette, or floral arrangements with our chief atelier stylist.',
     },
     {
       num: '02',
       title: 'Textile & Weight Selection',
-      sinhala: 'සේද හෝ කපු රෙදි තෝරාගැනීම',
       description:
         'Select between pure Mulberry silk, raw silk, Tussar, or fine Ceylon handloom cotton depending on your desired drape and ceremony setting.',
     },
     {
       num: '03',
       title: 'Custom Swatch & Motif Approval',
-      sinhala: 'වර්ණ සාම්පල අනුමත කරගැනීම',
       description:
         'We prepare physical or high-definition video color swatches dyed with fiber-reactive pigments for your personal sign-off before full waxing begins.',
     },
     {
       num: '04',
       title: '14 to 21 Days of Artisan Immersion',
-      sinhala: 'අතින් ඉටි ඇඳීම හා සායම් ස්නානය',
       description:
         'Our master women artisans draw every motif freehand with molten beeswax and immerse the fabric through multiple temperature-controlled dye baths.',
     },
     {
       num: '05',
       title: 'Atelier Inspection & Gift Box Delivery',
-      sinhala: 'අවසන් නිමාව හා සුරක්ෂිතව බෙදාහැරීම',
       description:
         'Delicately steamed, folded in breathable muslin inside signature Nandani keepsake gift boxes, and delivered safely to your doorstep islandwide or worldwide.',
     },
@@ -146,10 +138,6 @@ export default function BridalPage({ setActivePage }) {
               <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
                 <span>Nandani Bridal Atelier • Bespoke Commissions</span>
-                <span className="hidden sm:inline">•</span>
-                <span className="hidden sm:inline font-serif italic capitalize">
-                  මංගල බතික් ඔසරි හා සාරි
-                </span>
               </div>
 
               {/* Grand Title */}
@@ -157,9 +145,9 @@ export default function BridalPage({ setActivePage }) {
                 Bespoke Bridal & Kandyan Osariya
               </h1>
 
-              {/* Sinhala Subtitle */}
+              {/* Subtitle */}
               <p className="font-serif italic text-base sm:text-lg text-amber-900/85">
-                ඔබේ සිහින මංගල දිනය රාජකීය ලාංකික බතික් කලාවෙන් සරසා ගන්න
+                Adorn your dream wedding day with royal Sri Lankan batik artistry
               </p>
 
               {/* Lead Paragraph */}
@@ -236,7 +224,7 @@ export default function BridalPage({ setActivePage }) {
               The Three Bridal Traditions
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              ඔබේ මංගල උත්සවයේ එක් එක් අවස්ථාව සඳහා විශේෂිත වූ නිර්මාණ
+              Curated designs crafted for every moment of your celebration
             </p>
           </div>
 
@@ -255,9 +243,6 @@ export default function BridalPage({ setActivePage }) {
                     <h3 className="font-serif text-lg text-stone-900 font-medium">
                       {item.title}
                     </h3>
-                    <p className="font-serif italic text-xs text-amber-900/80 mt-0.5">
-                      {item.sinhalaTitle}
-                    </p>
                   </div>
 
                   <p className="text-xs text-stone-600 font-light leading-relaxed">
@@ -292,7 +277,7 @@ export default function BridalPage({ setActivePage }) {
                   Signature Bridal & Ceremonial Drapes
                 </h2>
                 <p className="text-xs text-stone-500 font-light mt-1">
-                  ස්වභාවික මල්බෙරි සිල්ක් සහ ටසර් සිල්ක් මත නිමවූ විශිෂ්ටතම සාරි
+                  Handcrafted on pure mulberry silk and tussar silk
                 </p>
               </div>
 
@@ -323,7 +308,7 @@ export default function BridalPage({ setActivePage }) {
               The Bespoke Bridal Journey
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              ඔබේ මංගල සාරිය සැලසුම් කිරීමේ සිට සුරැකිව ලැබීම දක්වා පියවර පහ
+              Five refined steps from initial design consultation to safe delivery
             </p>
           </div>
 
@@ -340,9 +325,6 @@ export default function BridalPage({ setActivePage }) {
                   <h4 className="font-serif text-sm text-stone-900 font-medium leading-snug">
                     {step.title}
                   </h4>
-                  <p className="font-serif italic text-[11px] text-amber-900/80 mt-0.5">
-                    {step.sinhala}
-                  </p>
                 </div>
                 <p className="text-[11px] text-stone-600 font-light leading-relaxed pt-2 border-t border-stone-100">
                   {step.description}
@@ -365,9 +347,6 @@ export default function BridalPage({ setActivePage }) {
                   <h3 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
                     Book an Atelier Consultation
                   </h3>
-                  <p className="font-serif italic text-xs sm:text-sm text-amber-900/80 mt-1">
-                    අපගේ ප්‍රධාන නිර්මාණ ශිල්පීන් සමඟ සාකච්ඡා කර ඇණවුම් කරන්න
-                  </p>
                 </div>
 
                 <p className="text-xs text-stone-600 font-light leading-relaxed">
@@ -427,9 +406,9 @@ export default function BridalPage({ setActivePage }) {
                       onChange={(e) => setTroupeType(e.target.value)}
                       className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     >
-                      <option value="kandyan-osariya">Traditional Kandyan Osariya (උඩරට ඔසරිය)</option>
-                      <option value="reception-saree">Reception / Going-Away Drape (දෙවන ගමන)</option>
-                      <option value="bridesmaid-troupe">Synchronized Bridesmaid Troupe (දෙවෙනි මනමාලියන්)</option>
+                      <option value="kandyan-osariya">Traditional Kandyan Osariya</option>
+                      <option value="reception-saree">Reception / Going-Away Drape</option>
+                      <option value="bridesmaid-troupe">Synchronized Bridesmaid Troupe</option>
                       <option value="full-bridal-package">Complete Bridal Ensemble (Bride + Troupe)</option>
                     </select>
                   </div>
@@ -519,7 +498,7 @@ export default function BridalPage({ setActivePage }) {
 
           <blockquote className="space-y-3 max-w-xl mx-auto">
             <p className="font-serif italic text-base sm:text-lg text-stone-900 leading-relaxed">
-              "අපගේ මංගල දිනයේ සියලු දෙනාගේම නෙත් සිත් ඇදගත් සුන්දරම මතකය වූයේ නන්දනී බතික් වෙතින් අපටම අනන්‍යව සායම් ගන්වා නිර්මාණය කර දුන් මෙම සුවිශේෂී ඔසරියයි."
+              "The most unforgettable highlight of our wedding day was the bespoke batik Osariya custom-dyed and handcrafted exclusively for us by Nandani Batik."
             </p>
             <cite className="block text-xs uppercase tracking-[0.2em] text-stone-500 font-medium not-italic">
               — Dilini & Chathura • Colombo, Sri Lanka

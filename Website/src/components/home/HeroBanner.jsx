@@ -9,7 +9,6 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
   const slides = [
     {
       title: 'Handcrafted Batik Sarees of Ceylon',
-      sinhalaTitle: 'පරපුරක අභිමානය රැඳි නන්දනී බතික් සාරි',
       subtitle: 'Drawn with molten beeswax on pure mulberry silk and Ceylon handloom cotton. Hand-dyed in small artisan batches in Sri Lanka.',
       ctaText: 'Explore Collection',
       ctaPage: 'shop',
@@ -19,7 +18,6 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
     },
     {
       title: 'Bespoke Bridal & Kandyan Osariya',
-      sinhalaTitle: 'ඔබේ මංගල දිනයට අනන්‍ය බතික් මෝස්තර',
       subtitle: 'Custom-dyed bridal drapes, traditional Osariya, and bridesmaid saree sets created in harmony with your wedding palette.',
       ctaText: 'Bridal Collection',
       ctaPage: 'bridal',
@@ -29,7 +27,6 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
     },
     {
       title: 'Pure Cotton Batik Drapes',
-      sinhalaTitle: 'කාර්යාලීය සහ එදිනෙදා විලාසිතා සඳහා කපු සාරි',
       subtitle: 'Featherlight, breathable natural cotton woven on traditional looms with signature crackle wax veining for tropical comfort.',
       ctaText: 'Shop Cotton Batik',
       ctaPage: 'shop',
@@ -98,14 +95,9 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
                 </div>
 
                 {/* Main Heading */}
-                <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-[1.1] mb-2">
+                <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-[1.1] mb-4">
                   {item.title}
                 </h1>
-
-                {/* Sinhala Sub-heading */}
-                <p className="text-amber-200/80 font-normal text-sm sm:text-base mb-4">
-                  {item.sinhalaTitle}
-                </p>
 
                 {/* Subtitle */}
                 <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed mb-8 max-w-lg">

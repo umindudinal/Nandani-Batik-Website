@@ -5,22 +5,18 @@ export default function FeaturesBar() {
   const features = [
     {
       title: 'Handcrafted Wax Batik',
-      sinhala: '100% අතින් නිමවූ බතික් කලාව',
       description: 'Drawn with molten beeswax and canting pens by master Sri Lankan artisans. Zero digital prints.',
     },
     {
       title: 'Pure Silk & Ceylon Handloom',
-      sinhala: 'ස්වභාවික උසස්ම රෙදිපිළි',
       description: 'Lustrous mulberry silks and breathable combed cottons dyed in rich, colorfast reactive baths.',
     },
     {
       title: 'Bespoke Bridal Sarees',
-      sinhala: 'අභිරුචි මංගල නිර්මාණ',
       description: 'Custom color matching, tailored Osariya drapes, and synchronized bridesmaid collections.',
     },
     {
       title: 'Doorstep Islandwide Delivery',
-      sinhala: 'දිවයින පුරා බෙදාහැරීම',
       description: 'Fast, secure parcel dispatch with Cash on Delivery (COD) available across all 25 districts.',
     },
   ];
@@ -37,12 +33,9 @@ export default function FeaturesBar() {
               <div className="text-[10px] font-mono tracking-widest text-amber-700 uppercase mb-1">
                 0{i + 1}
               </div>
-              <h4 className="font-serif text-base font-semibold text-stone-900 leading-snug">
+              <h4 className="font-serif text-base font-semibold text-stone-900 leading-snug mb-2">
                 {f.title}
               </h4>
-              <p className="text-xs text-amber-800/90 font-medium mt-0.5 mb-2">
-                {f.sinhala}
-              </p>
               <p className="text-xs text-stone-600 leading-relaxed">
                 {f.description}
               </p>

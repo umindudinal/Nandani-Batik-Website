@@ -120,13 +120,6 @@ export default function SareeCard({ saree }) {
           {saree.name}
         </h3>
 
-        {/* Sinhala Name */}
-        {saree.sinhalaName && (
-          <p className="text-xs text-stone-500 line-clamp-1 font-normal">
-            {saree.sinhalaName}
-          </p>
-        )}
-
         {/* Price & Color */}
         <div className="flex items-center justify-between pt-1">
           <div className="flex items-baseline gap-2">

@@ -42,28 +42,24 @@ export default function AboutPage({ setActivePage }) {
     {
       num: '01',
       title: 'Molten Wax & The Canting Pen',
-      sinhala: 'උණු කළ මී ඉටි හා කැන්ටින් උපකරණයෙන් සිත්තම් කිරීම',
       body: 'Our master illustrators draw freehand on raw mulberry silk using hot beeswax and paraffin. Flowing from brass canting pens, the molten wax penetrates deep into the natural fibers to create an impenetrable barrier that resists subsequent dyes.',
       tag: 'Freehand Illustration',
     },
     {
       num: '02',
       title: 'Cold Reactive Dye Bath',
-      sinhala: 'ප්‍රතික්‍රියාශීලී සායම් ස්නානය',
       body: 'The waxed silk is carefully immersed in temperature-regulated cold reactive dyes. Because wax would melt in hot water, cold-bath chemistry is essential, bonding molecularly with silk proteins to guarantee permanent, unfading color depth.',
       tag: 'Fiber-Reactive Alchemy',
     },
     {
       num: '03',
       title: 'The Signature Wax Crackle',
-      sinhala: 'අනන්‍ය බතික් ක්‍රැකල් (Crackle Veining) රටා',
       body: 'The cooled wax is hand-cracked in controlled patterns before the next dye bath. Fine micro-fissures allow the darker dye to seep through, creating the delicate marble-like veins that define authentic Ceylon wax batik and make every piece impossible to duplicate.',
       tag: 'Inimitable Veining',
     },
     {
       num: '04',
       title: 'The Dewaxing & River Rinse',
-      sinhala: 'උණු වතුරෙන් ඉටි ඉවත් කර සේදීම',
       body: 'Finally, the saree is submerged in rolling cauldrons of boiling water to release every trace of wax. Once cleansed and rinsed in pure water, the saree reveals its soft, featherlight handfeel and breathtaking, vibrant motifs.',
       tag: 'Purity & Luster',
     },
@@ -72,25 +68,21 @@ export default function AboutPage({ setActivePage }) {
   const pillars = [
     {
       title: '100% Hand-Drawn Wax Resist',
-      sinhala: 'මුළුමනින්ම අතින් අඳින ලද සැබෑ ඉටි බතික්',
       description:
         'We never use machine roller prints or digital screen transfers. Every line, swirl, and border is drawn by human hands, carrying the breath and soul of Sri Lankan craftsmanship.',
     },
     {
       title: 'Pure Natural Fibers Only',
-      sinhala: 'ස්වභාවික මල්බෙරි සිල්ක් සහ දේශීය අත්යන්ත්‍ර කපු',
       description:
         'We reject synthetic polyester blends. Our canvases are pure mulberry silk, tussar silk, and Ceylon combed handloom cotton that breathe naturally in tropical heat.',
     },
     {
       title: 'Sustaining Female Artisan Clusters',
-      sinhala: 'ග්‍රාමීය කාන්තා ශිල්පිනියන් සවිබල ගැන්වීම',
       description:
         'Over 70% of our batik illustrators and dyers are women from rural cottage communities. We ensure dignified working environments, fair living wages, and generational skill transfer.',
     },
     {
       title: 'Heirlooms Crafted to Endure',
-      sinhala: 'පරපුරෙන් පරපුරට උරුම වන සදාතනික වටිනාකම',
       description:
         'A Nandani saree is not designed for a fleeting season. Our reactive dye bonds and hand-finished hems ensure these drapes will be worn by mothers and cherished by daughters.',
     },
@@ -105,8 +97,6 @@ export default function AboutPage({ setActivePage }) {
           <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
             <span>Nandani Batik Atelier • Est. in Ceylon</span>
-            <span>•</span>
-            <span className="font-serif italic capitalize">අපගේ ඉතිහාසය හා ශිල්පීය උරුමය</span>
           </div>
 
           {/* Grand Title */}
@@ -114,9 +104,9 @@ export default function AboutPage({ setActivePage }) {
             The Living Art of Ceylon Wax Batik
           </h1>
 
-          {/* Sinhala Subtitle */}
+          {/* Subtitle */}
           <p className="font-serif italic text-base sm:text-lg text-amber-900/85 mb-6">
-            නන්දනී බතික් — ශ්‍රී ලාංකික කාන්තා අභිමානය සහ පරපුරක හස්ත කර්මාන්ත විශිෂ්ටත්වය
+            Nandani Batik — Celebrating Sri Lankan Heritage and Generational Craftsmanship
           </p>
 
           {/* Lead Paragraph */}
@@ -187,9 +177,6 @@ export default function AboutPage({ setActivePage }) {
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-stone-900 leading-snug">
                 Why Authentic Wax Batik Is Irreplaceable
               </h2>
-              <p className="font-serif italic text-xs sm:text-sm text-amber-900/80">
-                යන්ත්‍රයකට කිසිදා කළ නොහැකි දෑතේ නිමැවුමක අසිරිය
-              </p>
             </div>
 
             <div className="space-y-4 text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
@@ -233,7 +220,7 @@ export default function AboutPage({ setActivePage }) {
               The Four Stages of Creation
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              අමු සේද රෙදි කඩක සිට පරිපූර්ණ බතික් සාරියක් දක්වා වන නිර්මාණ ක්‍රියාවලිය
+              From raw silk canvas to a finished handcrafted batik saree
             </p>
           </div>
 
@@ -257,9 +244,6 @@ export default function AboutPage({ setActivePage }) {
                     <h3 className="font-serif text-lg text-stone-900 font-medium">
                       {step.title}
                     </h3>
-                    <p className="font-serif italic text-xs text-amber-900/75 mt-0.5">
-                      {step.sinhala}
-                    </p>
                   </div>
 
                   <p className="text-xs text-stone-600 font-light leading-relaxed">
@@ -281,9 +265,6 @@ export default function AboutPage({ setActivePage }) {
               <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight">
                 Bespoke Bridal Drapes & Kandyan Osariya
               </h3>
-              <p className="font-serif italic text-xs sm:text-sm text-amber-200/80">
-                ඔබේ මංගල දිනයට අනන්‍ය වූ සුවිශේෂී බතික් ඔසරියක්
-              </p>
               <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed max-w-xl pt-1">
                 For over a decade, Nandani Batik has hand-crafted bespoke wedding sarees for brides seeking deep cultural authenticity. Each bridal ensemble is custom-dyed to harmonize with traditional Nilame attires, bridal jewelry, and floral themes.
               </p>
@@ -320,7 +301,7 @@ export default function AboutPage({ setActivePage }) {
               The Atelier Pledge
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              අපගේ ශිල්පීය ප්‍රමිතිය සහ සාරධර්ම
+              Our craftsmanship standards and ethical values
             </p>
           </div>
 
@@ -337,9 +318,6 @@ export default function AboutPage({ setActivePage }) {
                   <h3 className="font-serif text-base sm:text-lg text-stone-900 font-medium">
                     {pillar.title}
                   </h3>
-                  <p className="font-serif italic text-xs text-amber-900/75 mt-0.5">
-                    {pillar.sinhala}
-                  </p>
                 </div>
                 <p className="text-xs text-stone-600 font-light leading-relaxed">
                   {pillar.description}
@@ -363,7 +341,7 @@ export default function AboutPage({ setActivePage }) {
           {/* Quotation */}
           <blockquote className="space-y-3 max-w-xl mx-auto">
             <p className="font-serif italic text-base sm:text-lg text-stone-900 leading-relaxed">
-              "බතික් සාරියක් යනු හුදෙක් ඇඳුමක් පමණක් නොවේ; එය ලාංකික ශිල්පිනියකගේ ඉවසීම, දහඩිය සහ හදවතේ නිර්මාණශීලීත්වය කැටි වූ ජීවමාන සිත්තමකි."
+              "A batik saree is never merely a garment; it is a living painting woven from the patience, devotion, and heartfelt artistry of a Sri Lankan craftswoman."
             </p>
             <cite className="block text-xs uppercase tracking-[0.2em] text-stone-500 font-medium not-italic">
               — The Master Artisans of Nandani Batik

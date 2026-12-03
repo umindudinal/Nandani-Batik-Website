@@ -40,7 +40,7 @@ export default function SareeDetailModal() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Nandani Batik! 🌸 I would like to inquire / purchase this handcrafted saree:\n\n• Saree: ${saree.name} (${saree.sinhalaName})\n• Saree Code: ${saree.id}\n• Fabric: ${saree.fabric}\n• Price: Rs. ${saree.price.toLocaleString()}\n• Quantity: ${quantity}\n• Delivery Address: [Please confirm availability for delivery]`
+    `Hello Nandani Batik! 🌸 I would like to inquire / purchase this handcrafted saree:\n\n• Saree: ${saree.name}\n• Saree Code: ${saree.id}\n• Fabric: ${saree.fabric}\n• Price: Rs. ${saree.price.toLocaleString()}\n• Quantity: ${quantity}\n• Delivery Address: [Please confirm availability for delivery]`
   );
 
   return (
@@ -126,13 +126,10 @@ export default function SareeDetailModal() {
               </span>
             </div>
 
-            {/* Title & Sinhala Title */}
-            <h2 className="font-serif text-2xl font-bold text-[#0b1a30] leading-tight mb-1">
+            {/* Title */}
+            <h2 className="font-serif text-2xl font-bold text-[#0b1a30] leading-tight mb-3">
               {saree.name}
             </h2>
-            <p className="text-sm font-medium text-slate-600 mb-3">
-              {saree.sinhalaName}
-            </p>
 
             {/* Craft Attribute */}
             <div className="flex items-center gap-2 mb-4 text-xs text-stone-500">

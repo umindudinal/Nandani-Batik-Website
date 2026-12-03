@@ -186,7 +186,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               title={
                 customerProfile
                   ? `Signed in as ${customerProfile.fullName}`
-                  : 'Customer Login / පාරිභෝගික ගිණුමට පිවිසෙන්න'
+                  : 'Customer Login'
               }
               aria-label="Customer Account"
             >
@@ -293,8 +293,8 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                 <User className="w-4 h-4 text-amber-600" />
                 <span>
                   {customerProfile
-                    ? `පාරිභෝගික ගිණුම (${customerProfile.fullName.split(' ')[0]})`
-                    : 'Customer Login / පාරිභෝගික පිවිසුම'}
+                    ? `Account (${customerProfile.fullName.split(' ')[0]})`
+                    : 'Customer Login'}
                 </span>
               </div>
               <span className="text-[10px] uppercase font-mono tracking-wider font-bold text-amber-700">

@@ -115,12 +115,6 @@ export default function WishlistModal() {
                         </button>
                       </div>
 
-                      {saree.sinhalaName && (
-                        <p className="font-serif italic text-[11px] text-stone-500 mt-0.5 truncate">
-                          {saree.sinhalaName}
-                        </p>
-                      )}
-
                       <p className="text-[11px] text-stone-400 mt-1 truncate">
                         {saree.fabric}
                       </p>

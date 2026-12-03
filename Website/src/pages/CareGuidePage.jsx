@@ -35,7 +35,6 @@ export default function CareGuidePage() {
   const fabrics = {
     silk: {
       title: 'Pure Mulberry & Bridal Silk Batik',
-      sinhalaTitle: 'මල්බෙරි සහ බ්‍රයිඩල් සේද සාරි',
       description:
         'Pure silk is a natural protein fiber that possesses incomparable drape, natural thermal balance, and a rich, soft sheen. Authentic wax crackles on silk are precious and require gentle, mindful handling.',
       laundering: 'Professional Dry Clean Recommended (or cold water dip with baby shampoo)',
@@ -52,7 +51,6 @@ export default function CareGuidePage() {
     },
     cotton: {
       title: 'Ceylon Handloom & Combed Cotton',
-      sinhalaTitle: 'දේශීය අත්යන්ත්‍ර හා කපු බතික් සාරි',
       description:
         'Woven on traditional Sri Lankan handlooms, our combed cotton sarees are breathable, durable, and naturally soft. Natural vegetable and reactive dyes settle deep into the cotton fibers.',
       laundering: 'Gentle hand wash in cold water (first wash with rock salt to fix dyes)',
@@ -60,7 +58,7 @@ export default function CareGuidePage() {
       ironing: 'Medium-high heat while the saree is slightly damp for a crisp, regal drape',
       storage: 'Cool, well-ventilated wardrobe; avoid airtight non-breathable plastic wrappers',
       keyRules: [
-        'First Wash Ritual: Soak in cold water with 1 teaspoon of rock salt (ලුණු කැට) for 10 minutes to lock the reactive dye.',
+        'First Wash Ritual: Soak in cold water with 1 teaspoon of rock salt for 10 minutes to lock the reactive dye.',
         'Always wash separately during the first two washes to prevent any surface pigment transfer.',
         'Use mild, pH-neutral detergent free from chlorine bleaching agents or optical brighteners.',
         'Dry in deep, airy shade. Avoid direct harsh tropical noon sun which dries out cotton yarn elasticity.',
@@ -69,7 +67,6 @@ export default function CareGuidePage() {
     },
     georgette: {
       title: 'Georgette, Chiffon & Light Voile',
-      sinhalaTitle: 'ජෝර්ජට්, ෂිෆොන් සහ සැහැල්ලු බතික් සාරි',
       description:
         'Crafted with tightly twisted fine yarns, these ethereal drapes are exceptionally lightweight and fluid. Because the weave is delicate, extra care is taken to preserve both the wax art and fabric texture.',
       laundering: 'Delicate hand dip or gentle dry clean',
@@ -92,35 +89,31 @@ export default function CareGuidePage() {
     {
       roman: 'I',
       title: 'Mindful Cleansing',
-      sinhala: 'සේදීම හා පිරිසිදු කිරීම',
       icon: Droplets,
       body: 'Pure silk sarees flourish with professional dry cleaning. For handloom cottons, a gentle dip in cold water with mild baby shampoo or gentle liquid soap preserves both the botanical dye vibrancy and the hand-applied beeswax veining.',
     },
     {
       roman: 'II',
       title: 'The Deep Shade Drying',
-      sinhala: 'සෙවනේ වියලීම',
       icon: Wind,
       body: 'Never expose wet batik to direct tropical noon sunlight, as ultraviolet rays break down organic dye bonds and silk proteins. Roll the wet saree gently inside a clean terry towel to absorb excess moisture, then dry flat in cool, well-ventilated shade.',
     },
     {
       roman: 'III',
       title: 'Reverse Pressing Secret',
-      sinhala: 'පසුපසින් අයන් කිරීම',
       icon: Flame,
       body: 'Always iron your batik saree on the reverse (inner) side. Place a clean, damp unbleached cotton pressing cloth between the iron and fabric. This shields the molten wax crackle patterns from direct heat and restores the original luster.',
     },
     {
       roman: 'IV',
       title: 'Breathing Muslin Storage',
-      sinhala: 'මුස්ලින් රෙද්දක ඔතා තැබීම',
       icon: Archive,
       body: 'Discard synthetic plastic dry-cleaning bags immediately, as plastic traps humidity and causes mold in Sri Lanka’s climate. Wrap your heirloom in pure white muslin or soft cotton cloth. Refold along new crease lines every 3 to 4 months.',
     },
   ];
 
   const dos = [
-    'Wrap each saree individually in pure, unbleached white muslin (මුස්ලින් රෙදි) or breathable cotton pouches.',
+    'Wrap each saree individually in pure, unbleached white muslin or breathable cotton pouches.',
     'Apply perfume, hairspray, and body lotions at least 10 minutes before draping your saree so alcohol evaporates fully.',
     'Refold stored sarees every 3 to 4 months along fresh lines to relieve tension on the natural yarn creases.',
     'Use broad, smooth wooden or padded fabric hangers for sarees that you wear regularly.',
@@ -140,27 +133,22 @@ export default function CareGuidePage() {
   const faqs = [
     {
       q: 'What should I do if curry, tea, or wine spills on my saree during an event?',
-      sinhala: 'මංගල උත්සවයකදී පැල්ලමක් ඇති වුවහොත් කළ යුත්තේ කුමක්ද?',
       a: 'Act swiftly but gently. Never rub the stain, as rubbing drives the pigment deeper into the natural fibers. Blot immediately with a dry white napkin or clean tissue to absorb the liquid. If needed, dab very gently with a damp white cotton cloth dipped in cold water, working from the outside edge of the stain toward the center. Take it to a reputed dry cleaner as soon as possible and specify the nature of the stain.',
     },
     {
       q: 'How do I protect my sarees from high humidity and mildew during Sri Lankan monsoon seasons?',
-      sinhala: 'මෝසම් වැසි සමයේ තෙතමනයෙන් සාරි ආරක්ෂා කරගන්නේ කෙසේද?',
       a: 'Sri Lanka’s coastal and southwestern monsoon humidity can reach over 85%, which invites mildew. Never keep wardrobes completely airtight for months. Place silica gel moisture-absorber packs or activated charcoal sachets in your wardrobe corners (away from direct contact with fabrics). Air out your sarees in an air-conditioned room or in breezy shade every 3–4 months.',
     },
     {
       q: 'Why should I avoid using traditional naphthalene balls (mothballs)?',
-      sinhala: 'කපුරු බෝල (mothballs) භාවිත නොකළ යුත්තේ ඇයි?',
-      a: 'Naphthalene balls release chemical gases that react with natural vegetable and reactive dyes, causing discoloration and dulling fine metallic zari threads. Instead, place dried neem leaves (කොහොඹ කොළ), dried cinnamon quills, cloves, or natural cedarwood blocks wrapped in cotton pouches inside your wardrobe corners.',
+      a: 'Naphthalene balls release chemical gases that react with natural vegetable and reactive dyes, causing discoloration and dulling fine metallic zari threads. Instead, place dried neem leaves, dried cinnamon quills, cloves, or natural cedarwood blocks wrapped in cotton pouches inside your wardrobe corners.',
     },
     {
       q: 'Can I machine wash my casual Nandani handloom cotton batik saree?',
-      sinhala: 'එදිනෙදා අඳින කපු සාරි මැෂින් එකේ සේදිය හැකිද?',
       a: 'While our handloom cotton is naturally durable, we strongly recommend gentle hand washing for the first 3 washes. If using a modern washing machine thereafter, always place the saree inside a protective laundry mesh bag, select the "Delicates" or "Hand Wash" cycle in cold water, and use a mild liquid detergent without bleach.',
     },
     {
       q: 'How do I maintain the crisp, elegant fall of a Kandyan Osariya or pleated pleats?',
-      sinhala: 'ඔසරියේ රැළි සහ පල්ලුව නියමිත පරිදි තබාගන්නේ කෙසේද?',
       a: 'After wear, hang the saree on a broad padded hanger in a well-ventilated room for 4 hours to let body heat and moisture dissipate naturally before folding. Press the pleats on the reverse side with a warm iron over a damp pressing cloth. Never iron over safety pins.',
     },
   ];
@@ -174,8 +162,6 @@ export default function CareGuidePage() {
           <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
             <span>The Atelier Care Handbook</span>
-            <span>•</span>
-            <span className="font-serif italic capitalize">හස්ත කර්මාන්ත සත්කාර උපදෙස්</span>
           </div>
 
           {/* Grand Title */}
@@ -183,9 +169,9 @@ export default function CareGuidePage() {
             Preserving Ceylon Batik Heirlooms
           </h1>
 
-          {/* Sinhala Subtitle */}
+          {/* Subtitle */}
           <p className="font-serif italic text-base sm:text-lg text-amber-900/80 mb-6">
-            ඔබේ නන්දනී බතික් සාරිය පරපුරෙන් පරපුරට අලුත් ලෙස සුරැකිව තබාගැනීමේ කලාව
+            Preserving the radiance and artisan texture of your Nandani batik saree for generations
           </p>
 
           {/* Lead Paragraph */}
@@ -225,7 +211,7 @@ export default function CareGuidePage() {
               The Four Golden Rituals
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              සෑම බතික් සාරියක් සඳහාම පොදු අත්‍යවශ්‍ය මූලධර්ම හතර
+              Four essential principles common to every handcrafted batik saree
             </p>
           </div>
 
@@ -250,9 +236,6 @@ export default function CareGuidePage() {
                       <h3 className="font-serif text-lg text-stone-900 font-medium">
                         {r.title}
                       </h3>
-                      <p className="font-serif italic text-xs text-amber-900/70 mt-0.5">
-                        {r.sinhala}
-                      </p>
                     </div>
                     <p className="text-xs text-stone-600 font-light leading-relaxed pt-1">
                       {r.body}
@@ -274,7 +257,7 @@ export default function CareGuidePage() {
               Care by Textile Weave
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              ඔබගේ සාරියේ රෙදි වර්ගය තෝරා නිවැරදි උපදෙස් ලබාගන්න
+              Select your saree’s fabric weave to view tailored care guidelines
             </p>
           </div>
 
@@ -321,9 +304,6 @@ export default function CareGuidePage() {
                 <h3 className="font-serif text-xl sm:text-2xl text-stone-900 font-normal">
                   {currentFabricData.title}
                 </h3>
-                <p className="font-serif italic text-xs sm:text-sm text-amber-900/80 mt-1">
-                  {currentFabricData.sinhalaTitle}
-                </p>
               </div>
               <span className="text-[11px] uppercase tracking-widest text-stone-400 font-medium">
                 Atelier Grade Care
@@ -397,7 +377,7 @@ export default function CareGuidePage() {
               The Atelier Do's & Don'ts
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              සාරියේ වටිනාකම හා පැහැය රැකගැනීමට පිළිපැදිය යුතු සහ නොකළ යුතු දේ
+              Best practices and pitfalls to preserve your saree's beauty and vibrancy
             </p>
           </div>
 
@@ -412,9 +392,6 @@ export default function CareGuidePage() {
                   <h3 className="font-serif text-base text-stone-900 font-medium">
                     Atelier Practices to Embrace
                   </h3>
-                  <span className="font-serif italic text-xs text-stone-500">
-                    අනුගමනය කළ යුතු දේ
-                  </span>
                 </div>
               </div>
 
@@ -438,9 +415,6 @@ export default function CareGuidePage() {
                   <h3 className="font-serif text-base text-stone-900 font-medium">
                     Practices to Strictly Avoid
                   </h3>
-                  <span className="font-serif italic text-xs text-stone-500">
-                    වැළකිය යුතු දේ
-                  </span>
                 </div>
               </div>
 
@@ -466,7 +440,7 @@ export default function CareGuidePage() {
               Tropical Climate & Emergency Care
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              ශ්‍රී ලංකාවේ දේශගුණයට සාරි ආරක්ෂා කරගැනීම සහ හදිසි පැල්ලම් ඉවත් කිරීම
+              Protecting sarees in humid weather and handling accidental stains
             </p>
           </div>
 
@@ -483,9 +457,6 @@ export default function CareGuidePage() {
                       <h4 className="font-serif text-sm sm:text-base text-stone-900 group-hover:text-stone-600 transition-colors font-medium">
                         {faq.q}
                       </h4>
-                      <p className="font-serif italic text-xs text-amber-900/75 mt-0.5">
-                        {faq.sinhala}
-                      </p>
                     </div>
                     <div className="w-6 h-6 rounded-full border border-stone-200 flex items-center justify-center shrink-0 mt-0.5 text-stone-400 group-hover:text-stone-800 transition-colors">
                       <ChevronDown
@@ -520,9 +491,6 @@ export default function CareGuidePage() {
             <h3 className="font-serif text-xl sm:text-2xl text-stone-900 font-normal">
               Have an Heirloom Nandani Saree Needing Advice?
             </h3>
-            <p className="font-serif italic text-xs text-amber-900/80">
-              ඔබ සතු නන්දනී සාරියක් පිළිබඳව අපගේ ශිල්පීන්ගෙන් උපදෙස් ලබාගන්න
-            </p>
             <p className="text-xs text-stone-500 font-light max-w-lg mx-auto pt-1 leading-relaxed">
               If you are uncertain about laundering an older vintage piece, treating a specific stain, or preparing a bridal Osariya for storage, send our master atelier team a photo on WhatsApp.
             </p>

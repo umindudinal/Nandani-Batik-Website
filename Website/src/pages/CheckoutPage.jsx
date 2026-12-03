@@ -261,9 +261,6 @@ export default function CheckoutPage() {
               <h1 className="font-serif text-3xl sm:text-4xl font-normal text-stone-900">
                 Thank You for Your Order
               </h1>
-              <p className="font-serif italic text-xs sm:text-sm text-amber-900/80">
-                ඔබගේ ඇණවුම අපගේ ශිල්පී මැදිරිය වෙත සාර්ථකව යොමු විය
-              </p>
               <p className="text-xs text-stone-600 font-light max-w-md mx-auto pt-1 leading-relaxed">
                 We have registered your order. Our atelier team will begin carefully preparing and steaming your handcrafted saree parcel for islandwide doorstep delivery.
               </p>
@@ -379,9 +376,6 @@ export default function CheckoutPage() {
         <h2 className="font-serif text-2xl text-stone-900 font-normal">
           Your Shopping Bag is Empty
         </h2>
-        <p className="font-serif italic text-xs text-amber-900/80 mt-1">
-          සාප්පු සවාරිය ආරම්භ කිරීමට කරුණාකර සාරියක් තෝරාගන්න
-        </p>
         <p className="text-xs text-stone-500 mt-2 max-w-sm font-light leading-relaxed">
           Please explore our atelier catalog to select your favorite handcrafted batik saree before proceeding to checkout.
         </p>
@@ -434,13 +428,13 @@ export default function CheckoutPage() {
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
             <span>Nandani Atelier Checkout</span>
             <span>•</span>
-            <span className="font-serif italic capitalize">දිවයින පුරා බෙදාහැරීම</span>
+            <span>Islandwide Delivery</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl font-normal text-stone-900">
             Delivery & Payment Details
           </h1>
           <p className="font-serif italic text-xs sm:text-sm text-amber-900/80 mt-1">
-            ඔබගේ නන්දනී බතික් සාරිය නිවසටම ගෙන්වා ගැනීම සඳහා විස්තර ඇතුළත් කරන්න
+            Enter your details for doorstep delivery of your Nandani Batik saree
           </p>
         </div>
 
@@ -455,9 +449,6 @@ export default function CheckoutPage() {
                   <h2 className="font-serif text-base sm:text-lg font-normal text-stone-900">
                     I. Recipient & Delivery Address
                   </h2>
-                  <p className="font-serif italic text-xs text-amber-900/75 mt-0.5">
-                    ලබන්නාගේ විස්තර හා ලිපිනය
-                  </p>
                 </div>
                 <span className="text-[10px] uppercase tracking-widest text-stone-400 font-medium">
                   Islandwide Dispatch
@@ -474,10 +465,10 @@ export default function CheckoutPage() {
                       </div>
                       <div>
                         <span className="font-semibold text-stone-900 block">
-                          සාදරයෙන් පිළිගනිමු, {customerProfile.fullName}!
+                          Welcome back, {customerProfile.fullName}!
                         </span>
                         <span className="text-[11px] text-stone-600">
-                          ඔබගේ ලියාපදිංචි බෙදාහැරීමේ තොරතුරු ස්වයංක්‍රීයව ඇතුළත් කර ඇත.
+                          Your saved delivery details have been pre-filled automatically.
                         </span>
                       </div>
                     </div>
@@ -493,14 +484,14 @@ export default function CheckoutPage() {
                   <div className="p-3.5 bg-stone-50 border border-stone-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-stone-700">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>පෙර ලියාපදිංචි වූ පාරිභෝගික ගිණුමක් තිබේද?</span>
+                      <span>Already have a registered customer account?</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => (navigateTo ? navigateTo('login') : setActivePage('login'))}
                       className="text-xs font-semibold bg-white border border-stone-300 hover:border-stone-800 text-stone-900 px-3.5 py-1.5 rounded-md transition-colors shrink-0 cursor-pointer"
                     >
-                      Log In to Auto-Fill (පිවිසෙන්න)
+                      Log In to Auto-Fill
                     </button>
                   </div>
                 )}
@@ -627,9 +618,6 @@ export default function CheckoutPage() {
                   <h2 className="font-serif text-base sm:text-lg font-normal text-stone-900">
                     II. Atelier Payment Method
                   </h2>
-                  <p className="font-serif italic text-xs text-amber-900/75 mt-0.5">
-                    ගෙවීම් ක්‍රමය තෝරන්න
-                  </p>
                 </div>
                 <span className="text-[10px] uppercase tracking-widest text-stone-400 font-medium">
                   Secure Checkout
@@ -792,11 +780,6 @@ export default function CheckoutPage() {
                       <h4 className="font-serif text-xs font-normal text-stone-900 truncate">
                         {item.name}
                       </h4>
-                      {item.sinhalaName && (
-                        <p className="text-[11px] text-amber-900/70 font-serif italic truncate mt-0.5">
-                          {item.sinhalaName}
-                        </p>
-                      )}
                       <p className="text-[11px] text-stone-400 mt-1">
                         Qty: <strong className="text-stone-700 font-medium">{item.quantity}</strong>
                       </p>

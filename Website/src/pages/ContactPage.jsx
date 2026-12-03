@@ -72,7 +72,6 @@ export default function ContactPage() {
   const contactPoints = [
     {
       title: 'Colombo Atelier & Saree Pavilion',
-      sinhalaTitle: 'ප්‍රධාන ප්‍රදර්ශනාගාරය හා නිර්මාණ මැදිරිය',
       icon: MapPin,
       lines: [
         'No. 142 Galle Road, Moratuwa / Colombo, Sri Lanka',
@@ -83,7 +82,6 @@ export default function ContactPage() {
     },
     {
       title: 'Personal Stylist Hotlines',
-      sinhalaTitle: 'පාරිභෝගික සත්කාර හා ක්ෂණික සහය',
       icon: Phone,
       lines: [
         'WhatsApp Concierge: +94 (77) 892 4115 (Instant Swatch & Video Drapes)',
@@ -95,7 +93,6 @@ export default function ContactPage() {
     },
     {
       title: 'Pavilion Viewing Hours',
-      sinhalaTitle: 'විවෘත වේලාවන්',
       icon: Clock,
       lines: [
         'Monday – Saturday: 9:30 AM – 7:00 PM',
@@ -105,7 +102,6 @@ export default function ContactPage() {
     },
     {
       title: 'Worldwide Diaspora Desk',
-      sinhalaTitle: 'විදේශගත ඇණවුම් හා කුරියර් සේවාව',
       icon: Globe,
       lines: [
         'Express Doorstep Delivery via DHL Express (3–5 business days).',
@@ -124,8 +120,6 @@ export default function ContactPage() {
           <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
             <span>Nandani Atelier Concierge • The Pavilion & Inquiries</span>
-            <span>•</span>
-            <span className="font-serif italic capitalize">පාරිභෝගික සත්කාර සේවය</span>
           </div>
 
           {/* Grand Title */}
@@ -133,9 +127,9 @@ export default function ContactPage() {
             Visit Our Atelier or Speak with a Stylist
           </h1>
 
-          {/* Sinhala Subtitle */}
+          {/* Subtitle */}
           <p className="font-serif italic text-base sm:text-lg text-amber-900/85 mb-6">
-            නන්දනී බතික් ප්‍රධාන ප්‍රදර්ශනාගාරය සහ පාරිභෝගික සත්කාර සේවය වෙත ඔබව සාදරයෙන් පිළිගනිමු
+            Welcome to the Nandani Batik Flagship Showroom and Client Concierge
           </p>
 
           {/* Lead Paragraph */}
@@ -188,9 +182,6 @@ export default function ContactPage() {
                     <h3 className="font-serif text-lg text-stone-900 font-medium">
                       {point.title}
                     </h3>
-                    <p className="font-serif italic text-xs text-amber-900/80 mt-0.5">
-                      {point.sinhalaTitle}
-                    </p>
                   </div>
 
                   <div className="space-y-1.5 pt-1 text-xs text-stone-600 font-light leading-relaxed">
@@ -229,7 +220,7 @@ export default function ContactPage() {
                 Send an Atelier Inquiry
               </h2>
               <p className="font-serif italic text-xs sm:text-sm text-amber-900/80">
-                අප වෙත ඔබගේ විමසීම යොමු කරන්න — අපගේ ශිල්පීන් කඩිනමින් ඔබ හා සම්බන්ධ වනු ඇත
+                Send us your inquiry and our design artisans will connect with you shortly
               </p>
             </div>
 
@@ -327,11 +318,11 @@ export default function ContactPage() {
                       }
                       className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     >
-                      <option value="General Saree Inquiry">General Saree Inquiry (සාමාන්‍ය විමසීම්)</option>
-                      <option value="Bespoke Bridal / Kandyan Osariya">Bespoke Bridal / Kandyan Osariya (මංගල ඔසරි)</option>
-                      <option value="Bridesmaid Group Coordination">Bridesmaid Troupe Coordination (දෙවෙනි මනමාලියන්)</option>
-                      <option value="Overseas DHL Shipping">Overseas Courier Shipping (DHL විදේශගත ඇණවුම්)</option>
-                      <option value="Saree Care & Restoration">Saree Care & Preservation (සත්කාර උපදෙස්)</option>
+                      <option value="General Saree Inquiry">General Saree Inquiry</option>
+                      <option value="Bespoke Bridal / Kandyan Osariya">Bespoke Bridal / Kandyan Osariya</option>
+                      <option value="Bridesmaid Group Coordination">Bridesmaid Troupe Coordination</option>
+                      <option value="Overseas DHL Shipping">Overseas Courier Shipping (DHL)</option>
+                      <option value="Saree Care & Restoration">Saree Care & Preservation</option>
                     </select>
                   </div>
                 </div>
@@ -379,7 +370,7 @@ export default function ContactPage() {
               Frequently Inquired Details
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              පාරිභෝගිකයින් නිතර විමසන ප්‍රශ්න සහ පිළිතුරු
+              Answers to common questions from our valued clientele
             </p>
           </div>
 

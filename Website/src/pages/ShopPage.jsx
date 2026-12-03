@@ -195,8 +195,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               Saree Atelier
             </h1>
             <p className="text-stone-600 text-xs sm:text-sm mt-3 leading-relaxed font-light">
-              නන්දනී බතික් ආයතනයෙන් අතින් නිමවූ උසස්ම ප්‍රමිතියේ සාම්ප්‍රදායික සහ නවීන බතික් සාරි එකතුව.
-              රෙදි වර්ගය, මෝස්තරය සහ වර්ණ සංයෝජනය අනුව ඔබේ කැමැත්ත පරිදි පහසුවෙන් තෝරාගන්න.
+              A curated collection of authentic Sri Lankan handcrafted traditional and contemporary batik sarees by Nandani Batik. Filter effortlessly by fabric weave, artisan motif, and colour palette.
             </p>
           </div>
         </div>
@@ -371,10 +370,10 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               )}
             </div>
 
-            {/* 1. Fabric Type Filter (රෙදි වර්ගය) */}
+            {/* 1. Fabric Type Filter */}
             <div className="space-y-2.5">
               <span className="text-[10px] uppercase tracking-widest text-amber-900 font-bold block">
-                1. Fabric Type (රෙදි වර්ගය)
+                1. Fabric Type
               </span>
               <div className="space-y-1 text-xs">
                 {categoryList.map((c) => {
@@ -409,10 +408,10 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               </div>
             </div>
 
-            {/* 2. Design Type Filter (මෝස්තර වර්ගය) */}
+            {/* 2. Design Type Filter */}
             <div className="space-y-2.5 pt-4 border-t border-stone-100">
               <span className="text-[10px] uppercase tracking-widest text-amber-900 font-bold block">
-                2. Design Type (මෝස්තරය)
+                2. Design Type
               </span>
               <div className="space-y-1 text-xs">
                 <button
@@ -423,7 +422,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                       : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900'
                   }`}
                 >
-                  <span>All Designs (සියලු මෝස්තර)</span>
+                  <span>All Designs</span>
                   {selectedDesignType === 'all' && <Check className="w-3 h-3" />}
                 </button>
                 {DESIGN_TYPES.map((d) => {
@@ -447,10 +446,10 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               </div>
             </div>
 
-            {/* 3. Colour Type Filter (වර්ණ වර්ගය) */}
+            {/* 3. Colour Type Filter */}
             <div className="space-y-2.5 pt-4 border-t border-stone-100">
               <span className="text-[10px] uppercase tracking-widest text-amber-900 font-bold block">
-                3. Colour Type (වර්ණ සංයෝජනය)
+                3. Colour Type
               </span>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 <button
@@ -482,11 +481,11 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               </div>
             </div>
 
-            {/* 4. Main Colours (ප්‍රධාන වර්ණ - 12 Shades) */}
+            {/* 4. Main Colours (12 Shades) */}
             <div className="space-y-2.5 pt-4 border-t border-stone-100">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] uppercase tracking-widest text-amber-900 font-bold block">
-                  4. Main Colours (ප්‍රධාන වර්ණ)
+                  4. Main Colours
                 </span>
                 {selectedMainColour !== 'all' && (
                   <button
@@ -504,7 +503,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                     <button
                       key={col.name}
                       onClick={() => setSelectedMainColour(isSelected ? 'all' : col.name)}
-                      title={`${col.name} (${col.sinhala})`}
+                      title={col.name}
                       className={`flex items-center gap-1.5 p-1.5 border transition-all cursor-pointer ${
                         isSelected
                           ? 'border-[#0b1a30] bg-stone-50 shadow-xs font-semibold'
@@ -614,7 +613,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               {/* 1. Fabric Type Mobile */}
               <div className="space-y-2">
                 <h4 className="text-[10px] uppercase tracking-widest text-amber-900 font-bold">
-                  1. Fabric Type (රෙදි වර්ගය)
+                  1. Fabric Type
                 </h4>
                 <div className="space-y-1">
                   {categoryList.map((c) => (
@@ -637,7 +636,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               {/* 2. Design Type Mobile */}
               <div className="space-y-2 pt-4 border-t border-stone-100">
                 <h4 className="text-[10px] uppercase tracking-widest text-amber-900 font-bold">
-                  2. Design Type (මෝස්තරය)
+                  2. Design Type
                 </h4>
                 <div className="space-y-1">
                   <button
@@ -671,7 +670,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               {/* 3. Colour Type Mobile */}
               <div className="space-y-2 pt-4 border-t border-stone-100">
                 <h4 className="text-[10px] uppercase tracking-widest text-amber-900 font-bold">
-                  3. Colour Type (වර්ණ සංයෝජනය)
+                  3. Colour Type
                 </h4>
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
@@ -705,7 +704,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               {/* 4. Main Colours Mobile */}
               <div className="space-y-2 pt-4 border-t border-stone-100">
                 <h4 className="text-[10px] uppercase tracking-widest text-amber-900 font-bold">
-                  4. Main Colours (ප්‍රධාන වර්ණ)
+                  4. Main Colours
                 </h4>
                 <div className="grid grid-cols-3 gap-1.5">
                   {MAIN_COLOURS.map((col) => (

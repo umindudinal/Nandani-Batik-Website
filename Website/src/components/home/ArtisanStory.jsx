@@ -6,25 +6,21 @@ export default function ArtisanStory({ setActivePage }) {
     {
       number: '01',
       title: 'Beeswax & Canting Drawing',
-      sinhala: 'උණුසුම් ඉටි සහ කැන්ටින් ආලේපනය',
       desc: 'Each drape begins with melted natural beeswax. Master artisans hand-draw traditional motifs using fine-tipped brass canting pens directly onto pure mulberry silk or handloom fabric.',
     },
     {
       number: '02',
       title: 'Multi-Dip Cold Dyeing',
-      sinhala: 'සායම් ස්නානය සහ ක්‍රැකල් කලාව',
       desc: 'The waxed fabric is immersed in multiple cold reactive dye baths from delicate tones to deep indigos. Controlled wax fracturing produces the signature batik crackle veins.',
     },
     {
       number: '03',
       title: 'Boiling Water Dewaxing',
-      sinhala: 'ඉටි ඉවත් කිරීම සහ සේදීම',
       desc: 'The dyed cloth is immersed in copper cauldrons of boiling water to dissolve and lift the wax resist, unveiling crisp, contrasting patterns preserved beneath.',
     },
     {
       number: '04',
       title: 'Sun Drying & Finishing',
-      sinhala: 'හිරු එළියෙන් වියළීම',
       desc: 'Draped under natural tropical sunshine to fix reactive colors permanently. Finished with natural softeners for an effortless, graceful fall.',
     },
   ];
@@ -42,7 +38,7 @@ export default function ArtisanStory({ setActivePage }) {
               Hand-Drawn, Wax-Resist Batik — Never Machine Printed.
             </h2>
             <p className="text-amber-200/80 text-sm mt-2 font-normal">
-              ශ්‍රී ලාංකික පාරම්පරික බතික් කලාවේ සැබෑ අභිමානය
+              The true pride of traditional Sri Lankan batik artistry
             </p>
           </div>
 
@@ -61,12 +57,9 @@ export default function ArtisanStory({ setActivePage }) {
                 <span className="font-mono text-xs font-semibold text-amber-400">
                   [{step.number}]
                 </span>
-                <h3 className="font-serif text-lg font-medium text-white mt-2 mb-1">
+                <h3 className="font-serif text-lg font-medium text-white mt-2 mb-3">
                   {step.title}
                 </h3>
-                <p className="text-xs text-amber-200/80 mb-3 font-normal">
-                  {step.sinhala}
-                </p>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   {step.desc}
                 </p>

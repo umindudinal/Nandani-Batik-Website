@@ -20,7 +20,7 @@ export default function CustomOrderBanner({ setActivePage }) {
             </h2>
 
             <p className="text-amber-200/90 text-sm sm:text-base font-normal">
-              ඔබේ මංගල උත්සවයට හෝ විශේෂ අවස්ථාවට අනන්‍ය බතික් සාරි නිර්මාණය කරගන්න.
+              Create bespoke batik sarees tailored exclusively for your wedding or special occasion.
             </p>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl pt-1">

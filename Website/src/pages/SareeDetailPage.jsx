@@ -77,7 +77,7 @@ export default function SareeDetailPage() {
 
   const whatsappMessage = encodeURIComponent(
     `Hello Nandani Batik! 🌸 I would like to inquire about this saree:\n\n` +
-      `• Saree: ${saree.name} (${saree.sinhalaName || ''})\n` +
+      `• Saree: ${saree.name}\n` +
       `• Code: ${saree.id.toUpperCase()}\n` +
       `• Fabric: ${saree.fabric}\n` +
       `• Price: Rs. ${saree.price.toLocaleString()}\n` +
@@ -246,12 +246,6 @@ export default function SareeDetailPage() {
               <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 font-normal tracking-tight leading-snug">
                 {saree.name}
               </h1>
-
-              {saree.sinhalaName && (
-                <p className="font-serif italic text-stone-500 text-base sm:text-lg mt-1">
-                  {saree.sinhalaName}
-                </p>
-              )}
             </div>
 
             {/* Price Presentation */}
