@@ -35,7 +35,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
   const [sortBy, setSortBy] = useState('featured');
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  const [maxPrice, setMaxPrice] = useState(60000);
+  const [maxPrice, setMaxPrice] = useState(10000);
 
   // Sync with prop if it changes
   React.useEffect(() => {
@@ -121,7 +121,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
         }
 
         // Max Price Filter
-        if (saree.price && Number(saree.price) > maxPrice) {
+        if (maxPrice < 10000 && saree.price && Number(saree.price) > maxPrice) {
           return false;
         }
 
@@ -166,7 +166,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
     setSelectedDesignType('all');
     setSelectedColourType('all');
     setSelectedMainColour('all');
-    setMaxPrice(60000);
+    setMaxPrice(10000);
     setSearchQuery('');
     setSortBy('featured');
   };
@@ -177,7 +177,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
     selectedDesignType !== 'all' ||
     selectedColourType !== 'all' ||
     selectedMainColour !== 'all' ||
-    maxPrice < 60000 ||
+    maxPrice < 10000 ||
     searchQuery.trim() !== '';
 
   const activeCategoryObj = categoryList.find((c) => c.id === activeCategory);
@@ -319,11 +319,11 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               </span>
             )}
 
-            {maxPrice < 60000 && (
+            {maxPrice < 10000 && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span>Up to Rs. {maxPrice.toLocaleString()}</span>
                 <button
-                  onClick={() => setMaxPrice(60000)}
+                  onClick={() => setMaxPrice(10000)}
                   className="hover:text-stone-900 cursor-pointer"
                 >
                   <X className="w-3 h-3" />
@@ -535,16 +535,16 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               </div>
               <input
                 type="range"
-                min="10000"
-                max="60000"
-                step="2500"
+                min="1000"
+                max="10000"
+                step="500"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 className="w-full accent-[#0b1a30] cursor-pointer"
               />
               <div className="flex justify-between text-[11px] text-stone-400 font-mono">
+                <span>Rs. 1,000</span>
                 <span>Rs. 10,000</span>
-                <span>Rs. 60,000</span>
               </div>
             </div>
           </aside>
@@ -741,16 +741,16 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                 </div>
                 <input
                   type="range"
-                  min="10000"
-                  max="60000"
-                  step="2500"
+                  min="1000"
+                  max="10000"
+                  step="500"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
                   className="w-full accent-[#0b1a30] cursor-pointer"
                 />
                 <div className="flex justify-between text-[11px] text-stone-400 font-mono">
+                  <span>Rs. 1,000</span>
                   <span>Rs. 10,000</span>
-                  <span>Rs. 60,000</span>
                 </div>
               </div>
             </div>
