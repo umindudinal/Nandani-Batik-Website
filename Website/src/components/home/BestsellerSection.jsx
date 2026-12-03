@@ -50,7 +50,7 @@ export default function BestsellerSection({ setActivePage, setSelectedCategory }
             <span className="text-xs text-stone-500 hidden sm:inline">
               Filter:
             </span>
-            <div className="relative min-w-50 sm:min-w-55">
+            <div className="relative w-full sm:w-auto sm:min-w-55">
               <select
                 value={activeTab}
                 onChange={(e) => setActiveTab(e.target.value)}
@@ -73,7 +73,7 @@ export default function BestsellerSection({ setActivePage, setSelectedCategory }
             <Loader2 className="w-6 h-6 animate-spin text-[#0b1a30]" />
           </div>
         ) : filteredSarees.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             {filteredSarees.map((saree) => (
               <SareeCard key={saree.id} saree={saree} />
             ))}

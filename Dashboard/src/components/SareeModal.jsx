@@ -414,8 +414,8 @@ export default function SareeModal({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white rounded-xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-4 flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
+      <div className="bg-white rounded-xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-2 sm:my-4 flex flex-col max-h-[94dvh] sm:max-h-[92vh]">
         {/* Top Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70 shrink-0">
           <div>
@@ -619,9 +619,9 @@ export default function SareeModal({
                     </span>
                   </div>
 
-                  <div className="flex gap-3 items-start">
+                  <div className="flex gap-2.5 sm:gap-3 items-start">
                     {/* Thumbnail preview */}
-                    <div className="relative w-24 h-28 rounded-lg border border-slate-200 bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
+                    <div className="relative w-20 h-24 sm:w-24 sm:h-28 rounded-lg border border-slate-200 bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
                       {formData.image && formData.image.trim() ? (
                         <img
                           src={formData.image.trim()}
@@ -645,7 +645,7 @@ export default function SareeModal({
                     </div>
 
                     {/* Upload Controls */}
-                    <div className="flex-1 space-y-1.5">
+                    <div className="flex-1 min-w-0 space-y-1.5">
                       <div>
                         <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors shadow-xs">
                           <Upload size={12} className="text-slate-500" />
@@ -690,9 +690,9 @@ export default function SareeModal({
                     </span>
                   </div>
 
-                  <div className="flex gap-3 items-start">
+                  <div className="flex gap-2.5 sm:gap-3 items-start">
                     {/* Thumbnail preview */}
-                    <div className="relative w-24 h-28 rounded-lg border border-slate-200 bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
+                    <div className="relative w-20 h-24 sm:w-24 sm:h-28 rounded-lg border border-slate-200 bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
                       {formData.hoverImage && formData.hoverImage.trim() ? (
                         <img
                           src={formData.hoverImage.trim()}
@@ -716,7 +716,7 @@ export default function SareeModal({
                     </div>
 
                     {/* Upload Controls */}
-                    <div className="flex-1 space-y-1.5">
+                    <div className="flex-1 min-w-0 space-y-1.5">
                       <div>
                         <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors shadow-xs">
                           <Upload size={12} className="text-slate-500" />
@@ -1249,22 +1249,22 @@ export default function SareeModal({
         </div>
 
         {/* Step-by-Step Bottom Footer Navigation */}
-        <div className="px-4 sm:px-6 py-3 border-t border-slate-200 flex items-center justify-between bg-slate-50/70 shrink-0">
+        <div className="px-3.5 sm:px-6 py-3 border-t border-slate-200 flex items-center justify-between gap-2 bg-slate-50/70 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors"
+            className="px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors shrink-0"
           >
             Discard
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Back Button */}
             {currentStep > 1 && (
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors shadow-xs flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors shadow-xs flex items-center gap-1"
               >
                 <ChevronLeft size={14} />
                 <span>Previous</span>
@@ -1276,7 +1276,7 @@ export default function SareeModal({
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="px-4 py-1.5 rounded-lg bg-[#0a1120] hover:bg-[#16233b] text-white text-xs font-medium transition-colors shadow-xs flex items-center gap-1"
+                className="px-3.5 sm:px-4 py-1.5 rounded-lg bg-[#0a1120] hover:bg-[#16233b] text-white text-xs font-medium transition-colors shadow-xs flex items-center gap-1"
               >
                 <span>Next Step</span>
                 <ChevronRight size={14} />
@@ -1286,14 +1286,15 @@ export default function SareeModal({
                 type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium transition-colors shadow-xs flex items-center gap-1.5 disabled:opacity-50"
+                className="px-3.5 sm:px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium transition-colors shadow-xs flex items-center gap-1.5 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <Loader2 size={13} className="animate-spin" />
                 ) : (
                   <Check size={14} />
                 )}
-                <span>{initialData ? 'Update Saree' : 'Publish Saree to Website'}</span>
+                <span className="sm:hidden">{initialData ? 'Update' : 'Publish'}</span>
+                <span className="hidden sm:inline">{initialData ? 'Update Saree' : 'Publish Saree to Website'}</span>
               </button>
             )}
           </div>

@@ -265,96 +265,96 @@ export default function CustomerList({
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-7xl mx-auto select-none">
+    <div className="p-3.5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-w-7xl mx-auto select-none">
       
       {/* KPI METRIC CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Registered Patrons */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+        <div className="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
               Total Customers
             </span>
-            <span className="text-slate-400">
-              <Users size={16} />
+            <span className="text-slate-400 shrink-0">
+              <Users size={15} />
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-mono font-bold text-slate-900">
+          <div className="mt-2 sm:mt-3">
+            <div className="text-lg sm:text-2xl font-mono font-bold text-slate-900">
               {totalCustomersCount}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              Registered patrons & buyers
+            <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1 sm:mt-1.5 line-clamp-1">
+              Registered buyers
             </p>
           </div>
         </div>
 
         {/* Total Placed Orders */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+        <div className="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
               Customer Orders
             </span>
-            <span className="text-slate-400">
-              <Package size={16} />
+            <span className="text-slate-400 shrink-0">
+              <Package size={15} />
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-mono font-bold text-slate-900">
+          <div className="mt-2 sm:mt-3">
+            <div className="text-lg sm:text-2xl font-mono font-bold text-slate-900">
               {totalOrdersCount}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              Across registered customer accounts
+            <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1 sm:mt-1.5 line-clamp-1">
+              Across accounts
             </p>
           </div>
         </div>
 
         {/* Customer Lifetime Spend */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-              Customer Spend (LKR)
+        <div className="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
+              Customer Spend
             </span>
-            <span className="text-slate-400">
-              <TrendingUp size={16} />
+            <span className="text-slate-400 shrink-0">
+              <TrendingUp size={15} />
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-mono font-bold text-slate-900">
+          <div className="mt-2 sm:mt-3">
+            <div className="text-lg sm:text-2xl font-mono font-bold text-slate-900 truncate">
               Rs. {totalCustomerSpend.toLocaleString()}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              Total sales from client accounts
+            <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1 sm:mt-1.5 line-clamp-1">
+              Client sales (LKR)
             </p>
           </div>
         </div>
 
         {/* Regional Reach */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+        <div className="bg-white rounded-xl p-3.5 sm:p-5 border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
               Districts Reached
             </span>
-            <span className="text-slate-400">
-              <Map size={16} />
+            <span className="text-slate-400 shrink-0">
+              <Map size={15} />
             </span>
           </div>
-          <div className="mt-3">
-            <div className="text-2xl font-mono font-bold text-slate-900">
+          <div className="mt-2 sm:mt-3">
+            <div className="text-lg sm:text-2xl font-mono font-bold text-slate-900">
               {uniqueDistrictsCount} <span className="text-xs font-normal text-slate-500">/ 25</span>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
-              Active delivery destinations
+            <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1 sm:mt-1.5 line-clamp-1">
+              Delivery destinations
             </p>
           </div>
         </div>
       </div>
 
       {/* FILTER, SEARCH & ACTIONS BAR */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs space-y-3">
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/90 shadow-xs space-y-3">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Search Box */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 md:max-w-md">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -374,38 +374,38 @@ export default function CustomerList({
           </div>
 
           {/* Quick Actions (Copy & Export) */}
-          <div className="flex items-center gap-2 flex-wrap justify-end">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 justify-end">
             <button
               onClick={handleCopyPhones}
               disabled={filteredCustomers.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
               title="Copy customer phone numbers for marketing or SMS broadcast"
             >
-              {copiedPhones ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-              <span>{copiedPhones ? 'Copied to Clipboard!' : 'Copy Contact List'}</span>
+              {copiedPhones ? <Check size={14} className="text-emerald-600 shrink-0" /> : <Copy size={14} className="shrink-0" />}
+              <span className="truncate">{copiedPhones ? 'Copied!' : 'Copy Contacts'}</span>
             </button>
 
             <button
               onClick={handleExportCSV}
               disabled={filteredCustomers.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
               title="Export customer list to CSV spreadsheet"
             >
-              <Download size={14} />
-              <span>Export CSV</span>
+              <Download size={14} className="shrink-0" />
+              <span className="truncate">Export CSV</span>
             </button>
           </div>
         </div>
 
         {/* Filter Dropdowns */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2 border-t border-slate-100 text-xs">
           {/* District Filter */}
           <div className="flex items-center gap-2">
-            <span className="text-slate-500 font-medium">District:</span>
+            <span className="text-slate-500 font-medium shrink-0">District:</span>
             <select
               value={districtFilter}
               onChange={(e) => setDistrictFilter(e.target.value)}
-              className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 cursor-pointer"
+              className="w-full sm:w-auto px-2.5 py-1.5 border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 cursor-pointer"
             >
               <option value="all">All Districts ({customers.length})</option>
               {districts.map((d) => {
@@ -421,11 +421,11 @@ export default function CustomerList({
 
           {/* Sort By */}
           <div className="flex items-center gap-2">
-            <span className="text-slate-500 font-medium">Sort:</span>
+            <span className="text-slate-500 font-medium shrink-0">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 cursor-pointer"
+              className="w-full sm:w-auto px-2.5 py-1.5 border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 cursor-pointer"
             >
               <option value="recent">Recently Registered</option>
               <option value="spent">Highest Spend (LKR)</option>
@@ -434,7 +434,7 @@ export default function CustomerList({
             </select>
           </div>
 
-          <div className="ml-auto text-slate-400 text-[11px]">
+          <div className="sm:ml-auto text-slate-400 text-[11px]">
             Showing <strong>{filteredCustomers.length}</strong> of <strong>{customers.length}</strong> customers
           </div>
         </div>
@@ -580,11 +580,11 @@ export default function CustomerList({
                     {/* Primary Address */}
                     <div className="flex items-start gap-2 text-slate-600 px-3 py-1.5 text-xs">
                       <MapPin size={13} className="text-slate-400 mt-0.5 shrink-0" />
-                      <div className="leading-snug truncate">
+                      <div className="leading-snug min-w-0 flex-1">
                         <p className="truncate text-slate-700">
                           {customer.address || 'No street address'}
                         </p>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-[11px] text-slate-400 truncate">
                           {customer.city ? `${customer.city}, ` : ''}{customer.district || 'Sri Lanka'}
                         </p>
                       </div>

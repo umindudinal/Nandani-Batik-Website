@@ -285,12 +285,12 @@ export default function CustomerProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfaf8] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto space-y-8">
+    <div className="min-h-screen bg-[#fbfaf8] text-stone-900 py-6 sm:py-14 px-3.5 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
         
         {/* EDITORIAL ATELIER CLIENT HEADER (Natural, Non-AI, Elegant) */}
-        <div className="bg-white border border-stone-200/80 p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-stone-100">
+        <div className="bg-white border border-stone-200/80 p-4 sm:p-8 shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-stone-100">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-[11px] font-mono tracking-widest uppercase text-stone-400">
                 <span>Nandani Client Portal</span>
@@ -319,7 +319,7 @@ export default function CustomerProfilePage() {
             </div>
 
             {/* Quick Actions */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <button
                 onClick={() => (navigateTo ? navigateTo('shop') : setActivePage('shop'))}
                 className="inline-flex items-center gap-2 bg-[#1a1a1a] hover:bg-stone-800 text-white px-4 py-2.5 text-xs font-medium transition-colors cursor-pointer"

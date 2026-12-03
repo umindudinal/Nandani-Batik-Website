@@ -443,7 +443,7 @@ export default function CheckoutPage() {
           {/* Left Column: Form Details (7 cols) */}
           <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-6">
             {/* Section I: Customer Contact & Delivery Address */}
-            <div className="bg-white p-7 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-6">
+            <div className="bg-white p-4 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <div>
                   <h2 className="font-serif text-base sm:text-lg font-normal text-stone-900">
@@ -612,7 +612,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Section II: Payment Method */}
-            <div className="bg-white p-7 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5">
+            <div className="bg-white p-4 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-4 sm:space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <div>
                   <h2 className="font-serif text-base sm:text-lg font-normal text-stone-900">
@@ -752,7 +752,7 @@ export default function CheckoutPage() {
 
           {/* Right Column: Order Summary (5 cols, Sticky) */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <div className="bg-white border border-stone-200/90 p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-6">
+            <div className="bg-white border border-stone-200/90 p-4 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <h3 className="font-serif text-base font-normal text-stone-900">
                   Atelier Order Manifest

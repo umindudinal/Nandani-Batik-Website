@@ -313,11 +313,11 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-linear-to-br from-[#f8ece6] via-[#fbf7f4] to-[#f4e6de] flex items-center justify-center p-2 sm:p-4 lg:p-6 text-stone-900 antialiased selection:bg-[#0b1a30] selection:text-white">
+    <div className="min-h-dvh lg:h-screen lg:max-h-screen lg:overflow-hidden bg-linear-to-br from-[#f8ece6] via-[#fbf7f4] to-[#f4e6de] flex items-center justify-center p-2.5 sm:p-4 lg:p-6 text-stone-900 antialiased selection:bg-[#0b1a30] selection:text-white">
       {/* Outer Card Wrapper */}
-      <div className="w-full max-w-5xl max-h-[96vh] bg-white shadow-2xl shadow-stone-900/10 border border-stone-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+      <div className="w-full max-w-5xl lg:max-h-[96vh] bg-white shadow-2xl shadow-stone-900/10 border border-stone-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
         {/* LEFT COLUMN: Clean Form Area */}
-        <div className="p-5 sm:p-7 lg:p-7 flex flex-col justify-between overflow-y-auto max-h-[96vh] space-y-3.5 scrollbar-thin">
+        <div className="p-4 sm:p-7 lg:p-7 flex flex-col justify-between overflow-y-auto lg:max-h-[96vh] space-y-3.5 scrollbar-thin">
           {/* Top atelier breadcrumb & back */}
           <div className="flex items-center justify-between">
             <button

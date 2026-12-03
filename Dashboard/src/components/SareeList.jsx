@@ -141,14 +141,14 @@ export default function SareeList({
       <div className="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-xs space-y-3">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Search */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 md:max-w-md">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
-              placeholder="Search sarees by name, sinhala, fabric, design, SKU..."
+              placeholder="Search sarees by name, fabric, design, SKU..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-slate-800 transition-colors"
+              className="w-full pl-9 pr-7 py-2 md:py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-slate-800 transition-colors"
             />
             {search && (
               <button
@@ -161,42 +161,44 @@ export default function SareeList({
           </div>
 
           {/* Quick Actions (View toggle & Add Saree) */}
-          <div className="flex items-center gap-2 self-end md:self-auto">
-            {isAnyFilterActive && (
-              <button
-                onClick={handleResetFilters}
-                className="text-xs text-rose-600 hover:text-rose-800 font-medium px-2 py-1"
-              >
-                Reset Filters
-              </button>
-            )}
+          <div className="flex items-center justify-between md:justify-end gap-2">
+            <div className="flex items-center gap-2">
+              {isAnyFilterActive && (
+                <button
+                  onClick={handleResetFilters}
+                  className="text-xs text-rose-600 hover:text-rose-800 font-medium px-2 py-1"
+                >
+                  Reset
+                </button>
+              )}
 
-            {/* View mode toggle */}
-            <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
-              <button
-                onClick={() => setViewMode('table')}
-                className={`p-1.5 rounded-md text-xs transition-colors ${
-                  viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                }`}
-                title="Table View"
-              >
-                <ListIcon size={14} />
-              </button>
-              <button
-                onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-md text-xs transition-colors ${
-                  viewMode === 'grid' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                }`}
-                title="Grid View"
-              >
-                <Grid size={14} />
-              </button>
+              {/* View mode toggle */}
+              <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                <button
+                  onClick={() => setViewMode('table')}
+                  className={`p-1.5 rounded-md text-xs transition-colors ${
+                    viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+                  }`}
+                  title="List / Table View"
+                >
+                  <ListIcon size={14} />
+                </button>
+                <button
+                  onClick={() => setViewMode('grid')}
+                  className={`p-1.5 rounded-md text-xs transition-colors ${
+                    viewMode === 'grid' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+                  }`}
+                  title="Grid View"
+                >
+                  <Grid size={14} />
+                </button>
+              </div>
             </div>
 
             {/* Add Saree Button */}
             <button
               onClick={onOpenAddModal}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0a1120] hover:bg-[#16233b] text-white text-xs font-medium rounded-lg transition-colors shadow-xs active:scale-[0.98]"
+              className="flex items-center gap-1.5 px-3.5 py-2 md:py-1.5 bg-[#0a1120] hover:bg-[#16233b] text-white text-xs font-medium rounded-lg transition-colors shadow-xs active:scale-[0.98]"
             >
               <Plus size={14} className="text-[#c59b27]" />
               <span>Add Saree</span>
@@ -205,8 +207,8 @@ export default function SareeList({
         </div>
 
         {/* 4 Classification Filter Dropdowns Bar */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-          <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider pr-1">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <span className="col-span-2 sm:col-span-1 text-[11px] font-mono text-slate-400 uppercase tracking-wider pr-1">
             Filter:
           </span>
 
@@ -214,7 +216,7 @@ export default function SareeList({
           <select
             value={selectedFabricType}
             onChange={(e) => setSelectedFabricType(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
           >
             <option value="all">Fabric: All</option>
             {FABRIC_TYPES.map((ft) => (
@@ -228,7 +230,7 @@ export default function SareeList({
           <select
             value={selectedDesignType}
             onChange={(e) => setSelectedDesignType(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
           >
             <option value="all">Design: All</option>
             {DESIGN_TYPES.map((dt) => (
@@ -242,7 +244,7 @@ export default function SareeList({
           <select
             value={selectedColourType}
             onChange={(e) => setSelectedColourType(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
           >
             <option value="all">Colour Type: All</option>
             {COLOUR_TYPES.map((ct) => (
@@ -256,12 +258,12 @@ export default function SareeList({
           <select
             value={selectedMainColour}
             onChange={(e) => setSelectedMainColour(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
           >
             <option value="all">Main Colour: All</option>
             {MAIN_COLOURS.map((col) => (
               <option key={col.name} value={col.name}>
-                {col.name} ({col.sinhala})
+                {col.name}
               </option>
             ))}
           </select>
@@ -270,7 +272,7 @@ export default function SareeList({
           <select
             value={stockFilter}
             onChange={(e) => setStockFilter(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
           >
             <option value="all">Stock: All</option>
             <option value="inStock">In Stock Only</option>
@@ -280,12 +282,12 @@ export default function SareeList({
       </div>
 
       {/* Count & Status Row */}
-      <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
         <div>
           Showing <span className="font-semibold text-slate-800">{filteredSarees.length}</span> of{' '}
-          <span className="font-semibold text-slate-800">{sarees.length}</span> total saree products
+          <span className="font-semibold text-slate-800">{sarees.length}</span> products
         </div>
-        <div className="flex items-center gap-4 text-[11px] font-mono">
+        <div className="flex items-center gap-3 sm:gap-4 text-[11px] font-mono">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>{sarees.filter((s) => s.inStock).length} in stock</span>
@@ -301,13 +303,123 @@ export default function SareeList({
       {viewMode === 'table' ? (
         <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
           {filteredSarees.length === 0 ? (
-            <div className="p-12 text-center text-slate-400 text-xs space-y-2">
+            <div className="p-10 sm:p-12 text-center text-slate-400 text-xs space-y-2">
               <p className="font-medium text-slate-700">No sarees available yet.</p>
               <p className="text-slate-400">Click the 'Add Saree' button above to add your first saree product.</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs min-w-[800px]">
+            <>
+              {/* Mobile Responsive Card List (replaces wide table on phones) */}
+              <div className="md:hidden divide-y divide-slate-100">
+                {filteredSarees.map((saree) => (
+                  <div key={saree.id} className="p-3.5 space-y-3">
+                    <div className="flex items-start gap-3">
+                      <img
+                        src={saree.image && saree.image.trim() ? saree.image.trim() : '/sarees/saree 1.1.png'}
+                        alt={saree.name}
+                        className="w-14 h-16 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-50"
+                        onError={(e) => {
+                          e.target.src = '/sarees/saree 1.1.png';
+                        }}
+                      />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="font-semibold text-xs text-slate-900 line-clamp-1">
+                            {saree.name}
+                          </div>
+                          <span className="font-mono text-[10px] text-slate-400 shrink-0">
+                            #{saree.id}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700">
+                            {saree.fabricType || saree.categoryLabel || saree.category}
+                          </span>
+                          {saree.designType && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-50 text-amber-900 font-medium">
+                              {saree.designType}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between pt-0.5">
+                          <div className="font-mono text-xs font-bold text-slate-900">
+                            Rs. {Number(saree.price).toLocaleString()}
+                          </div>
+                          <div className="flex items-center gap-1 text-[11px] text-slate-600">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full border border-slate-300 shrink-0"
+                              style={{ backgroundColor: saree.colorHex || '#0b1a30' }}
+                            />
+                            <span className="truncate max-w-28">{saree.mainColour || saree.primaryColor || 'Batik'}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mobile Quick Row: Stock Toggle, Featured Badges, Edit/Delete */}
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => onToggleField(saree.id, 'inStock', !saree.inStock)}
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
+                            saree.inStock ? 'bg-emerald-600' : 'bg-slate-300'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                              saree.inStock ? 'translate-x-4.5' : 'translate-x-0.5'
+                            }`}
+                          />
+                        </button>
+                        <span className="text-[11px] font-medium text-slate-600">
+                          {saree.inStock ? 'In Stock' : 'Sold Out'}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1">
+                        <button
+                          onClick={() => onToggleField(saree.id, 'isBestseller', !saree.isBestseller)}
+                          className={`p-1.5 rounded transition-colors ${
+                            saree.isBestseller ? 'text-[#c59b27] bg-amber-50' : 'text-slate-300'
+                          }`}
+                          title="Toggle Bestseller"
+                        >
+                          <Star size={14} className={saree.isBestseller ? 'fill-current' : ''} />
+                        </button>
+                        <button
+                          onClick={() => onToggleField(saree.id, 'isNew', !saree.isNew)}
+                          className={`p-1.5 rounded transition-colors ${
+                            saree.isNew ? 'text-blue-600 bg-blue-50' : 'text-slate-300'
+                          }`}
+                          title="Toggle New"
+                        >
+                          <Sparkles size={14} />
+                        </button>
+                        <button
+                          onClick={() => onOpenEditModal(saree)}
+                          className="p-1.5 rounded text-slate-600 hover:bg-slate-100 transition-colors"
+                          title="Edit Saree"
+                        >
+                          <Edit2 size={14} />
+                        </button>
+                        <button
+                          onClick={() => setDeleteConfirmId(saree.id)}
+                          className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          title="Delete Saree"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-xs min-w-[800px]">
                 <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 uppercase font-mono text-[10px] tracking-wider">
                   <tr>
                     <th className="px-4 py-3">Saree Item</th>
@@ -474,6 +586,7 @@ export default function SareeList({
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
       ) : filteredSarees.length === 0 ? (
@@ -483,7 +596,7 @@ export default function SareeList({
         </div>
       ) : (
         /* Grid View */
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
           {filteredSarees.map((saree) => (
             <div
               key={saree.id}

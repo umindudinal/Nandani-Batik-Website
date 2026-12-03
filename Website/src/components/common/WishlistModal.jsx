@@ -21,10 +21,10 @@ export default function WishlistModal() {
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={() => setIsWishlistOpen(false)} />
 
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+      <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
         <div className="w-screen max-w-md bg-brand-cream shadow-2xl flex flex-col text-stone-900 border-l border-stone-200/80">
           {/* Editorial Header */}
-          <div className="p-5 sm:p-6 border-b border-stone-200/80 flex items-center justify-between bg-white">
+          <div className="p-4 sm:p-6 border-b border-stone-200/80 flex items-center justify-between bg-white">
             <div className="flex items-baseline gap-2">
               <h2 className="font-serif text-xl sm:text-2xl font-normal text-stone-900">
                 Wishlist

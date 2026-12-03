@@ -54,7 +54,7 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
   };
 
   return (
-    <div className="relative bg-[#0b1a30] text-white overflow-hidden min-h-[560px] md:min-h-[640px] lg:min-h-[700px] flex items-center">
+    <div className="relative bg-[#0b1a30] text-white overflow-hidden min-h-[500px] sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] flex items-center">
       {/* Background Images */}
       {slides.map((item, index) => (
         <div
@@ -73,11 +73,12 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
       ))}
 
       {/* Atmospheric Overlays */}
+      <div className="absolute inset-0 bg-[#0b1a30]/55 sm:bg-transparent pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0b1a30] via-[#0b1a30]/80 via-50% to-transparent pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0b1a30]/90 via-transparent via-25% to-transparent pointer-events-none" />
 
       {/* Hero Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 z-10 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:py-16 md:py-24 z-10 w-full">
         <div className="max-w-2xl">
           <div className="grid grid-cols-1 grid-rows-1">
             {slides.map((item, index) => (
@@ -129,7 +130,7 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
           </div>
 
           {/* Understated Trust Strip */}
-          <div className="flex flex-wrap items-center gap-6 pt-10 mt-10 border-t border-white/10 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-6 pt-7 sm:pt-10 mt-7 sm:mt-10 border-t border-white/10 text-xs text-slate-300">
             <div>
               <span className="text-white font-medium">100% Wax Batik</span>
               <span className="text-slate-400 ml-1.5">• Hand-drawn canting</span>

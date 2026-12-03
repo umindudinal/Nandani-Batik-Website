@@ -263,7 +263,7 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen flex bg-[#f8fafc] text-slate-800 overflow-hidden relative">
+    <div className="min-h-dvh lg:h-dvh flex bg-[#f8fafc] text-slate-800 lg:overflow-hidden relative">
       {/* Sidebar - Responsive Drawer on Mobile, Sticky on Desktop */}
       <Sidebar
         activeTab={activeTab}
@@ -275,7 +275,7 @@ export default function App() {
       />
 
       {/* Main Content Area - Scrollable Content */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 min-h-dvh lg:h-dvh lg:overflow-hidden">
         <Header
           activeTab={activeTab}
           onRefresh={() => loadAllData(false)}
@@ -284,7 +284,7 @@ export default function App() {
           onLogout={handleLogout}
         />
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 lg:overflow-y-auto pb-8 sm:pb-0">
           {activeTab === 'overview' && (
             <Overview
               stats={stats}

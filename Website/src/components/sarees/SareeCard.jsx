@@ -23,7 +23,7 @@ export default function SareeCard({ saree }) {
       className="group cursor-pointer flex flex-col bg-transparent transition-all duration-300"
     >
       {/* Image Container */}
-      <div className="relative aspect-3/4 w-full overflow-hidden bg-[#f4f2ee] mb-4">
+      <div className="relative aspect-3/4 w-full overflow-hidden bg-[#f4f2ee] mb-2.5 sm:mb-4">
         {/* Main Image */}
         <img
           src={primaryImage}
@@ -53,7 +53,7 @@ export default function SareeCard({ saree }) {
         )}
 
         {/* Minimal Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
           {!saree.inStock && (
             <span className="bg-stone-900/90 text-white text-[9px] font-bold tracking-widest uppercase px-2 py-0.5">
               Sold Out
@@ -77,7 +77,7 @@ export default function SareeCard({ saree }) {
             e.stopPropagation();
             toggleWishlist(saree);
           }}
-          className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 z-10 ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 z-10 ${
             inWishlist
               ? 'bg-rose-600 text-white'
               : 'bg-white/80 hover:bg-white text-stone-700 hover:text-rose-600 shadow-xs'
@@ -90,7 +90,7 @@ export default function SareeCard({ saree }) {
 
         {/* Quick Add Overlay on Hover */}
         {saree.inStock && (
-          <div className="absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0 transition-all duration-300 z-10">
+          <div className="hidden sm:block absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0 transition-all duration-300 z-10">
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -108,26 +108,26 @@ export default function SareeCard({ saree }) {
       {/* Saree Details */}
       <div className="flex flex-col flex-1 space-y-1">
         {/* Fabric & Code */}
-        <div className="flex items-center justify-between text-[11px] text-stone-500 uppercase tracking-wider">
+        <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-stone-500 uppercase tracking-wider">
           <span className="truncate">{saree.fabric || saree.categoryLabel}</span>
-          <span className="font-mono text-[10px] text-stone-400 shrink-0 ml-2">
+          <span className="font-mono text-[9px] sm:text-[10px] text-stone-400 shrink-0 ml-1.5 sm:ml-2">
             {saree.id ? saree.id.replace('nb-saree-', '#') : ''}
           </span>
         </div>
 
         {/* Name */}
-        <h3 className="font-serif text-sm sm:text-base font-medium text-stone-900 group-hover:text-[#0b1a30] transition-colors line-clamp-1 leading-snug">
+        <h3 className="font-serif text-xs sm:text-base font-medium text-stone-900 group-hover:text-[#0b1a30] transition-colors line-clamp-1 leading-snug">
           {saree.name}
         </h3>
 
         {/* Price & Color */}
-        <div className="flex items-center justify-between pt-1">
-          <div className="flex items-baseline gap-2">
-            <span className="text-sm sm:text-base font-semibold text-stone-900 font-serif">
+        <div className="flex items-center justify-between pt-0.5 sm:pt-1 gap-1">
+          <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
+            <span className="text-xs sm:text-base font-semibold text-stone-900 font-serif">
               Rs. {Number(saree.price).toLocaleString()}
             </span>
             {saree.originalPrice && saree.originalPrice > saree.price && (
-              <span className="text-xs text-stone-400 line-through">
+              <span className="text-[10px] sm:text-xs text-stone-400 line-through">
                 Rs. {Number(saree.originalPrice).toLocaleString()}
               </span>
             )}

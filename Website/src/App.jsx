@@ -70,8 +70,8 @@ function MainApp() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#fcfbf9] text-slate-800 selection:bg-[#0b1a30] selection:text-white ${
-        isAuthPage ? 'h-screen max-h-screen overflow-hidden' : ''
+      className={`min-h-dvh flex flex-col bg-[#fcfbf9] text-slate-800 selection:bg-[#0b1a30] selection:text-white ${
+        isAuthPage ? 'lg:h-screen lg:max-h-screen lg:overflow-hidden' : ''
       }`}
     >
       {/* Top Announcement Bar */}

@@ -112,18 +112,18 @@ export default function OrderList({
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 space-y-4 max-w-7xl mx-auto">
+    <div className="p-3.5 sm:p-6 md:p-8 space-y-4 max-w-7xl mx-auto">
       {/* Top Filter and Search Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-xs">
         {/* Search */}
-        <div className="relative flex-1 max-w-md">
+        <div className="relative flex-1 md:max-w-md">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             placeholder="Search by order ref, customer name, phone, city..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none transition-colors"
+            className="w-full pl-9 pr-7 py-2 md:py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none transition-colors"
           />
           {search && (
             <button
@@ -136,7 +136,7 @@ export default function OrderList({
         </div>
 
         {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto pb-1.5 md:pb-0 scrollbar-none">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 -mx-1 px-1 scrollbar-none">
           {statusOptions.map((opt) => (
             <button
               key={opt.value}
@@ -204,24 +204,26 @@ export default function OrderList({
                   </div>
 
                   {/* Status Dropdown & Delete */}
-                  <div className="flex items-center gap-2 self-start sm:self-center">
-                    <span className="text-[11px] font-medium text-slate-500">Status:</span>
-                    <select
-                      value={order.status || 'pending'}
-                      onChange={(e) => onUpdateOrderStatus(order.id, e.target.value)}
-                      className="text-xs font-medium bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 focus:outline-none cursor-pointer"
-                    >
-                      <option value="pending">Pending</option>
-                      <option value="confirmed">Confirmed</option>
-                      <option value="processing">Processing</option>
-                      <option value="shipped">Shipped</option>
-                      <option value="delivered">Delivered</option>
-                      <option value="cancelled">Cancelled</option>
-                    </select>
+                  <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-medium text-slate-500">Status:</span>
+                      <select
+                        value={order.status || 'pending'}
+                        onChange={(e) => onUpdateOrderStatus(order.id, e.target.value)}
+                        className="text-xs font-medium bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 focus:outline-none cursor-pointer"
+                      >
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                      </select>
+                    </div>
 
                     <button
                       onClick={() => setDeleteConfirmId(order.id)}
-                      className="p-1 rounded text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className="p-1.5 rounded text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                       title="Delete Order Record"
                     >
                       <Trash2 size={14} />
