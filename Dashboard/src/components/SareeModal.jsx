@@ -229,6 +229,17 @@ export default function SareeModal({
     }));
   };
 
+  /** Switches specification fields cleanly between preset options and blank custom input. */
+  const handleSpecDropdownChange = (fieldKey, val) => {
+    if (val === '__custom__') {
+      setCustomFields((prev) => ({ ...prev, [fieldKey]: true }));
+      setFormData((prev) => ({ ...prev, [fieldKey]: '' }));
+    } else {
+      setCustomFields((prev) => ({ ...prev, [fieldKey]: false }));
+      setFormData((prev) => ({ ...prev, [fieldKey]: val }));
+    }
+  };
+
   // Helper to parse selected colours as an array
   const getSelectedColours = () => {
     if (!formData.mainColour) return [];
@@ -1014,15 +1025,7 @@ export default function SareeModal({
                         ? formData.length
                         : '__custom__'
                     }
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '__custom__') {
-                        setCustomFields((prev) => ({ ...prev, length: true }));
-                      } else {
-                        setCustomFields((prev) => ({ ...prev, length: false }));
-                        setFormData((prev) => ({ ...prev, length: val }));
-                      }
-                    }}
+                    onChange={(e) => handleSpecDropdownChange('length', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
                   >
                     {SAREE_LENGTH_OPTIONS.map((opt) => (
@@ -1058,15 +1061,7 @@ export default function SareeModal({
                         ? formData.blousePiece
                         : '__custom__'
                     }
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '__custom__') {
-                        setCustomFields((prev) => ({ ...prev, blousePiece: true }));
-                      } else {
-                        setCustomFields((prev) => ({ ...prev, blousePiece: false }));
-                        setFormData((prev) => ({ ...prev, blousePiece: val }));
-                      }
-                    }}
+                    onChange={(e) => handleSpecDropdownChange('blousePiece', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
                   >
                     {BLOUSE_PIECE_OPTIONS.map((opt) => (
@@ -1105,15 +1100,7 @@ export default function SareeModal({
                         ? formData.craftTime
                         : '__custom__'
                     }
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '__custom__') {
-                        setCustomFields((prev) => ({ ...prev, craftTime: true }));
-                      } else {
-                        setCustomFields((prev) => ({ ...prev, craftTime: false }));
-                        setFormData((prev) => ({ ...prev, craftTime: val }));
-                      }
-                    }}
+                    onChange={(e) => handleSpecDropdownChange('craftTime', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
                   >
                     {CRAFTING_DURATION_OPTIONS.map((opt) => (
@@ -1151,15 +1138,7 @@ export default function SareeModal({
                         ? formData.palluDetails
                         : '__custom__'
                     }
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '__custom__') {
-                        setCustomFields((prev) => ({ ...prev, palluDetails: true }));
-                      } else {
-                        setCustomFields((prev) => ({ ...prev, palluDetails: false }));
-                        setFormData((prev) => ({ ...prev, palluDetails: val }));
-                      }
-                    }}
+                    onChange={(e) => handleSpecDropdownChange('palluDetails', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
                   >
                     <option value="">None (Standard Handcrafted Pallu)</option>
@@ -1199,15 +1178,7 @@ export default function SareeModal({
                       ? formData.washCare
                       : '__custom__'
                   }
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val === '__custom__') {
-                      setCustomFields((prev) => ({ ...prev, washCare: true }));
-                    } else {
-                      setCustomFields((prev) => ({ ...prev, washCare: false }));
-                      setFormData((prev) => ({ ...prev, washCare: val }));
-                    }
-                  }}
+                  onChange={(e) => handleSpecDropdownChange('washCare', e.target.value)}
                   className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
                 >
                   {WASH_CARE_OPTIONS.map((opt) => (
