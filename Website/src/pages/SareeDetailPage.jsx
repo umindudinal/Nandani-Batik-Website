@@ -18,10 +18,12 @@ import SareeCard from '../components/sarees/SareeCard';
 export default function SareeDetailPage() {
   const {
     sarees,
+    cart,
     selectedSaree,
     setActivePage,
     setSelectedCategory,
     addToCart,
+    maxItemQuantity = 3,
     toggleWishlist,
     isInWishlist,
     showToast,
@@ -34,6 +36,7 @@ export default function SareeDetailPage() {
 
   // Active saree
   const saree = selectedSaree || sarees[0];
+  const inCartQty = cart.find((item) => item.id === saree?.id)?.quantity || 0;
 
   // Reset active image and quantity when saree changes
   useEffect(() => {
@@ -326,12 +329,17 @@ export default function SareeDetailPage() {
 
             {/* Quantity & Purchase Action Buttons */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <span className="text-xs uppercase tracking-wider text-stone-500">Quantity</span>
                 <div className="flex items-center border border-stone-300 bg-white">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-9 h-9 flex items-center justify-center text-stone-600 hover:text-stone-900 transition-colors"
+                    disabled={quantity <= 1}
+                    className={`w-9 h-9 flex items-center justify-center transition-colors ${
+                      quantity <= 1
+                        ? 'text-stone-300 cursor-not-allowed'
+                        : 'text-stone-600 hover:text-stone-900 cursor-pointer'
+                    }`}
                   >
                     -
                   </button>
@@ -339,12 +347,21 @@ export default function SareeDetailPage() {
                     {quantity}
                   </span>
                   <button
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="w-9 h-9 flex items-center justify-center text-stone-600 hover:text-stone-900 transition-colors"
+                    onClick={() => setQuantity(Math.min(maxItemQuantity, quantity + 1))}
+                    disabled={quantity >= maxItemQuantity}
+                    className={`w-9 h-9 flex items-center justify-center transition-colors ${
+                      quantity >= maxItemQuantity
+                        ? 'text-stone-300 bg-stone-50 cursor-not-allowed'
+                        : 'text-stone-600 hover:text-stone-900 cursor-pointer'
+                    }`}
+                    title={quantity >= maxItemQuantity ? `Maximum ${maxItemQuantity} per saree` : 'Increase quantity'}
                   >
                     +
                   </button>
                 </div>
+                <span className="text-[11px] text-stone-400">
+                  Max {maxItemQuantity} per saree{inCartQty > 0 ? ` (${inCartQty} in bag)` : ''}
+                </span>
               </div>
 
               {/* Main Buttons */}

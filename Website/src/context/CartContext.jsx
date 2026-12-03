@@ -3,6 +3,8 @@ import { categories as staticCategories } from '../data/categories';
 
 const CartContext = createContext();
 
+export const MAX_ITEM_QUANTITY = 3;
+
 export const CartProvider = ({ children }) => {
   const [sarees, setSarees] = useState([]);
   const [categories, setCategories] = useState(staticCategories);
@@ -11,7 +13,13 @@ export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem('nandani_cart');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed)
+        ? parsed.map((item) => ({
+            ...item,
+            quantity: Math.min(MAX_ITEM_QUANTITY, Math.max(1, Number(item.quantity) || 1)),
+          }))
+        : [];
     } catch {
       return [];
     }
@@ -378,18 +386,60 @@ export const CartProvider = ({ children }) => {
   };
 
   const addToCart = (saree, quantity = 1) => {
+    const requestedQty = Math.max(1, Number(quantity) || 1);
+    const existing = cart.find((item) => item.id === saree.id);
+
+    if (existing) {
+      if (existing.quantity >= MAX_ITEM_QUANTITY) {
+        showToast(
+          `Maximum ${MAX_ITEM_QUANTITY} units per saree can be added to your bag.`,
+          'info'
+        );
+        return false;
+      }
+
+      const addedQty = Math.min(requestedQty, MAX_ITEM_QUANTITY - existing.quantity);
+      setCart((prevCart) =>
+        prevCart.map((item) =>
+          item.id === saree.id
+            ? { ...item, quantity: Math.min(MAX_ITEM_QUANTITY, item.quantity + requestedQty) }
+            : item
+        )
+      );
+
+      if (existing.quantity + requestedQty > MAX_ITEM_QUANTITY) {
+        showToast(
+          `Added ${addedQty} more of "${saree.name}". Maximum ${MAX_ITEM_QUANTITY} per saree reached.`,
+          'info'
+        );
+      } else {
+        showToast(`"${saree.name}" added to cart!`);
+      }
+      return true;
+    }
+
+    const cappedQty = Math.min(MAX_ITEM_QUANTITY, requestedQty);
     setCart((prevCart) => {
-      const existing = prevCart.find((item) => item.id === saree.id);
-      if (existing) {
+      const prevExisting = prevCart.find((item) => item.id === saree.id);
+      if (prevExisting) {
         return prevCart.map((item) =>
           item.id === saree.id
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: Math.min(MAX_ITEM_QUANTITY, item.quantity + requestedQty) }
             : item
         );
       }
-      return [...prevCart, { ...saree, quantity }];
+      return [...prevCart, { ...saree, quantity: cappedQty }];
     });
-    showToast(`"${saree.name}" added to cart!`);
+
+    if (requestedQty > MAX_ITEM_QUANTITY) {
+      showToast(
+        `Added ${cappedQty} of "${saree.name}". Maximum ${MAX_ITEM_QUANTITY} per saree allowed.`,
+        'info'
+      );
+    } else {
+      showToast(`"${saree.name}" added to cart!`);
+    }
+    return true;
   };
 
   const removeFromCart = (sareeId) => {
@@ -398,11 +448,17 @@ export const CartProvider = ({ children }) => {
   };
 
   const updateQuantity = (sareeId, delta) => {
+    const currentItem = cart.find((item) => item.id === sareeId);
+    if (delta > 0 && currentItem && currentItem.quantity >= MAX_ITEM_QUANTITY) {
+      showToast(`Maximum ${MAX_ITEM_QUANTITY} units per saree allowed.`, 'info');
+      return;
+    }
+
     setCart((prevCart) =>
       prevCart
         .map((item) => {
           if (item.id === sareeId) {
-            const newQty = item.quantity + delta;
+            const newQty = Math.min(MAX_ITEM_QUANTITY, item.quantity + delta);
             return newQty > 0 ? { ...item, quantity: newQty } : null;
           }
           return item;
@@ -453,6 +509,7 @@ export const CartProvider = ({ children }) => {
         addToCart,
         removeFromCart,
         updateQuantity,
+        maxItemQuantity: MAX_ITEM_QUANTITY,
         clearCart,
         toggleWishlist,
         isInWishlist,

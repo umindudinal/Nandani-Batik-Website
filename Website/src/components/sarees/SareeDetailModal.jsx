@@ -18,6 +18,7 @@ export default function SareeDetailModal() {
     selectedSareeForDetail,
     setSelectedSareeForDetail,
     addToCart,
+    maxItemQuantity = 3,
     toggleWishlist,
     isInWishlist,
   } = useCart();
@@ -194,12 +195,17 @@ export default function SareeDetailModal() {
           {/* Action Row */}
           <div>
             {/* Quantity Selector */}
-            <div className="flex items-center gap-4 mb-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
               <span className="text-xs font-bold text-slate-700">Quantity:</span>
               <div className="flex items-center border border-slate-300 rounded-xl overflow-hidden bg-white">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-3 py-1.5 text-sm hover:bg-slate-100 text-slate-700"
+                  disabled={quantity <= 1}
+                  className={`px-3 py-1.5 text-sm ${
+                    quantity <= 1
+                      ? 'text-slate-300 cursor-not-allowed'
+                      : 'hover:bg-slate-100 text-slate-700 cursor-pointer'
+                  }`}
                 >
                   -
                 </button>
@@ -207,14 +213,20 @@ export default function SareeDetailModal() {
                   {quantity}
                 </span>
                 <button
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="px-3 py-1.5 text-sm hover:bg-slate-100 text-slate-700"
+                  onClick={() => setQuantity(Math.min(maxItemQuantity, quantity + 1))}
+                  disabled={quantity >= maxItemQuantity}
+                  className={`px-3 py-1.5 text-sm ${
+                    quantity >= maxItemQuantity
+                      ? 'text-slate-300 bg-slate-50 cursor-not-allowed'
+                      : 'hover:bg-slate-100 text-slate-700 cursor-pointer'
+                  }`}
+                  title={quantity >= maxItemQuantity ? `Maximum ${maxItemQuantity} per saree` : 'Increase quantity'}
                 >
                   +
                 </button>
               </div>
               <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
-                <Check className="w-3.5 h-3.5" /> Ready for dispatch
+                <Check className="w-3.5 h-3.5" /> Ready (Max {maxItemQuantity})
               </span>
             </div>
 

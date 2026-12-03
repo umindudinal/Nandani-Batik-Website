@@ -128,8 +128,9 @@ export default function WishlistModal() {
                     <div className="pt-3 mt-2 border-t border-stone-100">
                       <button
                         onClick={() => {
-                          addToCart(saree, 1);
-                          toggleWishlist(saree);
+                          if (addToCart(saree, 1)) {
+                            toggleWishlist(saree);
+                          }
                         }}
                         className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-2.5 px-4 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
                       >

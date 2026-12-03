@@ -16,6 +16,7 @@ export default function CartDrawer() {
     setIsCartOpen,
     removeFromCart,
     updateQuantity,
+    maxItemQuantity = 3,
     cartSubtotal,
     shippingFee,
     cartGrandTotal,
@@ -144,25 +145,38 @@ export default function CartDrawer() {
                     </div>
 
                     {/* Quantity Stepper & Item Total */}
-                    <div className="flex items-center justify-between pt-3 mt-2 border-t border-stone-100">
-                      <div className="flex items-center border border-stone-300 bg-white">
-                        <button
-                          onClick={() => updateQuantity(item.id, -1)}
-                          className="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-stone-900 transition-colors"
-                          aria-label="Decrease quantity"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="w-8 text-center text-xs font-semibold text-stone-800">
-                          {item.quantity}
-                        </span>
-                        <button
-                          onClick={() => updateQuantity(item.id, 1)}
-                          className="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-stone-900 transition-colors"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
+                    <div className="flex items-center justify-between pt-3 mt-2 border-t border-stone-100 gap-2">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center border border-stone-300 bg-white">
+                          <button
+                            onClick={() => updateQuantity(item.id, -1)}
+                            className="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus className="w-3 h-3" />
+                          </button>
+                          <span className="w-8 text-center text-xs font-semibold text-stone-800">
+                            {item.quantity}
+                          </span>
+                          <button
+                            onClick={() => updateQuantity(item.id, 1)}
+                            disabled={item.quantity >= maxItemQuantity}
+                            className={`w-7 h-7 flex items-center justify-center transition-colors ${
+                              item.quantity >= maxItemQuantity
+                                ? 'text-stone-300 bg-stone-50 cursor-not-allowed'
+                                : 'text-stone-600 hover:text-stone-900 cursor-pointer'
+                            }`}
+                            title={item.quantity >= maxItemQuantity ? `Maximum ${maxItemQuantity} per saree` : 'Increase quantity'}
+                            aria-label="Increase quantity"
+                          >
+                            <Plus className="w-3 h-3" />
+                          </button>
+                        </div>
+                        {item.quantity >= maxItemQuantity && (
+                          <span className="text-[10px] font-medium text-amber-700">
+                            Max {maxItemQuantity}
+                          </span>
+                        )}
                       </div>
 
                       <span className="text-xs font-serif font-medium text-stone-900">
