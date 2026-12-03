@@ -9,6 +9,7 @@ import {
   AlertCircle,
   Key,
 } from 'lucide-react';
+import { api } from '../api/client';
 
 export default function LoginPage({ onLoginSuccess }) {
   const [username, setUsername] = useState('');
@@ -18,43 +19,38 @@ export default function LoginPage({ onLoginSuccess }) {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Default credentials (can be overridden via environment variables)
-  const validUser = import.meta.env.VITE_ADMIN_USER || 'admin@nandanibatik.lk';
-  const validPass = import.meta.env.VITE_ADMIN_PASSWORD || 'nandani2026';
-
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
 
-    setTimeout(() => {
-      const cleanUser = username.trim().toLowerCase();
-      const isUserMatch =
-        cleanUser === validUser.toLowerCase() ||
-        cleanUser === 'admin' ||
-        cleanUser === 'nandani';
-      const isPassMatch = password === validPass;
+    try {
+      const data = await api.adminLogin(username.trim(), password);
+      const sessionData = {
+        user: data.admin?.email || data.admin?.username || username.trim(),
+        username: data.admin?.username || username.trim(),
+        fullName: data.admin?.fullName || 'Administrator',
+        role: data.admin?.role || 'Administrator',
+        token: data.token || `nb_admin_${Date.now()}`,
+        loginTime: new Date().toISOString(),
+      };
 
-      if (isUserMatch && isPassMatch) {
-        const sessionData = {
-          user: username.trim(),
-          role: 'Administrator',
-          token: `nb_session_${Date.now()}`,
-          loginTime: new Date().toISOString(),
-        };
-
-        if (rememberMe) {
-          localStorage.setItem('nandani_admin_auth', JSON.stringify(sessionData));
-        } else {
-          sessionStorage.setItem('nandani_admin_auth', JSON.stringify(sessionData));
-        }
-
-        onLoginSuccess(sessionData);
+      if (rememberMe) {
+        localStorage.setItem('nandani_admin_auth', JSON.stringify(sessionData));
       } else {
-        setError('Invalid username or password. Please verify your credentials.');
-        setIsLoading(false);
+        sessionStorage.setItem('nandani_admin_auth', JSON.stringify(sessionData));
       }
-    }, 400);
+
+      onLoginSuccess(sessionData);
+    } catch (err) {
+      const message =
+        err.name === 'AbortError'
+          ? 'Server request timed out. Please verify your Backend connection.'
+          : err.message || 'Invalid username or password. Please verify your credentials.';
+      setError(message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

@@ -10,6 +10,7 @@ import sareeRoutes from './routes/sareeRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import customerRoutes from './routes/customerRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 dotenv.config();
 
@@ -39,6 +40,7 @@ app.use('/api/sarees', sareeRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Start Server locally (Vercel invokes the exported Express app directly)
 if (!process.env.VERCEL) {

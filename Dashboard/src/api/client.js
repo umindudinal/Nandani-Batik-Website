@@ -156,4 +156,22 @@ export const api = {
     }
     return res.json();
   },
+
+  // Admin Authentication
+  async adminLogin(username, password) {
+    const res = await fetchWithTimeout(
+      `${API_BASE_URL}/admin/login`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      },
+      10000
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Authentication failed');
+    }
+    return data;
+  },
 };

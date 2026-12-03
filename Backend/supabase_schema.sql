@@ -115,6 +115,33 @@ CREATE POLICY "Allow order management" ON public.orders FOR ALL USING (true) WIT
 DROP POLICY IF EXISTS "Public manage customers" ON public.customers;
 CREATE POLICY "Public manage customers" ON public.customers FOR ALL USING (true) WITH CHECK (true);
 
+-- 4. ADMINS TABLE (Admin Dashboard Authentication)
+CREATE TABLE IF NOT EXISTS public.admins (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    username TEXT NOT NULL UNIQUE,
+    email TEXT UNIQUE,
+    password TEXT NOT NULL,
+    full_name TEXT DEFAULT 'Master Admin',
+    role TEXT DEFAULT 'Administrator',
+    is_active BOOLEAN DEFAULT TRUE,
+    last_login_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_admins_username ON public.admins(username);
+CREATE INDEX IF NOT EXISTS idx_admins_email ON public.admins(email);
+
+ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Backend manage admins" ON public.admins;
+CREATE POLICY "Backend manage admins" ON public.admins FOR ALL USING (true) WITH CHECK (true);
+
+-- Default Admin Account (Update password in Supabase Table Editor anytime)
+INSERT INTO public.admins (username, email, password, full_name, role)
+VALUES ('admin', 'admin@nandanibatik.lk', 'nandani2026', 'Nandani Batik Admin', 'Administrator')
+ON CONFLICT (username) DO NOTHING;
+
 -- 6. STORAGE BUCKET FOR SAREE IMAGES
 -- Run this or create a bucket named 'saree-images' from the Supabase Storage dashboard
 INSERT INTO storage.buckets (id, name, public) 
