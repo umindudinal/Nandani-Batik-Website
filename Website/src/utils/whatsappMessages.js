@@ -20,7 +20,7 @@ const PAYMENT_LABELS = {
   card: 'Online Card Payment',
 };
 
-/** Resolve a saree image path into a public HTTPS URL (replacing localhost/relative paths with Vercel URLs). */
+/** Resolve a saree image path into a public HTTPS URL (ignoring localhost-only disk uploads). */
 export function resolvePublicImageUrl(imgPath) {
   if (!imgPath || typeof imgPath !== 'string') return '';
   const trimmed = imgPath.trim();
@@ -30,21 +30,33 @@ export function resolvePublicImageUrl(imgPath) {
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       const parsed = new URL(trimmed);
       if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
-        const targetOrigin =
-          parsed.port === '5000' || parsed.pathname.startsWith('/uploads/')
-            ? PUBLIC_BACKEND_ORIGIN
-            : PUBLIC_SITE_ORIGIN;
-        return `${targetOrigin}${parsed.pathname}${parsed.search}`;
+        if (parsed.pathname.startsWith('/uploads/')) {
+          return '';
+        }
+        return `${PUBLIC_SITE_ORIGIN}${parsed.pathname}${parsed.search}`;
       }
       return parsed.href;
     }
 
-    const baseOrigin = trimmed.startsWith('/uploads/')
-      ? PUBLIC_BACKEND_ORIGIN
-      : PUBLIC_SITE_ORIGIN;
-    return new URL(trimmed, baseOrigin).href;
+    if (trimmed.startsWith('/uploads/')) {
+      return '';
+    }
+    return new URL(trimmed, PUBLIC_SITE_ORIGIN).href;
   } catch {
     return trimmed.replace(/\s+/g, '%20');
+  }
+}
+
+/** Resolve the OpenGraph preview URL (which renders the saree image card in WhatsApp and redirects to the product page). */
+export function resolveSareeShareUrl(sareeId) {
+  if (!sareeId) return '';
+  try {
+    return new URL(
+      `/api/sarees/${encodeURIComponent(sareeId)}/share`,
+      PUBLIC_BACKEND_ORIGIN
+    ).href;
+  } catch {
+    return '';
   }
 }
 
@@ -108,7 +120,11 @@ export function buildOrderWhatsAppMessage({
       lines.push(`${index + 1}. *${item.name}*${codePart}`);
       lines.push(`   Qty: ${qty} × Rs. ${price.toLocaleString()}`);
 
+      const shareUrl = resolveSareeShareUrl(item.id);
       const photoUrl = resolvePublicImageUrl(item.image);
+      if (shareUrl) {
+        lines.push(`   View: ${shareUrl}`);
+      }
       if (photoUrl) {
         lines.push(`   Image: ${photoUrl}`);
       }
@@ -151,14 +167,16 @@ export function buildSareeWhatsAppMessage({ saree, displayFabric, quantity = 1 }
     `*Quantity:* ${quantity}`,
   ];
 
+  const shareUrl = resolveSareeShareUrl(saree.id);
   const photoUrl = resolvePublicImageUrl(saree.image);
+  const pageUrl = resolveSareePageUrl(saree.id);
+  if (shareUrl) {
+    lines.push(`*Preview:* ${shareUrl}`);
+  } else if (pageUrl) {
+    lines.push(`*Link:* ${pageUrl}`);
+  }
   if (photoUrl) {
     lines.push(`*Image:* ${photoUrl}`);
-  }
-
-  const pageUrl = resolveSareePageUrl(saree.id);
-  if (pageUrl) {
-    lines.push(`*Link:* ${pageUrl}`);
   }
 
   lines.push('', 'Please let me know if this saree is available for islandwide delivery. Thank you!');

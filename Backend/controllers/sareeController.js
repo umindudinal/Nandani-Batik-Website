@@ -139,30 +139,94 @@ export async function getSarees(req, res) {
   }
 }
 
+async function findSareeRecordById(id) {
+  if (isSupabaseConfigured() && supabase) {
+    try {
+      const { data, error } = await supabase.from('sarees').select('*').eq('id', id).single();
+      if (error) throw error;
+      return mapDbSareeToJs(data);
+    } catch {
+      const snapshot = readCacheSnapshot();
+      return snapshot?.find((s) => s.id === id) || null;
+    }
+  }
+
+  const db = getLocalDb();
+  return (db.sarees || []).find((s) => s.id === id) || null;
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // 2. Get Single Saree
 export async function getSareeById(req, res) {
   try {
-    const { id } = req.params;
-
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data, error } = await supabase.from('sarees').select('*').eq('id', id).single();
-        if (error) throw error;
-        return res.json(mapDbSareeToJs(data));
-      } catch (supabaseErr) {
-        const snapshot = readCacheSnapshot();
-        const cachedItem = snapshot?.find((s) => s.id === id);
-        if (cachedItem) return res.json(cachedItem);
-        return res.status(404).json({ error: 'Saree not found' });
-      }
-    }
-
-    const db = getLocalDb();
-    const item = (db.sarees || []).find((s) => s.id === id);
+    const item = await findSareeRecordById(req.params.id);
     if (!item) return res.status(404).json({ error: 'Saree not found' });
     res.json(item);
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+}
+
+// OpenGraph Share Preview Page for WhatsApp link cards
+export async function shareSareePreview(req, res) {
+  try {
+    const siteOrigin = (process.env.PUBLIC_SITE_URL || 'https://nandanibatik.vercel.app').replace(
+      /\/+$/,
+      ''
+    );
+    const saree = await findSareeRecordById(req.params.id);
+    const targetUrl = saree
+      ? `${siteOrigin}/saree/${encodeURIComponent(saree.id)}`
+      : siteOrigin;
+
+    const title = saree
+      ? `${saree.name} — Rs. ${Number(saree.price || 0).toLocaleString()} | Nandani Batik`
+      : 'Nandani Batik | Handcrafted Sri Lankan Sarees';
+    const description = saree
+      ? `${saree.fabric || saree.fabricType || 'Handcrafted Batik Saree'} • Code: ${String(saree.id).toUpperCase()}`
+      : 'Authentic handcrafted Normal Voil and Super Voil batik sarees from Sri Lanka.';
+
+    let imageUrl = '';
+    const rawImg = String(saree?.image || '').trim();
+    if (rawImg && !rawImg.startsWith('data:')) {
+      if (rawImg.startsWith('https://') && !rawImg.includes('localhost')) {
+        imageUrl = rawImg;
+      } else if (rawImg.startsWith('/') && !rawImg.startsWith('/uploads/')) {
+        imageUrl = `${siteOrigin}${rawImg.replace(/\s+/g, '%20')}`;
+      }
+    }
+
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(title)}</title>
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="Nandani Batik" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${escapeHtml(targetUrl)}" />
+  ${imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />` : ''}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta http-equiv="refresh" content="0;url=${escapeHtml(targetUrl)}" />
+</head>
+<body>
+  <p>Redirecting to <a href="${escapeHtml(targetUrl)}">${escapeHtml(title)}</a>...</p>
+</body>
+</html>`;
+
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.send(html);
+  } catch (err) {
+    res.status(500).send('Unable to load saree preview');
   }
 }
 

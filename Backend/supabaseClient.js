@@ -15,7 +15,7 @@ export const isSupabaseConfigured = () => {
   );
 };
 
-const SUPABASE_TIMEOUT_MS = Number(process.env.SUPABASE_TIMEOUT_MS) || 7000;
+const SUPABASE_TIMEOUT_MS = Number(process.env.SUPABASE_TIMEOUT_MS) || 20000;
 
 const fetchWithTimeout = async (url, options = {}) => {
   const controller = new AbortController();
@@ -54,14 +54,14 @@ export async function uploadImageToSupabase(fileBuffer, fileName, mimeType) {
     throw new Error('Supabase is not configured yet');
   }
 
-  const cleanFileName = `${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+  const cleanFileName = `${Date.now()}-${Math.round(Math.random() * 1e6)}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
   const bucketName = 'saree-images';
 
   const { data, error } = await supabase.storage
     .from(bucketName)
     .upload(cleanFileName, fileBuffer, {
       contentType: mimeType,
-      upsert: true,
+      upsert: false,
     });
 
   if (error) {

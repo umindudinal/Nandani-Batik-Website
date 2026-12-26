@@ -150,7 +150,11 @@ DROP POLICY IF EXISTS "Public view saree images" ON storage.objects;
 CREATE POLICY "Public view saree images" ON storage.objects
 FOR SELECT USING (bucket_id = 'saree-images');
 
--- Policy to allow uploading saree images
+-- Policy to allow uploading & updating saree images
 DROP POLICY IF EXISTS "Public upload saree images" ON storage.objects;
 CREATE POLICY "Public upload saree images" ON storage.objects
 FOR INSERT WITH CHECK (bucket_id = 'saree-images');
+
+DROP POLICY IF EXISTS "Public update saree images" ON storage.objects;
+CREATE POLICY "Public update saree images" ON storage.objects
+FOR UPDATE USING (bucket_id = 'saree-images') WITH CHECK (bucket_id = 'saree-images');

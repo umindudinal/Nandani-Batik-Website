@@ -3,6 +3,7 @@ import {
   getSarees,
   getNextSareeCode,
   getSareeById,
+  shareSareePreview,
   createSaree,
   updateSaree,
   toggleSaree,
@@ -13,6 +14,7 @@ const router = Router();
 
 router.get('/', getSarees);
 router.get('/next-code', getNextSareeCode);
+router.get('/:id/share', shareSareePreview);
 router.get('/:id', getSareeById);
 router.post('/', createSaree);
 router.put('/:id', updateSaree);
