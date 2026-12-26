@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../api/client';
+import { evaluatePasswordStrength } from '../utils/passwordValidation';
 
 export default function LoginPage({ onLoginSuccess }) {
   const [isCheckingStatus, setIsCheckingStatus] = useState(true);
@@ -59,10 +60,14 @@ export default function LoginPage({ onLoginSuccess }) {
 
   const persistSession = (data, fallbackIdentifier) => {
     const sessionData = {
+      id: data.admin?.id || null,
       user: data.admin?.email || data.admin?.username || fallbackIdentifier,
       username: data.admin?.username || fallbackIdentifier,
+      email: data.admin?.email || '',
       fullName: data.admin?.fullName || 'Administrator',
       role: data.admin?.role || 'Administrator',
+      lastLoginAt: data.admin?.lastLoginAt || null,
+      createdAt: data.admin?.createdAt || null,
       token: data.token || `nb_admin_${Date.now()}`,
       loginTime: new Date().toISOString(),
     };
@@ -94,25 +99,9 @@ export default function LoginPage({ onLoginSuccess }) {
     }
   };
 
-  const passwordRules = [
-    { id: 'length', label: '8+ characters', met: regPassword.length >= 8 },
-    { id: 'upper', label: 'Uppercase (A-Z)', met: /[A-Z]/.test(regPassword) },
-    { id: 'lower', label: 'Lowercase (a-z)', met: /[a-z]/.test(regPassword) },
-    { id: 'number', label: 'Number (0-9)', met: /[0-9]/.test(regPassword) },
-    { id: 'special', label: 'Symbol (!@#$...)', met: /[^A-Za-z0-9]/.test(regPassword) },
-  ];
-  const passedRuleCount = passwordRules.filter((rule) => rule.met).length;
-  const isStrongPassword = passedRuleCount === passwordRules.length;
+  const { passwordRules, passedRuleCount, isStrongPassword, strengthMeta } =
+    evaluatePasswordStrength(regPassword);
   const passwordsMatch = Boolean(confirmPassword) && regPassword === confirmPassword;
-
-  const strengthMeta =
-    passedRuleCount <= 2
-      ? { label: 'Weak', barClass: 'bg-rose-500', textClass: 'text-rose-600' }
-      : passedRuleCount === 3
-        ? { label: 'Fair', barClass: 'bg-amber-500', textClass: 'text-amber-600' }
-        : passedRuleCount === 4
-          ? { label: 'Good', barClass: 'bg-sky-500', textClass: 'text-sky-600' }
-          : { label: 'Strong', barClass: 'bg-emerald-500', textClass: 'text-emerald-600' };
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -283,7 +272,7 @@ export default function LoginPage({ onLoginSuccess }) {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#0b1a30] hover:bg-[#162d52] text-white font-semibold py-3.5 px-4 rounded-full text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 group mt-2"
+              className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white font-semibold py-3.5 px-4 rounded-full text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 group mt-2"
             >
               {isLoading ? (
                 <span className="animate-pulse">Authenticating...</span>
@@ -312,7 +301,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Nandani Batik Admin"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
                 />
               </div>
             </div>
@@ -329,7 +318,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={regUsername}
                   onChange={(e) => setRegUsername(e.target.value)}
                   placeholder="e.g. admin"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
                 />
               </div>
 
@@ -343,7 +332,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
                   placeholder="nandanibathik@gmail.com"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
                 />
               </div>
             </div>
@@ -361,7 +350,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
                   placeholder="Create strong password"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-10 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
                 <button
                   type="button"
@@ -430,7 +419,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter strong password"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
               </div>
               {confirmPassword.length > 0 && (
@@ -467,7 +456,7 @@ export default function LoginPage({ onLoginSuccess }) {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#0b1a30] hover:bg-[#162d52] text-white font-semibold py-3.5 px-4 rounded-full text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 group mt-2"
+              className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white font-semibold py-3.5 px-4 rounded-full text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-60 group mt-2"
             >
               {isLoading ? (
                 <span className="animate-pulse">Creating Admin Account...</span>

@@ -4,6 +4,7 @@ import {
   ShoppingBag,
   Package,
   Users,
+  UserCog,
   X,
   LogOut,
 } from 'lucide-react';
@@ -12,6 +13,7 @@ export default function Sidebar({
   activeTab,
   setActiveTab,
   stats,
+  adminUser,
   isMobileOpen,
   onCloseMobile,
   onLogout,
@@ -40,6 +42,11 @@ export default function Sidebar({
       label: 'Customers',
       icon: Users,
       badge: stats?.totalCustomers,
+    },
+    {
+      id: 'profile',
+      label: 'Admin Profile',
+      icon: UserCog,
     },
   ];
 
@@ -139,9 +146,19 @@ export default function Sidebar({
           })}
         </nav>
 
-        {/* Admin User Footer with Logout Button */}
-        <div className="p-3.5 border-t border-slate-800/80 bg-slate-950/40 flex items-center justify-between gap-2.5 shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
+        {/* Admin User Footer with Profile Shortcut & Logout Button */}
+        <div className="p-3 border-t border-slate-800/80 bg-slate-950/40 flex items-center justify-between gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('profile');
+              if (onCloseMobile) onCloseMobile();
+            }}
+            className={`flex-1 flex items-center gap-2.5 min-w-0 p-1.5 rounded-lg text-left transition-colors cursor-pointer ${
+              activeTab === 'profile' ? 'bg-slate-800/80' : 'hover:bg-slate-800/50'
+            }`}
+            title="Open Admin Profile"
+          >
             <div className="w-8 h-8 rounded-full overflow-hidden border border-slate-700 bg-white shrink-0">
               <img
                 src="/nandani-logo.jpg"
@@ -150,15 +167,19 @@ export default function Sidebar({
               />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-medium text-slate-200 truncate">Nandani Batik</div>
-              <div className="text-[10px] text-slate-400 truncate">Store Administrator</div>
+              <div className="text-xs font-medium text-slate-200 truncate">
+                {adminUser?.fullName || 'Nandani Batik'}
+              </div>
+              <div className="text-[10px] text-slate-400 truncate">
+                {adminUser?.username ? `@${adminUser.username}` : adminUser?.role || 'Store Administrator'}
+              </div>
             </div>
-          </div>
+          </button>
 
           {onLogout && (
             <button
               onClick={onLogout}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
               title="Sign Out of Dashboard"
               aria-label="Sign Out"
             >

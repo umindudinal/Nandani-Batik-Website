@@ -5,33 +5,66 @@ import Overview from './components/Overview';
 import SareeList from './components/SareeList';
 import OrderList from './components/OrderList';
 import CustomerList from './components/CustomerList';
+import AdminProfile from './components/AdminProfile';
 import SareeModal from './components/SareeModal';
 import LoginPage from './components/LoginPage';
 import Toast from './components/Toast';
 import { api } from './api/client';
 import { Loader2 } from 'lucide-react';
 
-export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    try {
-      return !!(
-        localStorage.getItem('nandani_admin_auth') ||
-        sessionStorage.getItem('nandani_admin_auth')
-      );
-    } catch {
-      return false;
-    }
-  });
+function readStoredAdminAuth() {
+  try {
+    const raw =
+      localStorage.getItem('nandani_admin_auth') ||
+      sessionStorage.getItem('nandani_admin_auth');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
-  const handleLoginSuccess = () => {
+export default function App() {
+  const [adminUser, setAdminUser] = useState(readStoredAdminAuth);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(readStoredAdminAuth()));
+
+  const handleLoginSuccess = (sessionData) => {
+    setAdminUser(sessionData || readStoredAdminAuth());
     setIsAuthenticated(true);
   };
+
+  const handleAdminUpdated = useCallback((updatedAdmin) => {
+    if (!updatedAdmin) return;
+    setAdminUser((prev) => {
+      const merged = {
+        ...(prev || {}),
+        id: updatedAdmin.id ?? prev?.id ?? null,
+        username: updatedAdmin.username ?? prev?.username ?? '',
+        email: updatedAdmin.email ?? prev?.email ?? '',
+        user: updatedAdmin.email || updatedAdmin.username || prev?.user || '',
+        fullName: updatedAdmin.fullName ?? prev?.fullName ?? 'Administrator',
+        role: updatedAdmin.role ?? prev?.role ?? 'Administrator',
+        lastLoginAt: updatedAdmin.lastLoginAt ?? prev?.lastLoginAt ?? null,
+        createdAt: updatedAdmin.createdAt ?? prev?.createdAt ?? null,
+      };
+      try {
+        if (localStorage.getItem('nandani_admin_auth')) {
+          localStorage.setItem('nandani_admin_auth', JSON.stringify(merged));
+        } else if (sessionStorage.getItem('nandani_admin_auth')) {
+          sessionStorage.setItem('nandani_admin_auth', JSON.stringify(merged));
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      return merged;
+    });
+  }, []);
 
   const handleLogout = () => {
     try {
       localStorage.removeItem('nandani_admin_auth');
       sessionStorage.removeItem('nandani_admin_auth');
     } catch { }
+    setAdminUser(null);
     setIsAuthenticated(false);
     showToast('You have been signed out safely.', 'info');
   };
@@ -40,11 +73,11 @@ export default function App() {
     try {
       const search = new URLSearchParams(window.location.search);
       const tab = search.get('tab');
-      if (['overview', 'sarees', 'orders', 'customers'].includes(tab)) {
+      if (['overview', 'sarees', 'orders', 'customers', 'profile'].includes(tab)) {
         return tab;
       }
       const hash = window.location.hash.replace('#', '');
-      if (['overview', 'sarees', 'orders', 'customers'].includes(hash)) {
+      if (['overview', 'sarees', 'orders', 'customers', 'profile'].includes(hash)) {
         return hash;
       }
     } catch { }
@@ -178,6 +211,29 @@ export default function App() {
       window.removeEventListener('focus', handleFocus);
     };
   }, [isAuthenticated, loadAllData]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let active = true;
+    const stored = readStoredAdminAuth();
+    api
+      .getAdminProfile({
+        id: stored?.id,
+        username: stored?.username,
+        email: stored?.email,
+      })
+      .then((res) => {
+        if (active && res?.admin) {
+          handleAdminUpdated(res.admin);
+        }
+      })
+      .catch(() => {
+        // Ignore if backend is offline or legacy session
+      });
+    return () => {
+      active = false;
+    };
+  }, [isAuthenticated, handleAdminUpdated]);
 
   // Open modal for Adding
   const handleOpenAddModal = () => {
@@ -315,6 +371,7 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         stats={stats}
+        adminUser={adminUser}
         isMobileOpen={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
         onLogout={handleLogout}
@@ -324,6 +381,8 @@ export default function App() {
       <div className="flex-1 flex flex-col min-w-0 min-h-dvh lg:h-dvh lg:overflow-hidden">
         <Header
           activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          adminUser={adminUser}
           onRefresh={() => loadAllData(false)}
           isRefreshing={isRefreshing}
           onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -367,6 +426,15 @@ export default function App() {
               customers={customers}
               orders={orders}
               onDeleteCustomer={handleDeleteCustomer}
+            />
+          )}
+
+          {activeTab === 'profile' && (
+            <AdminProfile
+              adminUser={adminUser}
+              onAdminUpdated={handleAdminUpdated}
+              onLogout={handleLogout}
+              showToast={showToast}
             />
           )}
         </main>

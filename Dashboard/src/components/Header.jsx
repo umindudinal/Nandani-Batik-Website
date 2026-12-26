@@ -3,6 +3,8 @@ import { RefreshCw, Menu, LogOut } from 'lucide-react';
 
 export default function Header({
   activeTab,
+  setActiveTab,
+  adminUser,
   onRefresh,
   isRefreshing,
   onToggleMobileMenu,
@@ -24,6 +26,10 @@ export default function Header({
     customers: {
       title: 'Customer Directory & Profiles',
       subtitle: 'Review registered clients, contact numbers, primary delivery locations, and order histories',
+    },
+    profile: {
+      title: 'Admin Profile & Security',
+      subtitle: 'Manage administrator account details, login identity, and password security',
     },
   };
 
@@ -62,20 +68,34 @@ export default function Header({
           <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
         </button>
 
-        {/* Admin Avatar & Logout */}
+        {/* Admin Profile Trigger & Logout */}
         <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-          <div className="w-8 h-8 rounded-full overflow-hidden border border-slate-200 bg-white shadow-xs shrink-0">
-            <img
-              src="/nandani-logo.jpg"
-              alt="Nandani Batik"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab?.('profile')}
+            className={`flex items-center gap-2 rounded-full pr-2.5 pl-1 py-1 transition-colors cursor-pointer ${
+              activeTab === 'profile'
+                ? 'bg-slate-100 text-slate-900'
+                : 'hover:bg-slate-100/80 text-slate-700'
+            }`}
+            title="Admin Profile & Security"
+          >
+            <div className="w-7 h-7 rounded-full overflow-hidden border border-slate-200 bg-white shadow-xs shrink-0">
+              <img
+                src="/nandani-logo.jpg"
+                alt={adminUser?.fullName || 'Nandani Batik'}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <span className="hidden md:inline text-xs font-semibold max-w-[130px] truncate">
+              {adminUser?.fullName || 'Admin Profile'}
+            </span>
+          </button>
 
           {onLogout && (
             <button
               onClick={onLogout}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors ml-0.5 shrink-0"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors ml-0.5 shrink-0 cursor-pointer"
               title="Sign Out of Dashboard"
               aria-label="Sign Out"
             >

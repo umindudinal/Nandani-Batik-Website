@@ -200,4 +200,56 @@ export const api = {
     }
     return data;
   },
+
+  async getAdminProfile({ id, username, email } = {}) {
+    const query = new URLSearchParams();
+    if (id) query.append('id', id);
+    if (username) query.append('username', username);
+    if (email) query.append('email', email);
+    const qs = query.toString();
+    const res = await fetchWithTimeout(
+      `${API_BASE_URL}/admin/profile${qs ? `?${qs}` : ''}`,
+      {},
+      8000
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to load admin profile');
+    }
+    return data;
+  },
+
+  async updateAdminProfile(payload) {
+    const res = await fetchWithTimeout(
+      `${API_BASE_URL}/admin/profile`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      },
+      10000
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to update admin profile');
+    }
+    return data;
+  },
+
+  async changeAdminPassword(payload) {
+    const res = await fetchWithTimeout(
+      `${API_BASE_URL}/admin/password`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      },
+      10000
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to update admin password');
+    }
+    return data;
+  },
 };
