@@ -22,6 +22,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { buildOrderWhatsAppMessage } from '../utils/whatsappMessages';
 
 export default function CheckoutPage() {
   const {
@@ -119,12 +120,23 @@ export default function CheckoutPage() {
     }
 
     setIsSubmitting(true);
-    const refCode = `NB-${Math.floor(100000 + Math.random() * 900000)}`;
     const cleanEmail = (formData.email || '').trim().toLowerCase();
     const shouldCreatePassword = !customerProfile && createAccount && accountPassword.length >= 6;
 
+    const createLocalFallbackReference = () => {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Colombo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date());
+      const y = parts.find((p) => p.type === 'year')?.value || '2026';
+      const m = parts.find((p) => p.type === 'month')?.value || '01';
+      const d = parts.find((p) => p.type === 'day')?.value || '01';
+      return `NB-${y}${m}${d}-001`;
+    };
+
     const orderPayload = {
-      orderReference: refCode,
       customerName: formData.fullName,
       phone: formData.phone,
       whatsapp: formData.whatsapp || formData.phone,
@@ -145,6 +157,8 @@ export default function CheckoutPage() {
       shippingFee: shippingFee,
       grandTotal: cartGrandTotal,
     };
+
+    let resolvedOrderReference = null;
 
     try {
       const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -187,18 +201,25 @@ export default function CheckoutPage() {
         }
       }
 
-      // 2. Submit Order
-      await fetch(`${apiBase}/orders`, {
+      // 2. Submit Order (Backend assigns sequential NB-YYYYMMDD-001 reference)
+      const orderRes = await fetch(`${apiBase}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderPayload),
       });
+      if (orderRes.ok) {
+        const savedOrder = await orderRes.json().catch(() => null);
+        if (savedOrder?.orderReference) {
+          resolvedOrderReference = savedOrder.orderReference;
+        }
+      }
     } catch (err) {
       console.warn('Backend order sync offline, continuing with local confirmation:', err);
     }
 
     setConfirmedOrder({
       ...orderPayload,
+      orderReference: resolvedOrderReference || createLocalFallbackReference(),
       accountCreated: shouldCreatePassword,
       date: new Date().toLocaleDateString('en-US', {
         year: 'numeric',
@@ -237,25 +258,22 @@ export default function CheckoutPage() {
 
   const whatsappReceiptText = confirmedOrder
     ? encodeURIComponent(
-      `🌸 *NANDANI BATIK ATELIER — ORDER DISPATCH CONFIRMATION* 🌸\n\n` +
-      `• Order Ref: *${confirmedOrder.orderReference}*\n` +
-      `• Customer: ${confirmedOrder.customerName}\n` +
-      `• Contact Phone: ${confirmedOrder.phone}\n` +
-      `• Delivery Address: ${confirmedOrder.address}, ${confirmedOrder.city}, ${confirmedOrder.district}\n` +
-      `• Payment Method: ${paymentLabels[confirmedOrder.paymentMethod] || confirmedOrder.paymentMethod}\n\n` +
-      `*Ordered Sarees:*\n` +
-      confirmedOrder.items
-        .map(
-          (item) =>
-            `  - ${item.name} (${item.quantity} × Rs. ${item.price.toLocaleString()})`
-        )
-        .join('\n') +
-      `\n\n• Bag Subtotal: Rs. ${confirmedOrder.subtotal.toLocaleString()}` +
-      `\n• Islandwide Shipping: Rs. ${confirmedOrder.shippingFee.toLocaleString()}` +
-      `\n• *Grand Total: Rs. ${confirmedOrder.grandTotal.toLocaleString()}*` +
-      (confirmedOrder.notes ? `\n• Special Notes: ${confirmedOrder.notes}` : '') +
-      `\n\nPlease confirm my order dispatch!`
-    )
+        buildOrderWhatsAppMessage({
+          orderReference: confirmedOrder.orderReference,
+          customerName: confirmedOrder.customerName,
+          phone: confirmedOrder.phone,
+          address: confirmedOrder.address,
+          district: confirmedOrder.district,
+          city: confirmedOrder.city,
+          paymentMethod: confirmedOrder.paymentMethod,
+          items: confirmedOrder.items,
+          subtotal: confirmedOrder.subtotal,
+          shippingFee: confirmedOrder.shippingFee,
+          grandTotal: confirmedOrder.grandTotal,
+          notes: confirmedOrder.notes,
+          mode: 'confirmation',
+        })
+      )
     : '';
 
   // ORDER CONFIRMED VIEW (Prestigious Atelier Certificate)

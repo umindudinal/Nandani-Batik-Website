@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { buildOrderWhatsAppMessage } from '../utils/whatsappMessages';
 
 const ORDER_STEPS = [
   { key: 'pending', label: 'Order Placed', desc: 'Waiting for atelier confirmation' },
@@ -54,7 +55,7 @@ export default function TrackOrderPage() {
     const cleanPhone = (phoneVal || '').trim();
 
     if (!cleanRef || !cleanPhone) {
-      setError('Please enter both your Order Reference (e.g. NB-123456) and Phone Number.');
+      setError('Please enter both your Order Reference (e.g. NB-20261226-001) and Phone Number.');
       return;
     }
 
@@ -193,8 +194,8 @@ export default function TrackOrderPage() {
                   required
                   value={orderRef}
                   onChange={(e) => setOrderRef(e.target.value.toUpperCase())}
-                  placeholder="e.g. NB-482910"
-                  className="w-full bg-stone-50/70 focus:bg-white border border-stone-300 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-stone-900 font-mono placeholder:text-stone-400 focus:outline-none"
+                  placeholder="e.g. NB-20261226-001"
+                  className="w-full bg-stone-50/70 border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 font-mono focus:outline-none"
                 />
               </div>
             </div>
@@ -211,7 +212,7 @@ export default function TrackOrderPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. 077 123 4567"
-                  className="w-full bg-stone-50/70 focus:bg-white border border-stone-300 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-stone-900 placeholder:text-stone-400 focus:outline-none"
+                  className="w-full bg-stone-50/70 border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 focus:outline-none"
                 />
               </div>
             </div>
@@ -339,10 +340,29 @@ export default function TrackOrderPage() {
                 </h3>
                 <div className="divide-y divide-stone-100 border border-stone-200/80 rounded-xl px-3.5 bg-stone-50/40">
                   {trackedOrder.items.map((item, idx) => (
-                    <div key={idx} className="py-2.5 flex items-center justify-between gap-2">
-                      <span className="text-stone-800">
-                        {item.name} <span className="text-stone-400">× {item.quantity}</span>
-                      </span>
+                    <div key={idx} className="py-2.5 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="w-10 h-12 rounded-lg object-cover border border-stone-200 shrink-0 bg-white"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <div className="text-stone-800 font-medium truncate">
+                            {item.name} <span className="text-stone-400 font-normal">× {item.quantity}</span>
+                          </div>
+                          {item.id && (
+                            <span className="text-[10px] font-mono text-stone-500 uppercase">
+                              #{item.id}
+                            </span>
+                          )}
+                        </div>
+                      </div>
                       <span className="font-serif font-medium text-stone-900 shrink-0">
                         Rs. {(Number(item.price || 0) * Number(item.quantity || 1)).toLocaleString()}
                       </span>
@@ -392,7 +412,20 @@ export default function TrackOrderPage() {
               </span>
               <a
                 href={`https://wa.me/94713955066?text=${encodeURIComponent(
-                  `Hello Nandani Batik! I would like to check on my order ${trackedOrder.orderReference} (${phone}).`
+                  buildOrderWhatsAppMessage({
+                    orderReference: trackedOrder.orderReference,
+                    customerName: trackedOrder.customerName,
+                    phone,
+                    district: trackedOrder.district,
+                    city: trackedOrder.city,
+                    paymentMethod: trackedOrder.paymentMethod,
+                    status: trackedOrder.status,
+                    items: trackedOrder.items,
+                    subtotal: trackedOrder.subtotal,
+                    shippingFee: trackedOrder.shippingFee,
+                    grandTotal: trackedOrder.grandTotal,
+                    mode: 'inquiry',
+                  })
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

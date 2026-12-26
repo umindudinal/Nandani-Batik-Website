@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { buildOrderWhatsAppMessage } from '../utils/whatsappMessages';
 
 export default function CustomerProfilePage() {
   const {
@@ -506,7 +507,21 @@ export default function CustomerProfilePage() {
                       const statusInfo = getStatusBadge(order.status);
                       const items = Array.isArray(order.items) ? order.items : [];
                       const waMessage = encodeURIComponent(
-                        `Hello Nandani Batik! I would like to inquire regarding my order #${order.orderReference} (${customerProfile.fullName}).`
+                        buildOrderWhatsAppMessage({
+                          orderReference: order.orderReference,
+                          customerName: order.customerName || customerProfile.fullName,
+                          phone: order.phone || customerProfile.phone,
+                          address: order.address,
+                          district: order.district,
+                          city: order.city,
+                          paymentMethod: order.paymentMethod,
+                          status: order.status,
+                          items,
+                          subtotal: order.subtotal,
+                          shippingFee: order.shippingFee,
+                          grandTotal: order.grandTotal,
+                          mode: 'inquiry',
+                        })
                       );
                       const waUrl = `https://wa.me/94713955066?text=${waMessage}`;
 

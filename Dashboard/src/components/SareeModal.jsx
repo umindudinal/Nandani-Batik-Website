@@ -88,14 +88,43 @@ export const WASH_CARE_OPTIONS = [
   'Do not soak; gentle hand wash and iron on reverse side with low-medium heat',
 ];
 
+function getPreviewNextSareeCode(existingSarees = []) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Colombo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === 'year')?.value || String(new Date().getFullYear());
+  const m =
+    parts.find((p) => p.type === 'month')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
+  const d =
+    parts.find((p) => p.type === 'day')?.value || String(new Date().getDate()).padStart(2, '0');
+  const prefix = `NB-${y}${m}${d}-`;
+
+  let maxSeq = 0;
+  for (const s of existingSarees || []) {
+    const id = typeof s?.id === 'string' ? s.id : '';
+    if (!id.startsWith(prefix)) continue;
+    const tail = id.slice(prefix.length);
+    if (/^\d+$/.test(tail)) {
+      const num = parseInt(tail, 10);
+      if (num > maxSeq) maxSeq = num;
+    }
+  }
+  return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+}
+
 export default function SareeModal({
   isOpen,
   onClose,
   initialData,
+  existingSarees = [],
   onSave,
 }) {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
+    id: '',
     name: '',
     sinhalaName: '',
     fabricType: 'Normal Voil Sarees',
@@ -163,7 +192,9 @@ export default function SareeModal({
         washCare: Boolean(initialData.washCare && !WASH_CARE_OPTIONS.includes(initialData.washCare)),
       });
     } else {
+      const previewCode = getPreviewNextSareeCode(existingSarees);
       setFormData({
+        id: previewCode,
         name: '',
         sinhalaName: '',
         fabricType: 'Normal Voil Sarees',
@@ -201,6 +232,28 @@ export default function SareeModal({
     }
     setCurrentStep(1);
     setStepError(null);
+
+    if (isOpen && !initialData) {
+      let active = true;
+      api
+        .getNextSareeCode()
+        .then((res) => {
+          if (active && res?.code) {
+            setFormData((prev) =>
+              prev.id === getPreviewNextSareeCode(existingSarees) || !prev.id
+                ? { ...prev, id: res.code }
+                : prev
+            );
+          }
+        })
+        .catch(() => {
+          // Keep instant local preview code if backend request fails
+        });
+      return () => {
+        active = false;
+      };
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialData, isOpen]);
 
   if (!isOpen) return null;
@@ -392,6 +445,7 @@ export default function SareeModal({
 
       const payload = {
         ...formData,
+        id: (formData.id || '').trim() || undefined,
         category: fabricMeta.category,
         categoryLabel: formData.fabricType,
         fabric: fabricMeta.fabric,
@@ -507,6 +561,29 @@ export default function SareeModal({
           {/* STEP 1: GENERAL INFORMATION */}
           {currentStep === 1 && (
             <div className="space-y-4 animate-in fade-in-50 duration-150">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-medium text-slate-700">
+                    Saree Code / SKU
+                  </label>
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                    {initialData ? 'Locked SKU' : 'Auto-Generated'}
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  disabled={Boolean(initialData)}
+                  value={formData.id || ''}
+                  onChange={(e) => setFormData({ ...formData, id: e.target.value })}
+                  placeholder="NB-20261226-001"
+                  className={`w-full text-xs p-2.5 border border-slate-200 rounded-lg font-mono focus:outline-none ${
+                    initialData
+                      ? 'bg-slate-50 text-slate-500 cursor-not-allowed'
+                      : 'bg-slate-50/70 text-slate-900'
+                  }`}
+                />
+              </div>
+
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
                   Saree Name (English) <span className="text-rose-500">*</span>

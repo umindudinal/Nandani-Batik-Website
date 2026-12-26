@@ -304,8 +304,15 @@ export default function OrderList({
                               <div className="font-medium text-slate-800 truncate">
                                 {item.name}
                               </div>
-                              <div className="text-[11px] text-slate-400 font-mono">
-                                Rs. {Number(item.price).toLocaleString()} × {item.quantity || 1}
+                              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 font-mono mt-0.5">
+                                {item.id && (
+                                  <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                                    #{item.id}
+                                  </span>
+                                )}
+                                <span>
+                                  Rs. {Number(item.price).toLocaleString()} × {item.quantity || 1}
+                                </span>
                               </div>
                             </div>
                           </div>

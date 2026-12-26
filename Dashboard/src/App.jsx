@@ -445,6 +445,7 @@ export default function App() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         initialData={editingSaree}
+        existingSarees={sarees}
         onSave={handleSaveSaree}
       />
 

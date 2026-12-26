@@ -3,6 +3,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { supabase, isSupabaseConfigured, getLocalDb, saveLocalDb } from '../config/db.js';
 import { mapDbSareeToJs, mapJsSareeToDb } from '../utils/mappers.js';
+import {
+  getColomboDateKey,
+  getNextSequenceFromRefs,
+  formatSequentialReference,
+} from '../utils/referenceGenerator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -161,14 +166,49 @@ export async function getSareeById(req, res) {
   }
 }
 
+async function resolveNextSareeCode() {
+  const dateKey = getColomboDateKey();
+  const prefix = `NB-${dateKey}-`;
+
+  if (isSupabaseConfigured() && supabase) {
+    const { data, error } = await supabase
+      .from('sarees')
+      .select('id')
+      .like('id', `${prefix}%`);
+    if (error) throw error;
+    const nextSeq = getNextSequenceFromRefs(
+      (data || []).map((row) => row.id),
+      prefix
+    );
+    return formatSequentialReference(prefix, nextSeq);
+  }
+
+  const db = getLocalDb();
+  const nextSeq = getNextSequenceFromRefs(
+    (db.sarees || []).map((s) => s.id),
+    prefix
+  );
+  return formatSequentialReference(prefix, nextSeq);
+}
+
+// Next Saree Code Preview (`NB-YYYYMMDD-001`)
+export async function getNextSareeCode(req, res) {
+  try {
+    const code = await resolveNextSareeCode();
+    return res.json({ code });
+  } catch (err) {
+    console.error('Error computing next saree code:', err);
+    res.status(500).json({ error: err.message || 'Unable to generate saree code' });
+  }
+}
+
 // 3. Create Saree
 export async function createSaree(req, res) {
   try {
     const body = req.body;
-    const sareeId = body.id || `nb-saree-${Date.now().toString().slice(-6)}`;
-    const newSaree = {
+    const explicitId = body.id ? String(body.id).trim() : '';
+    const baseSaree = {
       ...body,
-      id: sareeId,
       inStock: body.inStock !== undefined ? Boolean(body.inStock) : true,
       isNew: body.isNew !== undefined ? Boolean(body.isNew) : true,
       isBestseller: body.isBestseller !== undefined ? Boolean(body.isBestseller) : false,
@@ -179,13 +219,29 @@ export async function createSaree(req, res) {
     };
 
     if (isSupabaseConfigured() && supabase) {
-      const dbPayload = mapJsSareeToDb(newSaree);
-      dbPayload.created_at = newSaree.createdAt;
+      let data = null;
 
-      let { data, error } = await supabase.from('sarees').insert([dbPayload]).select().single();
-      if (error) {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const candidateId =
+          attempt === 0 && explicitId ? explicitId : await resolveNextSareeCode();
+        const candidateSaree = { ...baseSaree, id: candidateId };
+        const dbPayload = mapJsSareeToDb(candidateSaree);
+        dbPayload.created_at = candidateSaree.createdAt;
+
+        const insertRes = await supabase.from('sarees').insert([dbPayload]).select().single();
+
+        if (!insertRes.error) {
+          data = insertRes.data;
+          break;
+        }
+
+        // If duplicate primary key on auto-generated code, regenerate next sequence and retry
+        if (insertRes.error.code === '23505' && attempt < 4) {
+          continue;
+        }
+
         // If Supabase table is missing the newly added taxonomy columns, retry gracefully
-        if (error.message && error.message.includes('schema cache')) {
+        if (insertRes.error.message && insertRes.error.message.includes('schema cache')) {
           console.warn('Supabase schema cache notice: columns missing in database table. Retrying with legacy columns...');
           const fallbackPayload = { ...dbPayload };
           delete fallbackPayload.fabric_type;
@@ -196,17 +252,18 @@ export async function createSaree(req, res) {
           if (!retry.error) {
             const mapped = {
               ...mapDbSareeToJs(retry.data),
-              fabricType: newSaree.fabricType,
-              designType: newSaree.designType,
-              colourType: newSaree.colourType,
-              mainColour: newSaree.mainColour,
+              fabricType: candidateSaree.fabricType,
+              designType: candidateSaree.designType,
+              colourType: candidateSaree.colourType,
+              mainColour: candidateSaree.mainColour,
             };
             upsertCachedSaree(mapped);
             return res.status(201).json(mapped);
           }
         }
-        throw error;
+        throw insertRes.error;
       }
+
       const mapped = mapDbSareeToJs(data);
       upsertCachedSaree(mapped);
       return res.status(201).json(mapped);
@@ -214,6 +271,11 @@ export async function createSaree(req, res) {
 
     // Local DB
     const db = getLocalDb();
+    const fallbackId = await resolveNextSareeCode();
+    const newSaree = {
+      ...baseSaree,
+      id: explicitId || fallbackId,
+    };
     db.sarees.unshift(newSaree);
     saveLocalDb(db);
     res.status(201).json(newSaree);

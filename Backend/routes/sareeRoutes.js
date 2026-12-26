@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   getSarees,
+  getNextSareeCode,
   getSareeById,
   createSaree,
   updateSaree,
@@ -11,6 +12,7 @@ import {
 const router = Router();
 
 router.get('/', getSarees);
+router.get('/next-code', getNextSareeCode);
 router.get('/:id', getSareeById);
 router.post('/', createSaree);
 router.put('/:id', updateSaree);

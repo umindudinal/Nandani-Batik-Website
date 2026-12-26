@@ -51,6 +51,12 @@ export const api = {
     return res.json();
   },
 
+  async getNextSareeCode() {
+    const res = await fetchWithTimeout(`${API_BASE_URL}/sarees/next-code`, {}, 8000);
+    if (!res.ok) throw new Error('Failed to generate saree code');
+    return res.json();
+  },
+
   async createSaree(data) {
     const res = await fetch(`${API_BASE_URL}/sarees`, {
       method: 'POST',

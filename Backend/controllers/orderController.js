@@ -1,5 +1,10 @@
 import { supabase, isSupabaseConfigured, getLocalDb, saveLocalDb } from '../config/db.js';
 import { mapDbOrderToJs, mapJsOrderToDb } from '../utils/mappers.js';
+import {
+  getColomboDateKey,
+  getNextSequenceFromRefs,
+  formatSequentialReference,
+} from '../utils/referenceGenerator.js';
 
 // 1. List Orders
 export async function getOrders(req, res) {
@@ -81,20 +86,50 @@ export async function getOrders(req, res) {
 export async function createOrder(req, res) {
   try {
     const body = req.body;
-    const orderReference = body.orderReference || `NB-${Math.floor(100000 + Math.random() * 900000)}`;
+    const explicitRef = body.orderReference ? String(body.orderReference).trim() : '';
+    const dateKey = getColomboDateKey();
+    const prefix = `NB-${dateKey}-`;
 
-    const newOrder = {
+    const baseOrder = {
       ...body,
-      orderReference,
       status: body.status || 'pending',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
 
     if (isSupabaseConfigured() && supabase) {
-      const dbPayload = mapJsOrderToDb(newOrder);
-      const { data, error } = await supabase.from('orders').insert([dbPayload]).select().single();
-      if (error) throw error;
+      let data = null;
+
+      for (let attempt = 0; attempt < 5; attempt++) {
+        let nextRef = explicitRef;
+        if (!nextRef) {
+          const { data: existingRefs, error: refErr } = await supabase
+            .from('orders')
+            .select('order_reference')
+            .like('order_reference', `${prefix}%`);
+          if (refErr) throw refErr;
+
+          const nextSeq = getNextSequenceFromRefs(
+            (existingRefs || []).map((r) => r.order_reference),
+            prefix
+          );
+          nextRef = formatSequentialReference(prefix, nextSeq);
+        }
+
+        const dbPayload = mapJsOrderToDb({ ...baseOrder, orderReference: nextRef });
+        const insertRes = await supabase.from('orders').insert([dbPayload]).select().single();
+
+        if (!insertRes.error) {
+          data = insertRes.data;
+          break;
+        }
+
+        // Retry with refreshed sequence if two concurrent orders generated the same reference
+        if (insertRes.error.code === '23505' && !explicitRef && attempt < 4) {
+          continue;
+        }
+        throw insertRes.error;
+      }
 
       // Automatically sync customer in Supabase customers table
       try {
@@ -149,7 +184,15 @@ export async function createOrder(req, res) {
     }
 
     const db = getLocalDb();
-    newOrder.id = `ord-${Date.now()}`;
+    const localSeq = getNextSequenceFromRefs(
+      (db.orders || []).map((o) => o.orderReference),
+      prefix
+    );
+    const newOrder = {
+      ...baseOrder,
+      orderReference: explicitRef || formatSequentialReference(prefix, localSeq),
+      id: `ord-${Date.now()}`,
+    };
     db.orders.unshift(newOrder);
 
     // Automatically sync customer in local DB

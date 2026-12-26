@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import SareeCard from '../components/sarees/SareeCard';
+import { buildSareeWhatsAppMessage } from '../utils/whatsappMessages';
 
 export default function SareeDetailPage() {
   const {
@@ -88,13 +89,7 @@ export default function SareeDetailPage() {
         : saree.fabric || saree.fabricType || '100% Cotton Voile';
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Nandani Batik! 🌸 I would like to inquire about this saree:\n\n` +
-      `• Saree: ${saree.name}\n` +
-      `• Code: ${saree.id.toUpperCase()}\n` +
-      `• Fabric: ${displayFabric}\n` +
-      `• Price: Rs. ${saree.price.toLocaleString()}\n` +
-      `• Quantity: ${quantity}\n\n` +
-      `Please let me know if this piece is available for islandwide delivery!`
+    buildSareeWhatsAppMessage({ saree, displayFabric, quantity })
   );
 
   const handleShare = () => {
@@ -464,7 +459,7 @@ export default function SareeDetailPage() {
                 </button>
                 {openAccordion === 'details' && (
                   <div className="pb-4 text-stone-600 space-y-3 font-light leading-relaxed">
-                    <div className="rounded-xl border border-stone-200/80 bg-white/70 divide-y divide-stone-200/70 overflow-hidden text-xs">
+                    <div className="rounded-xl border border-stone-200/80 bg-white/70 divide-y overflow-hidden text-xs">
                       <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
                         <span className="font-medium text-stone-700">Fabric</span>
                         <span className="col-span-2 text-stone-600">{displayFabric}</span>
