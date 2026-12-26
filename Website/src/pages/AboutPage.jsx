@@ -1,291 +1,273 @@
 import React from 'react';
 import {
-  Sparkles,
   ShieldCheck,
   Feather,
-  Droplets,
-  Flame,
-  Wind,
-  Layers,
-  Users,
+  Heart,
+  Sparkles,
   ArrowRight,
   MessageCircle,
-  Heart,
-  Check,
+  MapPin,
+  Truck,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import bg_1 from '../assets/images/sarees/saree 1.2.png';
-import bg_2 from '../assets/images/sarees/saree 3.1.png';
+import { CONTACT_INFO } from '../data/contactInfo';
+import saree_1_2 from '../assets/images/sarees/saree 1.2.png';
+import saree_3_1 from '../assets/images/sarees/saree 3.1.png';
 
 export default function AboutPage({ setActivePage }) {
   const { navigateTo } = useCart();
 
-  const handleShopNavigation = (category = 'all') => {
+  const handleNav = (page, category = 'all') => {
     if (navigateTo) {
-      navigateTo('shop', category);
+      navigateTo(page, category);
     } else if (setActivePage) {
-      setActivePage('shop');
+      setActivePage(page);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const pillars = [
+  const highlights = [
     {
-      title: '100% Hand-Drawn Wax Resist',
-      description:
-        'We never use machine roller prints or digital screen transfers. Every line, swirl, and border is drawn by human hands, carrying the breath and soul of Sri Lankan craftsmanship.',
+      label: 'Craftsmanship',
+      value: '100% Batik',
+      note: 'Genuine hand-waxed artistry',
     },
     {
-      title: 'Fine Normal & Super Voile Fabrics',
-      description:
-        'We craft exclusively on breathable Normal Voil and ultra-soft Super Voil fabrics — rejecting heavy synthetic polyesters — so every drape stays airy, graceful, and comfortable in tropical heat.',
+      label: 'Signature Fabrics',
+      value: '2 Voile Weaves',
+      note: 'Normal Voil & Super Voil',
     },
     {
-      title: 'Sustaining Female Artisan Clusters',
-      description:
-        'Over 70% of our batik illustrators and dyers are women from rural cottage communities. We ensure dignified working environments, fair living wages, and generational skill transfer.',
+      label: 'Islandwide Reach',
+      value: '25 Districts',
+      note: 'Cash on Delivery available',
     },
     {
-      title: 'Heirlooms Crafted to Endure',
+      label: 'Our Showroom',
+      value: 'Medirigiriya',
+      note: 'Nandani Saree Center',
+    },
+  ];
+
+  const values = [
+    {
+      num: '01',
+      icon: ShieldCheck,
+      title: '100% Authentic Batik Artistry',
       description:
-        'A Nandani saree is not designed for a fleeting season. Our reactive dye bonds and hand-finished hems ensure these drapes will be worn by mothers and cherished by daughters.',
+        'We never use flat synthetic prints or machine transfers. Every Nandani saree carries genuine hand-waxed motifs with rich depth on both sides of the fabric.',
+    },
+    {
+      num: '02',
+      icon: Feather,
+      title: 'Normal Voil & Super Voil Exclusively',
+      description:
+        'We craft exclusively with breathable Normal Voil and ultra-soft Super Voil weaves tailored for graceful draping and cool comfort in Sri Lanka’s tropical climate.',
+    },
+    {
+      num: '03',
+      icon: Heart,
+      title: 'Empowering Local Artisans',
+      description:
+        'Our batik sarees are crafted in partnership with dedicated Sri Lankan women artisans, supporting family livelihoods and preserving traditional cultural heritage.',
+    },
+    {
+      num: '04',
+      icon: Sparkles,
+      title: 'Lasting Colour & Complete Drapes',
+      description:
+        'Vibrant, colourfast finishes engineered to resist fading wash after wash, thoughtfully paired with a matching unstitched batik blouse piece.',
     },
   ];
 
   return (
     <div className="bg-brand-cream min-h-screen text-stone-800 antialiased selection:bg-[#0b1a30] selection:text-white">
-      {/* Editorial Header / Hero */}
-      <section className="relative border-b border-stone-200/80 bg-white/70 overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20 text-center">
-          {/* Atelier Kicker */}
-          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
-            <span>Nandani Batik Atelier • Est. in Ceylon</span>
-          </div>
+      {/* 1. EDITORIAL SPLIT BRAND STORY HERO */}
+      <section className="bg-white border-b border-stone-200/80 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Story Column */}
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left">
 
-          {/* Grand Title */}
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-stone-900 tracking-tight leading-[1.15] mb-4 max-w-3xl mx-auto">
-            The Living Art of Ceylon Wax Batik
-          </h1>
+              <h1 className="font-serif text-3xl sm:text-5xl font-normal text-[#0b1a30] tracking-tight leading-[1.12]">
+                Celebrating Authentic Sri Lankan Voile Batik
+              </h1>
 
-          {/* Subtitle */}
-          <p className="font-serif italic text-base sm:text-lg text-amber-900/85 mb-6">
-            Nandani Batik — Celebrating Sri Lankan Heritage and Generational Craftsmanship
-          </p>
-
-          {/* Lead Paragraph */}
-          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-            In an era flooded with machine-printed synthetics, Nandani Batik preserves the sacred patience of authentic wax-resist textile art. Every drape begins as breathable Normal Voil or ultra-soft Super Voil fabric, transformed by master artisans through hot molten beeswax, brass canting pens, and generational intuition.
-          </p>
-
-          {/* Heritage Seals */}
-          <div className="mt-8 pt-6 border-t border-stone-200/70 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-widest text-stone-500 font-medium">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-stone-700" />
-              100% Hand-Drawn Wax
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <Feather className="w-3.5 h-3.5 text-stone-700" />
-              Normal Voil & Super Voil
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <Heart className="w-3.5 h-3.5 text-stone-700" />
-              Ethically Handcrafted
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content Area */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-20 sm:space-y-28">
-        {/* SECTION 1: Editorial Split — Story & Brand Seal */}
-        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 items-center">
-          {/* Portrait Image Showcase with Luxury Frame */}
-          <div className="md:col-span-5 relative">
-            <div className="relative aspect-3/4 rounded-2xl bg-stone-100 overflow-hidden border border-stone-300/80 shadow-md">
-              <img
-                src={bg_1}
-                alt="Handcrafted Nandani Batik Saree in Sri Lanka"
-                className="w-full h-full object-cover object-top filter contrast-[1.02]"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 text-white text-[11px] font-light tracking-wide bg-black/40 backdrop-blur-xs p-3 rounded-xl border border-white/20">
-                <span className="font-serif italic block text-amber-200 text-xs">
-                  The Voile Batik Atelier
-                </span>
-                Fine Super Voil with hand-drawn beeswax flora
+              <div className="space-y-3.5 text-xs sm:text-sm text-stone-600 font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p>
+                  Born from a deep love for Sri Lankan heritage, Nandani Batik brings you thoughtfully handcrafted Normal Voil and Super Voil batik sarees designed for timeless everyday elegance and cherished family celebrations.
+                </p>
+                <p>
+                  From soft florals to classic traditional motifs, every piece reflects patient human artistry — never mass-produced digital prints — so each drape feels uniquely yours.
+                </p>
               </div>
-            </div>
 
-            {/* Circular Atelier Seal Accent */}
-            <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-white border border-stone-200 shadow-lg p-1.5 hidden sm:flex items-center justify-center">
-              <div className="w-full h-full rounded-full border border-stone-300 flex flex-col items-center justify-center text-center p-1 bg-brand-cream">
-                <span className="font-serif text-[9px] font-semibold tracking-wider text-stone-900 leading-none">
-                  NANDANI
-                </span>
-                <span className="text-[7px] uppercase tracking-widest text-amber-800 font-sans mt-0.5">
-                  CEYLON
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Narrative Column */}
-          <div className="md:col-span-7 space-y-6">
-            <div className="space-y-2">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block">
-                The Atelier Philosophy
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-stone-900 leading-snug">
-                Why Authentic Wax Batik Is Irreplaceable
-              </h2>
-            </div>
-
-            <div className="space-y-4 text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-              <p>
-                When you drape a Nandani saree, you are wearing an original oil-and-dye painting created over dozens of hours. Unlike flat industrial printing, authentic wax-resist batik penetrates through both sides of the fabric, ensuring that the back of the saree mirrors the radiant richness of the front.
-              </p>
-              <p>
-                The distinctive micro-crackle veins running through our motifs are born from the natural flexing of dried beeswax during cold dyeing. No two sarees can ever be identical; every single piece holds subtle, unrepeatable variations that serve as the fingerprint of its maker.
-              </p>
-              <p>
-                From ultra-soft Super Voil drapes for special occasions to featherweight Normal Voil sarees for everyday grace, our creations carry forward a proud legacy of Sri Lankan cultural identity.
-              </p>
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => handleShopNavigation('all')}
-                className="bg-[#0b1a30] hover:bg-stone-800 text-white px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium transition-colors flex items-center gap-2 cursor-pointer"
-              >
-                <span>View Atelier Catalog</span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
-              </button>
-
-              <button
-                onClick={() => handleShopNavigation('super-voil')}
-                className="border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
-              >
-                Super Voil Collection
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Visual Editorial Interlude — Voile Craft & Heritage */}
-        <section className="relative bg-[#0b1a30] text-white rounded-3xl overflow-hidden p-7 sm:p-14 border border-stone-800 shadow-xl">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-7 space-y-4">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-semibold block">
-                Voile Craft & Signature Heritage
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight">
-                Fine Super Voil & Signature Batik Drapes
-              </h3>
-              <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed max-w-xl pt-1">
-                For over a decade, Nandani Batik has hand-crafted breathable Normal Voil and ultra-soft Super Voil sarees celebrating Sri Lankan cultural artistry. Every signature piece is hand-waxed and immersion-dyed in rich, enduring colourways for unforgettable occasions.
-              </p>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
                 <button
-                  onClick={() => handleShopNavigation('super-voil')}
-                  className="bg-white hover:bg-stone-100 text-[#0b1a30] px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  onClick={() => handleNav('shop', 'all')}
+                  className="bg-[#0b1a30] hover:bg-brand-blue-800 text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
                 >
-                  <span>Explore Super Voil Collection</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-900" />
+                  <span>Explore Saree Collection</span>
+                  <ArrowRight className="w-4 h-4 text-amber-300" />
+                </button>
+
+                <button
+                  onClick={() => handleNav('contact')}
+                  className="border border-stone-300 hover:border-[#0b1a30] text-stone-800 px-6 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-amber-700" />
+                  <span>Visit Showroom</span>
                 </button>
               </div>
             </div>
 
-            <div className="md:col-span-5 relative">
-              <div className="aspect-4/5 rounded-2xl bg-stone-900 overflow-hidden border border-white/20 shadow-lg">
-                <img
-                  src={bg_2}
-                  alt="Nandani Batik Super Voil Saree"
-                  className="w-full h-full object-cover object-top filter brightness-95"
-                />
+            {/* Right Asymmetric Portrait Collage */}
+            <div className="lg:col-span-6">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 items-center max-w-lg mx-auto">
+                <div className="aspect-3/4 rounded-3xl overflow-hidden border border-stone-200/80 shadow-md bg-stone-100 -translate-y-2 sm:-translate-y-3">
+                  <img
+                    src={saree_3_1}
+                    alt="Crimson Traditional Mandala Voile Batik Saree"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="aspect-3/4 rounded-3xl overflow-hidden border border-stone-200/80 shadow-md bg-stone-100 translate-y-2 sm:translate-y-3">
+                  <img
+                    src={saree_1_2}
+                    alt="Handcrafted Colorful Star Motif Batik Saree"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* SECTION 4: The Nandani Atelier Pledge (Authentic Values) */}
-        <section className="space-y-10">
-          <div className="text-center max-w-xl mx-auto">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block mb-1">
-              Ethical Standards
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
-              The Atelier Pledge
-            </h2>
-            <p className="text-xs text-stone-500 font-light mt-1">
-              Our craftsmanship standards and ethical values
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-            {pillars.map((pillar, idx) => (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 sm:space-y-16">
+        {/* 2. DARK SAPPHIRE HIGHLIGHTS BANNER */}
+        <section className="bg-[#0b1a30] text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 relative z-10">
+            {highlights.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white p-7 sm:p-8 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-3"
+                className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-1.5"
               >
-                <div className="w-8 h-8 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-800">
-                  <Check className="w-4 h-4 stroke-2" />
+                <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300 block">
+                  {item.label}
+                </span>
+                <div className="font-serif text-xl sm:text-2xl font-medium text-white">
+                  {item.value}
                 </div>
-                <div>
-                  <h3 className="font-serif text-base sm:text-lg text-stone-900 font-medium">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <p className="text-xs text-stone-600 font-light leading-relaxed">
-                  {pillar.description}
+                <p className="text-[11px] sm:text-xs text-slate-300 font-light">
+                  {item.note}
                 </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* SECTION 5: Master Artisan Quote & WhatsApp Concierge */}
-        <section className="bg-white border border-stone-300/80 rounded-2xl p-8 sm:p-14 text-center max-w-3xl mx-auto space-y-8 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
-          {/* Brand Seal */}
-          <div className="w-16 h-16 rounded-full border-2 border-stone-300 mx-auto overflow-hidden shadow-xs">
-            <img
-              src="/nandani-logo.jpg"
-              alt="Nandani Batik Seal"
-              className="w-full h-full object-cover"
-            />
+        {/* 3. WHY CHOOSE NANDANI BATIK (4 BENTO PILLAR CARDS) */}
+        <section className="space-y-8">
+          <div className="text-center max-w-xl mx-auto">
+            <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-amber-800 font-semibold block mb-1">
+              Our Promise
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0b1a30]">
+              What Defines Nandani Batik
+            </h2>
+            <p className="text-xs text-stone-500 font-light mt-1">
+              Quality standards crafted into every Normal Voil and Super Voil saree
+            </p>
           </div>
 
-          {/* Quotation */}
-          <blockquote className="space-y-3 max-w-xl mx-auto">
-            <p className="font-serif italic text-base sm:text-lg text-stone-900 leading-relaxed">
-              "A batik saree is never merely a garment; it is a living painting woven from the patience, devotion, and heartfelt artistry of a Sri Lankan craftswoman."
-            </p>
-            <cite className="block text-xs uppercase tracking-[0.2em] text-stone-500 font-medium not-italic">
-              — The Master Artisans of Nandani Batik
-            </cite>
-          </blockquote>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {values.map((val) => {
+              const Icon = val.icon;
+              return (
+                <div
+                  key={val.num}
+                  className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-2xl bg-brand-cream border border-stone-200/80 flex items-center justify-center text-[#0b1a30]">
+                      <Icon className="w-5 h-5 text-amber-700" />
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-brand-cream border border-stone-200/80 text-[10px] font-mono font-semibold text-stone-500">
+                      {val.num}
+                    </span>
+                  </div>
 
-          {/* Action Row */}
-          <div className="pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20would%20like%20to%20learn%20more%20about%20your%20handcrafted%20sarees%20and%20heritage."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-[#0b1a30] hover:bg-stone-800 text-white px-7 py-3 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-400" />
-              <span>Inquire with Our Atelier on WhatsApp</span>
-            </a>
+                  <div className="space-y-2">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-[#0b1a30]">
+                      {val.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+                      {val.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-            <button
-              onClick={() => handleShopNavigation('all')}
-              className="w-full sm:w-auto border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <span>Explore The Collection</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        {/* 4. ATELIER QUOTE & MEDIRIGIRIYA SHOWROOM CALLOUT */}
+        <section className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-12 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
+              <div className="flex items-center justify-center lg:justify-start gap-3">
+                <div className="w-12 h-12 rounded-full border-2 border-stone-200 overflow-hidden shrink-0">
+                  <img
+                    src="/nandani-logo.jpg"
+                    alt="Nandani Batik Seal"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="text-left">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-amber-800 font-semibold block">
+                    {CONTACT_INFO.shopName}
+                  </span>
+                  <span className="text-xs text-stone-500">{CONTACT_INFO.shortAddress}</span>
+                </div>
+              </div>
+
+              <blockquote className="font-serif italic text-base sm:text-xl text-stone-900 leading-relaxed">
+                "A batik saree is never merely a garment; it is a living expression of Sri Lankan patience, artistry, and enduring grace."
+              </blockquote>
+
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-stone-500 pt-1">
+                <span className="flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5 text-emerald-700" />
+                  Islandwide Cash on Delivery
+                </span>
+                <span>•</span>
+                <span>{CONTACT_INFO.hoursSummary}</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-3">
+              <a
+                href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
+                  'Hello Nandani Batik, I would like to inquire about your Normal Voil & Super Voil sarees.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white px-6 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-400" />
+                <span>Chat on WhatsApp ({CONTACT_INFO.whatsappDisplay})</span>
+              </a>
+
+              <button
+                onClick={() => handleNav('shop', 'super-voil')}
+                className="w-full bg-brand-cream hover:bg-stone-100 border border-stone-300 text-[#0b1a30] px-6 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>Shop Super Voil Collection</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </section>
       </div>

@@ -190,7 +190,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                   onClick={() => handlePageClick('about')}
                   className="hover:text-amber-200 transition-colors"
                 >
-                  Our Artisan Story
+                  About Us
                 </button>
               </li>
               <li>

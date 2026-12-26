@@ -113,7 +113,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
             >
-              Our Heritage
+              About Us
             </button>
 
             <button
@@ -233,7 +233,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                 : 'text-slate-800 hover:bg-slate-50'
                 }`}
             >
-              Our Heritage & Artisan Story
+              About Us
             </button>
             <button
               onClick={() => handleNavClick('contact')}
