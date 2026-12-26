@@ -342,7 +342,7 @@ export default function AboutPage({ setActivePage }) {
           {/* Action Row */}
           <div className="pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="https://wa.me/94778924115?text=Hello%20Nandani%20Batik,%20I%20would%20like%20to%20learn%20more%20about%20your%20handcrafted%20sarees%20and%20heritage."
+              href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20would%20like%20to%20learn%20more%20about%20your%20handcrafted%20sarees%20and%20heritage."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto bg-[#0b1a30] hover:bg-stone-800 text-white px-7 py-3 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"

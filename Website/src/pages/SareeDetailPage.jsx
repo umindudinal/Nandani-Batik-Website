@@ -375,7 +375,7 @@ export default function SareeDetailPage() {
                 </button>
 
                 <a
-                  href={`https://wa.me/94778924115?text=${whatsappMessage}`}
+                  href={`https://wa.me/94713955066?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full border border-stone-800 hover:bg-stone-900 hover:text-white text-stone-800 py-3.5 px-6 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200"

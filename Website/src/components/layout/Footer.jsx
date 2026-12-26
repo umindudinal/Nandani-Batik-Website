@@ -236,30 +236,36 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
             <ul className="space-y-3 text-xs text-stone-400 font-light">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-amber-300/80 shrink-0 mt-0.5" />
-                <span>Nandani Batik Studio, Galle Road, Colombo / Moratuwa, Sri Lanka</span>
+                <span>Nandani Saree Center, Track 09 Junction, Medirigiriya, Sri Lanka</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
-                <a href="tel:+94778924115" className="hover:text-white transition-colors">
-                  +94 77 892 4115
-                </a>
+                <div className="flex flex-wrap items-center gap-x-1.5">
+                  <a href="tel:+94713955066" className="hover:text-white transition-colors">
+                    071 395 5066
+                  </a>
+                  <span>/</span>
+                  <a href="tel:+94762551977" className="hover:text-white transition-colors">
+                    076 255 1977
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-3.5 h-3.5 text-amber-300/80 shrink-0" />
-                <a href="mailto:info@nandanibatik.lk" className="hover:text-white transition-colors">
-                  info@nandanibatik.lk
+                <a href="mailto:nandanibathik@gmail.com" className="hover:text-white transition-colors">
+                  nandanibathik@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="w-3.5 h-3.5 text-amber-300/80 shrink-0 mt-0.5" />
-                <span>Mon – Sat: 9:30 AM – 6:30 PM<br />Sunday: By Appointment</span>
+                <span>Monday – Saturday<br />Closed on Sundays & Poya Days</span>
               </li>
             </ul>
 
             {/* Social Channels */}
             <div className="pt-2 flex items-center gap-3">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/1EEnh2DHe5/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noreferrer"
                 className="w-8 h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"
@@ -268,16 +274,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                 <FacebookIcon className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="https://wa.me/94778924115"
+                href="https://wa.me/94713955066"
                 target="_blank"
                 rel="noreferrer"
                 className="w-8 h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"

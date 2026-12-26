@@ -428,7 +428,7 @@ export default function CustomerProfilePage() {
                 Need color customization, fabric guidance, or instant updates regarding your package?
               </p>
               <a
-                href={`https://wa.me/94778924115?text=${encodeURIComponent(
+                href={`https://wa.me/94713955066?text=${encodeURIComponent(
                   `Hello Nandani Batik Atelier! I am inquiring about my orders / account as ${customerProfile.fullName} (${customerProfile.phone}).`
                 )}`}
                 target="_blank"
@@ -436,7 +436,7 @@ export default function CustomerProfilePage() {
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white py-2.5 px-4 text-xs font-medium transition-colors shadow-2xs"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span>Chat via WhatsApp (+94 77 892 4115)</span>
+                <span>Chat via WhatsApp (+94 71 395 5066)</span>
               </a>
             </div>
 
@@ -508,7 +508,7 @@ export default function CustomerProfilePage() {
                       const waMessage = encodeURIComponent(
                         `Hello Nandani Batik! I would like to inquire regarding my order #${order.orderReference} (${customerProfile.fullName}).`
                       );
-                      const waUrl = `https://wa.me/94778924115?text=${waMessage}`;
+                      const waUrl = `https://wa.me/94713955066?text=${waMessage}`;
 
                       return (
                         <div

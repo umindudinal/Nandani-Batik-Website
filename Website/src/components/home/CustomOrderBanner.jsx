@@ -29,7 +29,7 @@ export default function CustomOrderBanner({ setActivePage }) {
 
             <div className="pt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <a
-                href={`https://wa.me/94778924115?text=${whatsappCustomMessage}`}
+                href={`https://wa.me/94713955066?text=${whatsappCustomMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 text-xs uppercase tracking-wider transition-all"

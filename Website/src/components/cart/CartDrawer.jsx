@@ -224,7 +224,7 @@ export default function CartDrawer() {
                 </button>
 
                 <a
-                  href={`https://wa.me/94778924115?text=${cartWhatsAppText}`}
+                  href={`https://wa.me/94713955066?text=${cartWhatsAppText}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full border border-stone-300 hover:border-stone-800 hover:bg-stone-50 text-stone-800 py-3 px-6 text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-center"

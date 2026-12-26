@@ -472,7 +472,7 @@ export default function CareGuidePage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <a
-              href="https://wa.me/94778924115?text=Hello%20Nandani%20Batik%20Atelier,%20I%20have%20a%20question%20regarding%20caring%20for%20my%20saree."
+              href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik%20Atelier,%20I%20have%20a%20question%20regarding%20caring%20for%20my%20saree."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto bg-[#0b1a30] hover:bg-stone-800 text-white px-7 py-3 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"

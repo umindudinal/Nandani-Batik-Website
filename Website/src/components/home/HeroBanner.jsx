@@ -116,7 +116,7 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
                   </button>
 
                   <a
-                    href="https://wa.me/94778924115?text=Hello%20Nandani%20Batik,%20I%20would%20like%20to%20inquire%20about%20your%20batik%20sarees."
+                    href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20would%20like%20to%20inquire%20about%20your%20batik%20sarees."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium px-5 py-3.5 text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 transition-all"

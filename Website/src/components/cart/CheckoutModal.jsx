@@ -221,7 +221,7 @@ export default function CheckoutModal() {
                   <p>• Bank: Commercial Bank of Ceylon</p>
                   <p>• Account Name: Nandani Batik</p>
                   <p>• Account No: 1000 2489 5721</p>
-                  <p>• Branch: Colombo Main / Moratuwa</p>
+                  <p>• Branch: Medirigiriya</p>
                   <p className="text-[11px] text-amber-800 pt-1">
                     * Please send your payment receipt slip to our WhatsApp.
                   </p>
@@ -231,7 +231,7 @@ export default function CheckoutModal() {
               {/* Next Steps Buttons */}
               <div className="max-w-sm mx-auto space-y-2 pt-2">
                 <a
-                  href={`https://wa.me/94778924115?text=${whatsappReceiptText}`}
+                  href={`https://wa.me/94713955066?text=${whatsappReceiptText}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all"

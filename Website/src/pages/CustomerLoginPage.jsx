@@ -467,7 +467,7 @@ export default function CustomerLoginPage() {
                       showAlert({
                         title: 'Password Assistance',
                         message:
-                          'To reset your password, please contact our atelier directly via WhatsApp: +94 77 892 4115',
+                          'To reset your password, please contact our atelier directly via WhatsApp: +94 71 395 5066',
                         type: 'info',
                         confirmText: 'Understood',
                       });

@@ -244,7 +244,7 @@ export default function SareeDetailModal() {
               </button>
 
               <a
-                href={`https://wa.me/94778924115?text=${whatsappMessage}`}
+                href={`https://wa.me/94713955066?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"

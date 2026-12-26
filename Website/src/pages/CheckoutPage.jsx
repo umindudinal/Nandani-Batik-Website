@@ -344,7 +344,7 @@ export default function CheckoutPage() {
             {/* Actions: WhatsApp Dispatch & Back to Catalog */}
             <div className="space-y-3 pt-4 border-t border-stone-100">
               <a
-                href={`https://wa.me/94778924115?text=${whatsappReceiptText}`}
+                href={`https://wa.me/94713955066?text=${whatsappReceiptText}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-3.5 px-6 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
@@ -588,7 +588,7 @@ export default function CheckoutPage() {
                       required
                       value={formData.city}
                       onChange={handleInputChange}
-                      placeholder="e.g. Maharagama, Moratuwa"
+                      placeholder="e.g. Medirigiriya, Maharagama"
                       className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     />
                   </div>
@@ -685,7 +685,7 @@ export default function CheckoutPage() {
                           <strong>Account Number:</strong> 1000 8924 1150
                         </p>
                         <p>
-                          <strong>Branch:</strong> Moratuwa / Colombo
+                          <strong>Branch:</strong> Medirigiriya
                         </p>
                       </div>
                     )}
@@ -831,7 +831,7 @@ export default function CheckoutPage() {
                 Our atelier styling team is available via WhatsApp to guide you on color matching, blouse stitching, or order status.
               </p>
               <a
-                href="https://wa.me/94778924115?text=Hello%20Nandani%20Batik,%20I%20have%20a%20question%20about%20checkout"
+                href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20have%20a%20question%20about%20checkout"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-stone-900 hover:text-amber-800 font-medium pt-1 uppercase tracking-wider text-[11px] transition-colors"

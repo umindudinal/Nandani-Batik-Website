@@ -1,0 +1,20 @@
+export const CONTACT_INFO = {
+  brandName: 'Nandani Batik',
+  shopName: 'Nandani Saree Center',
+  address: 'Nandani Saree Center, Track 09 Junction, Medirigiriya, Sri Lanka',
+  shortAddress: 'Nandani Saree Center, Track 09 Junction, Medirigiriya',
+  whatsappDisplay: '071 395 5066',
+  whatsappIntl: '+94 71 395 5066',
+  whatsappNumber: '94713955066',
+  hotlinesDisplay: '071 395 5066 / 076 255 1977',
+  telPrimary: '+94713955066',
+  telSecondary: '+94762551977',
+  email: 'nandanibathik@gmail.com',
+  hoursSummary: 'Monday – Saturday (Closed on Sundays & Poya Days)',
+  hoursOpen: 'Monday – Saturday: Open Regular Business Hours',
+  hoursClosed: 'Sundays & Poya Days: Closed',
+  facebookUrl: 'https://www.facebook.com/share/1EEnh2DHe5/?mibextid=wwXIfr',
+  mapEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d941.1256012837849!2d80.9641505!3d8.137893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3afb65d2213206dd%3A0x4d5dbfa773c0a8a9!2sNandani%20Saree%20Center!5e1!3m2!1sen!2slk!4v1798267698131!5m2!1sen!2slk',
+  mapDirectUrl: 'https://maps.google.com/?q=8.137893,80.9641505',
+};

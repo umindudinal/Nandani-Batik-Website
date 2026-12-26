@@ -5,21 +5,16 @@ import {
   Mail,
   Clock,
   MessageCircle,
-  Send,
-  HelpCircle,
   ChevronDown,
-  Navigation,
-  Globe,
   Check,
-  ShieldCheck,
   ArrowRight,
-  Sparkles,
+  ExternalLink,
+  Truck,
 } from 'lucide-react';
 import { faqs } from '../data/faqs';
-import { useCart } from '../context/CartContext';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export default function ContactPage() {
-  const { navigateTo, setActivePage } = useCart();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -31,192 +26,225 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
 
-  const goToShop = () => {
-    if (navigateTo) {
-      navigateTo('shop');
-    } else if (setActivePage) {
-      setActivePage('shop');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
 
-    // Generate formatted WhatsApp message so the inquiry is actually delivered in real time
     const msg = encodeURIComponent(
-      `Hello Nandani Batik Atelier! 🌸\n\n` +
+      `Hello Nandani Batik! 🌸\n\n` +
         `New Inquiry from Website:\n` +
         `• Name: ${formData.name}\n` +
-        `• Contact Phone / WhatsApp: ${formData.phone}\n` +
+        `• Phone / WhatsApp: ${formData.phone}\n` +
         (formData.email ? `• Email: ${formData.email}\n` : '') +
-        `• Inquiry Nature: ${formData.subject}\n` +
+        `• Inquiry Type: ${formData.subject}\n` +
         `• Message: ${formData.message}\n\n` +
-        `Please assist me at your earliest convenience!`
+        `Please assist me when convenient.`
     );
 
-    // Open WhatsApp in a new tab
-    window.open(`https://wa.me/94778924115?text=${msg}`, '_blank');
+    window.open(`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${msg}`, '_blank');
   };
-
-  const contactPoints = [
-    {
-      title: 'Colombo Atelier & Saree Pavilion',
-      icon: MapPin,
-      lines: [
-        'No. 142 Galle Road, Moratuwa / Colombo, Sri Lanka',
-        'Directly along the Galle coastal avenue. Dedicated private customer parking available.',
-      ],
-      actionText: 'View on Google Maps',
-      actionUrl: 'https://maps.google.com/?q=Galle+Road+Moratuwa+Sri+Lanka',
-    },
-    {
-      title: 'Personal Stylist Hotlines',
-      icon: Phone,
-      lines: [
-        'WhatsApp Concierge: +94 (77) 892 4115 (Instant Swatch & Video Drapes)',
-        'Showroom Direct: +94 (11) 264 5890',
-        'Official Email: atelier@nandanibatik.lk',
-      ],
-      actionText: 'Chat on WhatsApp',
-      actionUrl: 'https://wa.me/94778924115?text=Hello%20Nandani%20Batik,%20I%20have%20an%20inquiry%20regarding%20your%20sarees.',
-    },
-    {
-      title: 'Pavilion Viewing Hours',
-      icon: Clock,
-      lines: [
-        'Monday – Saturday: 9:30 AM – 7:00 PM',
-        'Sundays & Mercantile Holidays: 10:00 AM – 5:00 PM',
-        'Private after-hours showroom viewings available upon prior reservation.',
-      ],
-    },
-    {
-      title: 'Worldwide Diaspora Desk',
-      icon: Globe,
-      lines: [
-        'Express Doorstep Delivery via DHL Express (3–5 business days).',
-        'Serving saree connoisseurs across Australia, UK, USA, Canada, UAE & Europe.',
-        'Custom currency invoicing and video inspections available.',
-      ],
-    },
-  ];
 
   return (
     <div className="bg-brand-cream min-h-screen text-stone-800 antialiased selection:bg-[#0b1a30] selection:text-white">
-      {/* Editorial Header */}
-      <section className="relative border-b border-stone-200/80 bg-white/70 overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20 text-center">
-          {/* Atelier Kicker */}
-          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-4">
+      {/* Page Header */}
+      <section className="border-b border-stone-200/80 bg-white/70">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14 text-center">
+          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
-            <span>Nandani Atelier Concierge • The Pavilion & Inquiries</span>
+            <span>{CONTACT_INFO.brandName} • {CONTACT_INFO.shopName}</span>
           </div>
 
-          {/* Grand Title */}
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-stone-900 tracking-tight leading-[1.15] mb-4 max-w-3xl mx-auto">
-            Visit Our Atelier or Speak with a Stylist
+          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-stone-900 tracking-tight leading-[1.15] mb-3 max-w-2xl mx-auto">
+            Contact Us
           </h1>
 
-          {/* Subtitle */}
-          <p className="font-serif italic text-base sm:text-lg text-amber-900/85 mb-6">
-            Welcome to the Nandani Batik Flagship Showroom and Client Concierge
+          <p className="max-w-xl mx-auto text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+            Visit our showroom in Medirigiriya or reach out via WhatsApp, phone, or email for saree inquiries and islandwide delivery orders.
           </p>
-
-          {/* Lead Paragraph */}
-          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-            Whether you are selecting a signature drape for a special ceremony, requesting a custom colorway, or arranging international DHL courier dispatch, our atelier team provides dedicated, personalized guidance with traditional Sri Lankan warmth.
-          </p>
-
-          {/* Atelier Reassurance Badges */}
-          <div className="mt-8 pt-6 border-t border-stone-200/70 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-widest text-stone-500 font-medium">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-stone-700" />
-              Personal Styling Guidance
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-stone-700" />
-              Dedicated Customer Parking
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-stone-700" />
-              Worldwide DHL Express
-            </span>
-          </div>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-16 sm:space-y-24">
-        {/* Contact Points Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {contactPoints.map((point, idx) => {
-            const IconComponent = point.icon;
-            return (
-              <div
-                key={idx}
-                className="bg-white p-7 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:border-stone-400/80 transition-colors"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
-                      Point 0{idx + 1}
-                    </span>
-                    <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
-                      <IconComponent className="w-4 h-4" />
-                    </div>
-                  </div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 sm:space-y-20">
+        {/* 1. CONTACT INFORMATION */}
+        <section className="space-y-6">
+          <div className="text-center max-w-xl mx-auto">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block mb-1">
+              Get In Touch
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
+              Contact Information
+            </h2>
+          </div>
 
-                  <div>
-                    <h3 className="font-serif text-lg text-stone-900 font-medium">
-                      {point.title}
-                    </h3>
-                  </div>
-
-                  <div className="space-y-1.5 pt-1 text-xs text-stone-600 font-light leading-relaxed">
-                    {point.lines.map((line, lIdx) => (
-                      <p key={lIdx}>{line}</p>
-                    ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {/* Store Address */}
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                    Showroom Address
+                  </span>
+                  <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
+                    <MapPin className="w-4 h-4" />
                   </div>
                 </div>
+                <h3 className="font-serif text-lg text-stone-900 font-medium">
+                  {CONTACT_INFO.shopName}
+                </h3>
+                <p className="text-xs text-stone-600 font-light leading-relaxed">
+                  Track 09 Junction, Medirigiriya, Sri Lanka
+                </p>
+              </div>
+              <div className="pt-4 border-t border-stone-100">
+                <a
+                  href={CONTACT_INFO.mapDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-stone-900 hover:text-amber-800 font-medium transition-colors"
+                >
+                  <span>View on Google Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
 
-                {point.actionText && point.actionUrl && (
-                  <div className="pt-6 mt-4 border-t border-stone-100">
+            {/* Phone & WhatsApp */}
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                    Phone & WhatsApp
+                  </span>
+                  <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="font-serif text-lg text-stone-900 font-medium">
+                  Direct Hotlines
+                </h3>
+                <div className="space-y-1.5 text-xs text-stone-600 font-light">
+                  <p>
+                    <strong className="font-medium text-stone-800">WhatsApp:</strong>{' '}
                     <a
-                      href={point.actionUrl}
+                      href={`https://wa.me/${CONTACT_INFO.whatsappNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-stone-900 hover:text-amber-800 font-medium transition-colors cursor-pointer"
+                      className="hover:text-stone-900 underline decoration-stone-300"
                     >
-                      <span>{point.actionText}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      {CONTACT_INFO.whatsappDisplay}
                     </a>
-                  </div>
-                )}
+                  </p>
+                  <p>
+                    <strong className="font-medium text-stone-800">Voice Call:</strong>{' '}
+                    <a href={`tel:${CONTACT_INFO.telPrimary}`} className="hover:text-stone-900">
+                      071 395 5066
+                    </a>{' '}
+                    /{' '}
+                    <a href={`tel:${CONTACT_INFO.telSecondary}`} className="hover:text-stone-900">
+                      076 255 1977
+                    </a>
+                  </p>
+                </div>
               </div>
-            );
-          })}
+              <div className="pt-4 border-t border-stone-100">
+                <a
+                  href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
+                    'Hello Nandani Batik, I have an inquiry regarding your sarees.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-stone-900 hover:text-amber-800 font-medium transition-colors"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Email & Facebook */}
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                    Email & Social
+                  </span>
+                  <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="font-serif text-lg text-stone-900 font-medium">
+                  Online Channels
+                </h3>
+                <div className="space-y-1.5 text-xs text-stone-600 font-light">
+                  <p>
+                    <strong className="font-medium text-stone-800">Email:</strong>{' '}
+                    <a
+                      href={`mailto:${CONTACT_INFO.email}`}
+                      className="hover:text-stone-900 underline decoration-stone-300"
+                    >
+                      {CONTACT_INFO.email}
+                    </a>
+                  </p>
+                  <p>Follow us on Facebook for new Voile Batik arrivals and updates.</p>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-stone-100">
+                <a
+                  href={CONTACT_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-stone-900 hover:text-amber-800 font-medium transition-colors"
+                >
+                  <span>Visit Facebook Page</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Opening Hours & Delivery */}
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                    Opening Hours & Delivery
+                  </span>
+                  <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
+                    <Clock className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="font-serif text-lg text-stone-900 font-medium">
+                  Store Hours & Service
+                </h3>
+                <div className="space-y-1.5 text-xs text-stone-600 font-light">
+                  <p>{CONTACT_INFO.hoursOpen}</p>
+                  <p className="text-rose-700 font-medium">{CONTACT_INFO.hoursClosed}</p>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-stone-100 flex items-center gap-2 text-xs text-stone-700 font-medium">
+                <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
+                <span>Sri Lanka Islandwide Delivery (COD Available)</span>
+              </div>
+            </div>
+          </div>
         </section>
 
-        {/* Interactive Atelier Inquiry Suite */}
-        <section className="bg-white border border-stone-300/80 p-8 sm:p-12 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-          <div className="max-w-2xl mx-auto space-y-8">
+        {/* 2. CONTACT FORM */}
+        <section className="bg-white border border-stone-300/80 p-5 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+          <div className="max-w-2xl mx-auto space-y-7">
             <div className="text-center space-y-2">
               <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block">
-                Atelier Correspondence
+                Direct Message
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
-                Send an Atelier Inquiry
+                Send Us an Inquiry
               </h2>
               <p className="font-serif italic text-xs sm:text-sm text-amber-900/80">
-                Send us your inquiry and our design artisans will connect with you shortly
+                Fill in your details below to send your message directly to our WhatsApp desk
               </p>
             </div>
 
             {submitted ? (
-              <div className="p-8 bg-stone-50 border border-stone-200 text-center space-y-4">
+              <div className="p-6 sm:p-8 bg-stone-50 border border-stone-200 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-[#0b1a30] text-white flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6 stroke-2" />
                 </div>
@@ -225,7 +253,7 @@ export default function ContactPage() {
                     Thank You, {formData.name}
                   </h4>
                   <p className="text-xs text-stone-600 font-light max-w-md mx-auto leading-relaxed">
-                    Your inquiry has been prepared for WhatsApp dispatch. Our saree stylist will attend to your color palette and requirements promptly.
+                    Your inquiry has been prepared for WhatsApp ({CONTACT_INFO.whatsappDisplay}). We will get back to you promptly.
                   </p>
                 </div>
                 <div className="pt-2">
@@ -257,11 +285,9 @@ export default function ContactPage() {
                       type="text"
                       required
                       value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Dilini Samarasekara"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
 
@@ -273,11 +299,9 @@ export default function ContactPage() {
                       type="tel"
                       required
                       value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      placeholder="e.g. 077 892 4115"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="e.g. 071 395 5066"
+                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
                 </div>
@@ -290,47 +314,41 @@ export default function ContactPage() {
                     <input
                       type="email"
                       value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. name@example.com"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
 
                   <div>
                     <label className="block text-[11px] uppercase tracking-wider text-stone-600 font-medium mb-1.5">
-                      Nature of Inquiry
+                      Subject
                     </label>
                     <select
                       value={formData.subject}
-                      onChange={(e) =>
-                        setFormData({ ...formData, subject: e.target.value })
-                      }
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     >
                       <option value="General Saree Inquiry">General Saree Inquiry</option>
-                      <option value="Custom Colorway Request">Custom Colorway & Motif Request</option>
+                      <option value="Custom Colorway Request">Custom Colorway & Design Request</option>
                       <option value="Group or Bulk Orders">Group or Bulk Saree Inquiry</option>
-                      <option value="Overseas DHL Shipping">Overseas Courier Shipping (DHL)</option>
-                      <option value="Saree Care & Restoration">Saree Care & Preservation</option>
+                      <option value="Islandwide Delivery Inquiry">Islandwide Delivery & Order Status</option>
+                      <option value="Saree Care Guidance">Saree Care & Maintenance</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-[11px] uppercase tracking-wider text-stone-600 font-medium mb-1.5">
-                    Your Message / Saree Requirements <span className="text-red-500">*</span>
+                    Your Message <span className="text-red-500">*</span>
                   </label>
                   <textarea
                     rows={4}
                     required
                     value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    placeholder="Tell us about the sarees you are interested in, preferred colors, or fabric types..."
-                    className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none resize-none"
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Tell us which Normal Voil or Super Voil saree you are interested in, or ask any question..."
+                    className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 resize-none"
                   />
                 </div>
 
@@ -340,28 +358,62 @@ export default function ContactPage() {
                     className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-3.5 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 text-emerald-400" />
-                    <span>Send Inquiry to Nandani Atelier via WhatsApp</span>
+                    <span>Send Message via WhatsApp</span>
                   </button>
-                  <p className="text-[10px] text-stone-400 text-center font-light mt-2">
-                    Direct connection to our senior saree consultants • Instant response during atelier hours
-                  </p>
                 </div>
               </form>
             )}
           </div>
         </section>
 
-        {/* FAQ Section */}
+        {/* 3. EMBEDDED GOOGLE MAP */}
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block mb-1">
+                Location Map
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
+                Find {CONTACT_INFO.shopName}
+              </h2>
+              <p className="text-xs text-stone-500 font-light mt-1">
+                {CONTACT_INFO.shortAddress}
+              </p>
+            </div>
+            <a
+              href={CONTACT_INFO.mapDirectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-stone-900 hover:text-amber-800 font-medium transition-colors self-start sm:self-auto"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="bg-white p-2 sm:p-3 border border-stone-200/90 shadow-xs">
+            <iframe
+              title="Nandani Saree Center Location Map"
+              src={CONTACT_INFO.mapEmbedUrl}
+              className="w-full h-72 sm:h-96 border-0 block"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </section>
+
+        {/* 4. FAQ SECTION */}
         <section className="space-y-8">
           <div className="text-center max-w-xl mx-auto">
             <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block mb-1">
-              Atelier Guidance
+              Frequently Asked Questions
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
-              Frequently Inquired Details
+              FAQ
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              Answers to common questions from our valued clientele
+              Quick answers about our sarees, ordering, and islandwide delivery
             </p>
           </div>
 
@@ -369,7 +421,7 @@ export default function ContactPage() {
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className="p-5 sm:p-6 transition-colors">
+                <div key={idx} className="p-4 sm:p-6 transition-colors">
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full flex items-start justify-between text-left gap-4 cursor-pointer group"
@@ -394,35 +446,6 @@ export default function ContactPage() {
                 </div>
               );
             })}
-          </div>
-        </section>
-
-        {/* Bottom Concierge Interlude */}
-        <section className="bg-white border border-stone-300/80 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-6">
-          <div className="w-12 h-12 rounded-full border border-stone-200 mx-auto flex items-center justify-center text-stone-700 bg-stone-50">
-            <Sparkles className="w-5 h-5 text-amber-700" />
-          </div>
-
-          <div className="space-y-2">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block">
-              Atelier Collections
-            </span>
-            <h3 className="font-serif text-xl sm:text-2xl text-stone-900 font-normal">
-              Experience the Craftsmanship of Ceylon
-            </h3>
-            <p className="text-xs text-stone-500 font-light max-w-lg mx-auto pt-1 leading-relaxed">
-              Discover our latest collection of handcrafted Normal Voil and Super Voil batik sarees.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <button
-              onClick={goToShop}
-              className="w-full sm:w-auto bg-[#0b1a30] hover:bg-stone-800 text-white px-7 py-3 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <span>Explore Saree Collection</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
         </section>
       </div>

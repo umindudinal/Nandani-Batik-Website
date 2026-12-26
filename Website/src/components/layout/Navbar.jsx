@@ -285,7 +285,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             {/* Direct WhatsApp Callout in Mobile Menu */}
             <div className="pt-2.5 border-t border-slate-100">
               <a
-                href="https://wa.me/94778924115?text=Hello%20Nandani%20Batik,%20I%20am%20interested%20in%20your%20sarees"
+                href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20am%20interested%20in%20your%20sarees"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg shadow-sm"
