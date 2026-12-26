@@ -2,8 +2,6 @@ import React from 'react';
 import HeroBanner from '../components/home/HeroBanner';
 import FeaturesBar from '../components/home/FeaturesBar';
 import BestsellerSection from '../components/home/BestsellerSection';
-import ArtisanStory from '../components/home/ArtisanStory';
-import CustomOrderBanner from '../components/home/CustomOrderBanner';
 
 export default function HomePage({ setActivePage, setSelectedCategory }) {
   return (
@@ -18,8 +16,6 @@ export default function HomePage({ setActivePage, setSelectedCategory }) {
         setActivePage={setActivePage}
         setSelectedCategory={setSelectedCategory}
       />
-      <ArtisanStory setActivePage={setActivePage} />
-      <CustomOrderBanner setActivePage={setActivePage} />
     </div>
   );
 }
