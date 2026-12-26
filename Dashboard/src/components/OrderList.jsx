@@ -13,6 +13,7 @@ import {
   CreditCard,
   AlertTriangle,
 } from 'lucide-react';
+import { buildCustomerOrderWhatsAppMessage } from '../utils/whatsappMessages';
 
 const formatOrderDate = (dateVal) => {
   if (!dateVal) return 'Recent';
@@ -183,7 +184,7 @@ export default function OrderList({
           {filteredOrders.map((order) => {
             const cleanPhone = getCleanPhone(order.whatsapp || order.phone);
             const whatsappMsg = encodeURIComponent(
-              `Hello ${order.customerName || ''}, thank you for ordering from Nandani Batik! Regarding your order ${order.orderReference}:`
+              buildCustomerOrderWhatsAppMessage(order)
             );
 
             return (

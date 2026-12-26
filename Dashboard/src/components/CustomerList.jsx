@@ -23,6 +23,7 @@ import {
   Truck,
   XCircle,
 } from 'lucide-react';
+import { buildCustomerGreetingWhatsAppMessage } from '../utils/whatsappMessages';
 
 export default function CustomerList({
   customers = [],
@@ -473,7 +474,7 @@ export default function CustomerList({
             const waPhone = getCleanPhone(customer.whatsapp || customer.phone);
             const waUrl = waPhone
               ? `https://wa.me/${waPhone}?text=${encodeURIComponent(
-                  `Hello ${customer.fullName || 'Valued Customer'}, thank you for connecting with Nandani Batik!`
+                  buildCustomerGreetingWhatsAppMessage(customer)
                 )}`
               : '#';
 

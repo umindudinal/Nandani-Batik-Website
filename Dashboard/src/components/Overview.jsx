@@ -11,6 +11,7 @@ import {
   Plus,
   CreditCard,
 } from 'lucide-react';
+import { buildCustomerOrderWhatsAppMessage } from '../utils/whatsappMessages';
 
 export default function Overview({
   stats,
@@ -165,9 +166,9 @@ export default function Overview({
               {/* Mobile Order Cards */}
               <div className="md:hidden divide-y divide-slate-100">
                 {recentOrders.map((order) => {
-                  const cleanPhone = getCleanPhone(order.phone);
+                  const cleanPhone = getCleanPhone(order.whatsapp || order.phone);
                   const whatsappMsg = encodeURIComponent(
-                    `Hello ${order.customerName || ''}, thank you for ordering from Nandani Batik! Regarding your order ${order.orderReference}:`
+                    buildCustomerOrderWhatsAppMessage(order)
                   );
 
                   return (
@@ -238,9 +239,9 @@ export default function Overview({
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {recentOrders.map((order) => {
-                      const cleanPhone = getCleanPhone(order.phone);
+                      const cleanPhone = getCleanPhone(order.whatsapp || order.phone);
                       const whatsappMsg = encodeURIComponent(
-                        `Hello ${order.customerName || ''}, thank you for ordering from Nandani Batik! Regarding your order ${order.orderReference}:`
+                        buildCustomerOrderWhatsAppMessage(order)
                       );
 
                       return (
