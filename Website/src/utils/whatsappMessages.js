@@ -1,10 +1,26 @@
+const PUBLIC_SITE_ORIGIN = (
+  import.meta.env.VITE_PUBLIC_SITE_URL || 'https://nandanibatik.vercel.app'
+).replace(/\/+$/, '');
+
+const PUBLIC_BACKEND_ORIGIN = (() => {
+  const rawApi = import.meta.env.VITE_API_URL || '';
+  if (rawApi && !/localhost|127\.0\.0\.1/i.test(rawApi)) {
+    try {
+      return new URL(rawApi).origin;
+    } catch {
+      // fallback below
+    }
+  }
+  return 'https://nandanibatikbackend.vercel.app';
+})();
+
 const PAYMENT_LABELS = {
   cod: 'Cash on Delivery (COD)',
   bank: 'Direct Bank Transfer',
   card: 'Online Card Payment',
 };
 
-/** Resolve a saree image path into a safe clickable HTTPS URL (skipping data URLs). */
+/** Resolve a saree image path into a public HTTPS URL (replacing localhost/relative paths with Vercel URLs). */
 export function resolvePublicImageUrl(imgPath) {
   if (!imgPath || typeof imgPath !== 'string') return '';
   const trimmed = imgPath.trim();
@@ -12,23 +28,31 @@ export function resolvePublicImageUrl(imgPath) {
 
   try {
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-      return new URL(trimmed).href;
+      const parsed = new URL(trimmed);
+      if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+        const targetOrigin =
+          parsed.port === '5000' || parsed.pathname.startsWith('/uploads/')
+            ? PUBLIC_BACKEND_ORIGIN
+            : PUBLIC_SITE_ORIGIN;
+        return `${targetOrigin}${parsed.pathname}${parsed.search}`;
+      }
+      return parsed.href;
     }
-    if (typeof window !== 'undefined' && window.location?.origin) {
-      return new URL(trimmed, window.location.origin).href;
-    }
+
+    const baseOrigin = trimmed.startsWith('/uploads/')
+      ? PUBLIC_BACKEND_ORIGIN
+      : PUBLIC_SITE_ORIGIN;
+    return new URL(trimmed, baseOrigin).href;
   } catch {
     return trimmed.replace(/\s+/g, '%20');
   }
-
-  return '';
 }
 
-/** Resolve a product page URL for a saree when a valid saree ID exists. */
+/** Resolve the live product page URL on Vercel for a saree. */
 export function resolveSareePageUrl(sareeId) {
-  if (!sareeId || typeof window === 'undefined' || !window.location?.origin) return '';
+  if (!sareeId) return '';
   try {
-    return new URL(`/saree/${encodeURIComponent(sareeId)}`, window.location.origin).href;
+    return new URL(`/saree/${encodeURIComponent(sareeId)}`, PUBLIC_SITE_ORIGIN).href;
   } catch {
     return '';
   }
