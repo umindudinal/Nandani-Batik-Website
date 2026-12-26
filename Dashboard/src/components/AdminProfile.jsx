@@ -95,14 +95,6 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
     evaluatePasswordStrength(newPassword);
   const passwordsMatch = Boolean(confirmNewPassword) && newPassword === confirmNewPassword;
 
-  const isPersistentSession = (() => {
-    try {
-      return Boolean(localStorage.getItem('nandani_admin_auth'));
-    } catch {
-      return false;
-    }
-  })();
-
   const handleSaveProfile = async (e) => {
     e.preventDefault();
     setProfileFeedback(null);
@@ -246,7 +238,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                 className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center"
                 title="Active Admin Account"
               >
-                <Check className="w-3 h-3 text-white stroke-[3]" />
+                <Check className="w-3 h-3 text-white stroke-3" />
               </span>
             </div>
 
@@ -357,7 +349,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Nandani Batik Admin"
-                  className="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
                 />
               </div>
             </div>
@@ -377,7 +369,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="admin"
-                  className="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
               </div>
             </div>
@@ -394,7 +386,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nandanibathik@gmail.com"
-                  className="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
                 />
               </div>
             </div>
@@ -407,7 +399,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
               <button
                 type="submit"
                 disabled={isSavingProfile}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b1a30] hover:bg-[#162d52] text-white text-xs font-semibold uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b1a30] hover:bg-brand-blue-800 text-white text-xs font-semibold uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-60"
               >
                 {isSavingProfile ? (
                   <>
@@ -471,7 +463,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter current password"
-                  className="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
                 <button
                   type="button"
@@ -497,7 +489,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Create new strong password"
-                  className="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
                 <button
                   type="button"
@@ -566,7 +558,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
                   value={confirmNewPassword}
                   onChange={(e) => setConfirmNewPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
               </div>
               {confirmNewPassword.length > 0 && (
@@ -594,7 +586,7 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
               <button
                 type="submit"
                 disabled={isSavingPassword}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b1a30] hover:bg-[#162d52] text-white text-xs font-semibold uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b1a30] hover:bg-brand-blue-800 text-white text-xs font-semibold uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-60"
               >
                 {isSavingPassword ? (
                   <>
@@ -611,26 +603,6 @@ export default function AdminProfile({ adminUser, onAdminUpdated, onLogout, show
             </div>
           </form>
         </section>
-      </div>
-
-      {/* Session & Security Info Bar */}
-      <div className="bg-slate-900 text-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-start sm:items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-slate-800 text-amber-300 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-4 h-4" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-white">
-              Session Storage: {isPersistentSession ? 'Remembered on this browser' : 'Temporary browser session'}
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">
-              Changes made here are saved directly to your Supabase <code className="text-amber-300">admins</code> table.
-            </p>
-          </div>
-        </div>
-        <span className="text-[11px] font-mono text-slate-400 shrink-0">
-          Signed in: {formatDateTime(adminUser?.loginTime || profile?.lastLoginAt)}
-        </span>
       </div>
     </div>
   );

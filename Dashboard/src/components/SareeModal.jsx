@@ -17,6 +17,11 @@ export const FABRIC_TYPES = [
   'Super Voil Sarees',
 ];
 
+const FABRIC_META_MAP = {
+  'Normal Voil Sarees': { category: 'normal-voil', fabric: 'Normal Voile Cotton' },
+  'Super Voil Sarees': { category: 'super-voil', fabric: 'Super Voile Cotton' },
+};
+
 // 7 Saree Design Types
 export const DESIGN_TYPES = [
   'Floral Design',
@@ -54,17 +59,16 @@ export const MAIN_COLOURS = [
 
 // Predefined Specification Options for Dropdown Selection
 export const SAREE_LENGTH_OPTIONS = [
-  '6.0 Meters (includes unstitched blouse piece)',
-  '5.5 Meters (without blouse piece)',
-  '6.2 Meters (extra-length drape with blouse piece)',
-  '5.0 Meters (casual / daily drape)',
+  '7 Yards (includes coordinated unstitched 1 yard blouse piece)',
+  '6.5 Yards (includes unstitched blouse piece)',
+  '6.0 Yards (without blouse piece)',
+  '5.5 Yards (casual / daily drape)',
 ];
 
 export const BLOUSE_PIECE_OPTIONS = [
-  '0.8m Hand-batik matching blouse fabric included',
-  '1.0m Hand-batik matching blouse fabric included',
-  '1.0m Plain contrast voile blouse fabric included',
-  '0.8m Plain contrast voile blouse fabric included',
+  '1 Yard unstitched matching batik blouse piece included',
+  '1 Yard plain contrast voile blouse piece included',
+  '0.8 Yard unstitched matching blouse piece included',
   'Not Included (Saree drape only)',
 ];
 
@@ -77,19 +81,9 @@ export const CRAFTING_DURATION_OPTIONS = [
   '7-10 days of bespoke heirloom handcraft',
 ];
 
-export const PALLU_DETAILS_OPTIONS = [
-  'Standard handcrafted batik pallu with accent borders',
-  'Intricate dual-tone hand-waxed floral chandelier with fine crackle effect',
-  'Traditional floral vine (Liya Wela) hand-waxed statement pallu',
-  'Regal peacock plume artistic panel with traditional Lankan motifs',
-  'Contemporary geometric blocks infused with abstract floral patterns',
-  'Cascade of lotus blossoms against deep wax-crackled background',
-  'Minimalist fine crackle finish with subtle micro-borders',
-];
-
 export const WASH_CARE_OPTIONS = [
+  'Gentle cold water hand wash separately with mild detergent; dry in shade',
   'Gentle hand wash or dry clean recommended to preserve batik vibrancy',
-  'Gentle cold water hand wash with mild detergent; dry in shade',
   'Normal hand wash in cold water with mild liquid detergent; dry in shade',
   'Do not soak; gentle hand wash and iron on reverse side with low-medium heat',
 ];
@@ -124,9 +118,9 @@ export default function SareeModal({
     additionalImages: [],
     description: '',
     palluDetails: '',
-    blousePiece: '0.8m Hand-batik matching blouse fabric included',
-    length: '6.0 Meters (includes unstitched blouse piece)',
-    washCare: 'Gentle hand wash or dry clean recommended to preserve batik vibrancy',
+    blousePiece: '1 Yard unstitched matching batik blouse piece included',
+    length: '7 Yards (includes coordinated unstitched 1 yard blouse piece)',
+    washCare: 'Gentle cold water hand wash separately with mild detergent; dry in shade',
     craftTime: '3-4 days of handcrafted wax resist batik',
     tags: 'Normal Voile, Handmade Batik, Nandani Signature',
   });
@@ -141,17 +135,20 @@ export default function SareeModal({
     length: false,
     blousePiece: false,
     craftTime: false,
-    palluDetails: false,
     washCare: false,
   });
 
   useEffect(() => {
     if (initialData) {
       const ft = initialData.fabricType || initialData.categoryLabel || 'Normal Voil Sarees';
+      const fabricMeta = FABRIC_META_MAP[ft] || FABRIC_META_MAP['Normal Voil Sarees'];
       const mc = initialData.mainColour || initialData.primaryColor || 'Navy Blue';
       setFormData({
         ...initialData,
         fabricType: ft,
+        category: initialData.category || fabricMeta.category,
+        categoryLabel: ft,
+        fabric: fabricMeta.fabric,
         designType: initialData.designType || 'Floral Design',
         colourType: initialData.colourType || 'Single Colour',
         mainColour: mc,
@@ -163,7 +160,6 @@ export default function SareeModal({
         length: Boolean(initialData.length && !SAREE_LENGTH_OPTIONS.includes(initialData.length)),
         blousePiece: Boolean(initialData.blousePiece && !BLOUSE_PIECE_OPTIONS.includes(initialData.blousePiece)),
         craftTime: Boolean(initialData.craftTime && !CRAFTING_DURATION_OPTIONS.includes(initialData.craftTime)),
-        palluDetails: Boolean(initialData.palluDetails && !PALLU_DETAILS_OPTIONS.includes(initialData.palluDetails)),
         washCare: Boolean(initialData.washCare && !WASH_CARE_OPTIONS.includes(initialData.washCare)),
       });
     } else {
@@ -190,9 +186,9 @@ export default function SareeModal({
         additionalImages: [],
         description: '',
         palluDetails: '',
-        blousePiece: '0.8m Hand-batik matching blouse fabric included',
-        length: '6.0 Meters (includes unstitched blouse piece)',
-        washCare: 'Gentle hand wash or dry clean recommended to preserve batik vibrancy',
+        blousePiece: '1 Yard unstitched matching batik blouse piece included',
+        length: '7 Yards (includes coordinated unstitched 1 yard blouse piece)',
+        washCare: 'Gentle cold water hand wash separately with mild detergent; dry in shade',
         craftTime: '3-4 days of artisan wax batik',
         tags: 'Normal Voile, Handmade Wax Batik',
       });
@@ -200,7 +196,6 @@ export default function SareeModal({
         length: false,
         blousePiece: false,
         craftTime: false,
-        palluDetails: false,
         washCare: false,
       });
     }
@@ -211,16 +206,13 @@ export default function SareeModal({
   if (!isOpen) return null;
 
   const handleFabricTypeChange = (fabricName) => {
-    const slugMap = {
-      'Normal Voil Sarees': 'normal-voil',
-      'Super Voil Sarees': 'super-voil',
-    };
-    const catId = slugMap[fabricName] || 'normal-voil';
+    const meta = FABRIC_META_MAP[fabricName] || FABRIC_META_MAP['Normal Voil Sarees'];
     setFormData((prev) => ({
       ...prev,
       fabricType: fabricName,
-      category: catId,
+      category: meta.category,
       categoryLabel: fabricName,
+      fabric: meta.fabric,
     }));
   };
 
@@ -395,8 +387,14 @@ export default function SareeModal({
         ? formData.tags.split(',').map((t) => t.trim()).filter(Boolean)
         : (formData.tags || []);
 
+      const fabricMeta =
+        FABRIC_META_MAP[formData.fabricType] || FABRIC_META_MAP['Normal Voil Sarees'];
+
       const payload = {
         ...formData,
+        category: fabricMeta.category,
+        categoryLabel: formData.fabricType,
+        fabric: fabricMeta.fabric,
         price: Number(formData.price),
         originalPrice: formData.originalPrice ? Number(formData.originalPrice) : Number(formData.price),
         tags: tagsArray,
@@ -1035,7 +1033,7 @@ export default function SareeModal({
                       <input
                         type="text"
                         autoFocus
-                        placeholder="Type custom length (e.g. 6.5 Meters)..."
+                        placeholder="Type custom length (e.g. 7.5 Yards)..."
                         value={formData.length || ''}
                         onChange={(e) => setFormData((prev) => ({ ...prev, length: e.target.value }))}
                         className="w-full text-xs p-2 bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-400"
@@ -1081,7 +1079,7 @@ export default function SareeModal({
                 </div>
               </div>
 
-              {/* Craftsmanship Details Dropdowns */}
+              {/* Craftsmanship & Care Details Dropdowns */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -1121,79 +1119,39 @@ export default function SareeModal({
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Pallu & Border Details (Optional)
+                    Wash & Maintenance Care
                   </label>
                   <select
                     value={
-                      customFields.palluDetails
+                      customFields.washCare
                         ? '__custom__'
-                        : !formData.palluDetails
-                        ? ''
-                        : PALLU_DETAILS_OPTIONS.includes(formData.palluDetails)
-                        ? formData.palluDetails
+                        : WASH_CARE_OPTIONS.includes(formData.washCare)
+                        ? formData.washCare
                         : '__custom__'
                     }
-                    onChange={(e) => handleSpecDropdownChange('palluDetails', e.target.value)}
+                    onChange={(e) => handleSpecDropdownChange('washCare', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
                   >
-                    <option value="">None (Standard Handcrafted Pallu)</option>
-                    {PALLU_DETAILS_OPTIONS.map((opt) => (
+                    {WASH_CARE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>
                     ))}
-                    <option value="__custom__">Custom Pallu Details...</option>
+                    <option value="__custom__">Custom Wash & Care Instructions...</option>
                   </select>
-                  {(customFields.palluDetails || (formData.palluDetails && !PALLU_DETAILS_OPTIONS.includes(formData.palluDetails))) && (
+                  {(customFields.washCare || (formData.washCare && !WASH_CARE_OPTIONS.includes(formData.washCare))) && (
                     <div className="mt-1.5 space-y-1">
                       <input
                         type="text"
                         autoFocus
-                        placeholder="Type custom pallu & border details..."
-                        value={formData.palluDetails || ''}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, palluDetails: e.target.value }))}
+                        placeholder="Type custom wash care instructions..."
+                        value={formData.washCare || ''}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, washCare: e.target.value }))}
                         className="w-full text-xs p-2 bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-400"
                       />
                     </div>
                   )}
                 </div>
-              </div>
-
-              {/* Care Instructions Dropdown */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Wash & Maintenance Care
-                </label>
-                <select
-                  value={
-                    customFields.washCare
-                      ? '__custom__'
-                      : WASH_CARE_OPTIONS.includes(formData.washCare)
-                      ? formData.washCare
-                      : '__custom__'
-                  }
-                  onChange={(e) => handleSpecDropdownChange('washCare', e.target.value)}
-                  className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
-                >
-                  {WASH_CARE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                  <option value="__custom__">Custom Wash & Care Instructions...</option>
-                </select>
-                {(customFields.washCare || (formData.washCare && !WASH_CARE_OPTIONS.includes(formData.washCare))) && (
-                  <div className="mt-1.5 space-y-1">
-                    <input
-                      type="text"
-                      autoFocus
-                      placeholder="Type custom wash care instructions..."
-                      value={formData.washCare || ''}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, washCare: e.target.value }))}
-                      className="w-full text-xs p-2 bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-400"
-                    />
-                  </div>
-                )}
               </div>
 
               {/* Tags */}

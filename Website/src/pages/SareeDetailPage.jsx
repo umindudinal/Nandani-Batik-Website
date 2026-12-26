@@ -9,8 +9,8 @@ import {
   ArrowLeft,
   Share2,
   Sparkles,
-  Scissors,
-  Check,
+  Maximize2,
+  X,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import SareeCard from '../components/sarees/SareeCard';
@@ -33,6 +33,7 @@ export default function SareeDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [copiedShare, setCopiedShare] = useState(false);
   const [openAccordion, setOpenAccordion] = useState('details');
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
 
   // Active saree
   const saree = selectedSaree || sarees[0];
@@ -78,11 +79,19 @@ export default function SareeDetailPage() {
     (saree.image && saree.image.trim()) ||
     '/sarees/saree 1.1.png';
 
+  const fabricSource = saree.fabricType || saree.categoryLabel || saree.category || '';
+  const displayFabric =
+    fabricSource.toLowerCase().includes('super')
+      ? 'Super Voile Cotton'
+      : fabricSource.toLowerCase().includes('normal')
+        ? 'Normal Voile Cotton'
+        : saree.fabric || saree.fabricType || '100% Cotton Voile';
+
   const whatsappMessage = encodeURIComponent(
     `Hello Nandani Batik! 🌸 I would like to inquire about this saree:\n\n` +
       `• Saree: ${saree.name}\n` +
       `• Code: ${saree.id.toUpperCase()}\n` +
-      `• Fabric: ${saree.fabric}\n` +
+      `• Fabric: ${displayFabric}\n` +
       `• Price: Rs. ${saree.price.toLocaleString()}\n` +
       `• Quantity: ${quantity}\n\n` +
       `Please let me know if this piece is available for islandwide delivery!`
@@ -99,10 +108,20 @@ export default function SareeDetailPage() {
     setOpenAccordion(openAccordion === name ? null : name);
   };
 
-  // Related sarees
-  const relatedSarees = sarees
-    .filter((s) => s.id !== saree.id && s.category === saree.category)
-    .slice(0, 4);
+  // Related sarees (prioritize same category, then fill up to 4 from remaining collection)
+  const sameCategorySarees = sarees.filter(
+    (s) => s.id !== saree.id && s.category === saree.category
+  );
+  const otherCategorySarees = sarees.filter(
+    (s) => s.id !== saree.id && s.category !== saree.category
+  );
+  const relatedSarees = [...sameCategorySarees, ...otherCategorySarees].slice(0, 4);
+
+  const normalizedTags = Array.isArray(saree.tags)
+    ? saree.tags
+    : typeof saree.tags === 'string'
+      ? saree.tags.split(',').map((t) => t.trim()).filter(Boolean)
+      : [];
 
   return (
     <div className="bg-brand-cream text-stone-900 min-h-screen">
@@ -189,7 +208,8 @@ export default function SareeDetailPage() {
               <img
                 src={currentImage}
                 alt={saree.name}
-                className="w-full h-full object-cover object-center transition-all duration-700 ease-out"
+                onClick={() => setIsZoomOpen(true)}
+                className="w-full h-full object-cover object-center transition-all duration-700 ease-out cursor-zoom-in"
                 onError={(e) => {
                   e.target.src = '/sarees/saree 1.1.png';
                 }}
@@ -217,15 +237,22 @@ export default function SareeDetailPage() {
               {/* Floating Action Icons */}
               <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
                 <button
+                  onClick={() => setIsZoomOpen(true)}
+                  className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-700 hover:text-stone-900 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                  title="Zoom Image"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+                <button
                   onClick={handleShare}
-                  className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-700 hover:text-stone-900 flex items-center justify-center shadow-xs transition-all"
-                  title="Share Link"
+                  className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-700 hover:text-stone-900 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                  title={copiedShare ? 'Copied!' : 'Share Link'}
                 >
                   <Share2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => toggleWishlist(saree)}
-                  className={`w-9 h-9 rounded-full flex items-center justify-center shadow-xs transition-all ${
+                  className={`w-9 h-9 rounded-full flex items-center justify-center shadow-xs transition-all cursor-pointer ${
                     inWishlist
                       ? 'bg-rose-600 text-white'
                       : 'bg-white/90 hover:bg-white text-stone-700 hover:text-rose-600'
@@ -317,13 +344,17 @@ export default function SareeDetailPage() {
                 <span className="text-stone-400 uppercase tracking-wider text-[10px] block mb-0.5">
                   Blouse Piece
                 </span>
-                <span className="font-medium text-stone-800">{saree.blousePiece || '1.0m matching fabric included'}</span>
+                <span className="font-medium text-stone-800">
+                  {saree.blousePiece || '1 Yard unstitched matching fabric included'}
+                </span>
               </div>
               <div>
                 <span className="text-stone-400 uppercase tracking-wider text-[10px] block mb-0.5">
                   Total Length
                 </span>
-                <span className="font-medium text-stone-800">{saree.length || '6.0 Meters (with blouse)'}</span>
+                <span className="font-medium text-stone-800">
+                  {saree.length || '7 Yards (includes 1 yard blouse piece)'}
+                </span>
               </div>
             </div>
 
@@ -386,15 +417,45 @@ export default function SareeDetailPage() {
               </div>
             </div>
 
+            {/* Product Code, Category & Tags Meta */}
+            <div className="pt-2 space-y-1.5 text-xs text-stone-500 border-t border-stone-200/80">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>
+                  <strong className="font-medium text-stone-700">SKU:</strong>{' '}
+                  <span className="font-mono uppercase">{saree.id}</span>
+                </span>
+                <span>
+                  <strong className="font-medium text-stone-700">Category:</strong>{' '}
+                  {saree.fabricType || saree.categoryLabel || saree.category}
+                </span>
+              </div>
+              <div>
+                <strong className="font-medium text-stone-700">Occasion:</strong> Office wear, festive, cultural ceremonies &amp; casual outings
+              </div>
+              {normalizedTags.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <strong className="font-medium text-stone-700 mr-1">Tags:</strong>
+                  {normalizedTags.map((tag, i) => (
+                    <span
+                      key={i}
+                      className="px-2 py-0.5 rounded-full bg-stone-100 border border-stone-200/80 text-[10px] text-stone-600"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Refined Luxury Accordions */}
             <div className="border-t border-stone-200 pt-2 space-y-0 text-xs">
-              {/* Garment Details & Craft */}
+              {/* Garment Details & Specifications Table */}
               <div className="border-b border-stone-200">
                 <button
                   onClick={() => toggleAccordion('details')}
-                  className="w-full py-4 flex items-center justify-between text-left font-medium text-stone-900 uppercase tracking-wider text-xs"
+                  className="w-full py-4 flex items-center justify-between text-left font-medium text-stone-900 uppercase tracking-wider text-xs cursor-pointer"
                 >
-                  <span>Saree & Craftsmanship Details</span>
+                  <span>Saree &amp; Craftsmanship Details</span>
                   <ChevronDown
                     className={`w-4 h-4 text-stone-400 transition-transform duration-200 ${
                       openAccordion === 'details' ? 'rotate-180' : ''
@@ -402,20 +463,46 @@ export default function SareeDetailPage() {
                   />
                 </button>
                 {openAccordion === 'details' && (
-                  <div className="pb-4 text-stone-600 space-y-2 font-light leading-relaxed">
-                    <p>
-                      <strong className="font-medium text-stone-800">Technique:</strong> Hand-drawn wax resist batik, dyed through layered immersion.
-                    </p>
-                    {saree.palluDetails && (
-                      <p>
-                        <strong className="font-medium text-stone-800">Pallu Work:</strong> {saree.palluDetails}
-                      </p>
-                    )}
-                    <p>
-                      <strong className="font-medium text-stone-800">Origin:</strong> Nandani Batik Atelier, Sri Lanka.
-                    </p>
-                    <p className="text-stone-400 text-[11px] pt-1">
-                      * As each saree is individually waxed and dyed by hand, slight organic variations in wax crackle lines are natural hallmarks of genuine batik artistry.
+                  <div className="pb-4 text-stone-600 space-y-3 font-light leading-relaxed">
+                    <div className="rounded-xl border border-stone-200/80 bg-white/70 divide-y divide-stone-200/70 overflow-hidden text-xs">
+                      <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
+                        <span className="font-medium text-stone-700">Fabric</span>
+                        <span className="col-span-2 text-stone-600">{displayFabric}</span>
+                      </div>
+                      <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
+                        <span className="font-medium text-stone-700">Length</span>
+                        <span className="col-span-2 text-stone-600">
+                          {saree.length || '7 Yards (includes coordinated unstitched 1 yard blouse piece)'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
+                        <span className="font-medium text-stone-700">Blouse Piece</span>
+                        <span className="col-span-2 text-stone-600">
+                          {saree.blousePiece || '1 Yard unstitched matching batik blouse piece included'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
+                        <span className="font-medium text-stone-700">Craft Type</span>
+                        <span className="col-span-2 text-stone-600">
+                          Handcrafted wax-resist Sri Lankan batik
+                        </span>
+                      </div>
+                      {saree.craftTime && (
+                        <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
+                          <span className="font-medium text-stone-700">Crafting Time</span>
+                          <span className="col-span-2 text-stone-600">{saree.craftTime}</span>
+                        </div>
+                      )}
+                      <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
+                        <span className="font-medium text-stone-700">Origin</span>
+                        <span className="col-span-2 text-stone-600">
+                          Nandani Batik, Medirigiriya, Sri Lanka
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-stone-400 text-[11px]">
+                      * As each saree is individually waxed and dyed by hand, slight organic variations in wax crackle lines and shade tones are natural hallmarks of genuine batik artistry.
                     </p>
                   </div>
                 )}
@@ -425,9 +512,9 @@ export default function SareeDetailPage() {
               <div className="border-b border-stone-200">
                 <button
                   onClick={() => toggleAccordion('shipping')}
-                  className="w-full py-4 flex items-center justify-between text-left font-medium text-stone-900 uppercase tracking-wider text-xs"
+                  className="w-full py-4 flex items-center justify-between text-left font-medium text-stone-900 uppercase tracking-wider text-xs cursor-pointer"
                 >
-                  <span>Delivery & Payment Methods</span>
+                  <span>Delivery &amp; Payment Methods</span>
                   <ChevronDown
                     className={`w-4 h-4 text-stone-400 transition-transform duration-200 ${
                       openAccordion === 'shipping' ? 'rotate-180' : ''
@@ -440,10 +527,10 @@ export default function SareeDetailPage() {
                       • <strong className="font-medium text-stone-800">Islandwide Doorstep Delivery:</strong> 1 to 3 business days within Sri Lanka (Rs. 350 flat rate).
                     </p>
                     <p>
-                      • <strong className="font-medium text-stone-800">Payment Options:</strong> Cash on Delivery (COD), Direct Bank Transfer, or Online Card Checkout.
+                      • <strong className="font-medium text-stone-800">Payment Options:</strong> Cash on Delivery (COD) and Direct Bank Transfer.
                     </p>
                     <p>
-                      • <strong className="font-medium text-stone-800">Packaging:</strong> Carefully wrapped in signature protective packaging suitable for gifting.
+                      • <strong className="font-medium text-stone-800">Packaging:</strong> Carefully wrapped in protective signature packaging suitable for gifting.
                     </p>
                   </div>
                 )}
@@ -453,9 +540,9 @@ export default function SareeDetailPage() {
               <div className="border-b border-stone-200">
                 <button
                   onClick={() => toggleAccordion('care')}
-                  className="w-full py-4 flex items-center justify-between text-left font-medium text-stone-900 uppercase tracking-wider text-xs"
+                  className="w-full py-4 flex items-center justify-between text-left font-medium text-stone-900 uppercase tracking-wider text-xs cursor-pointer"
                 >
-                  <span>Care & Maintenance</span>
+                  <span>Wash &amp; Care Instructions</span>
                   <ChevronDown
                     className={`w-4 h-4 text-stone-400 transition-transform duration-200 ${
                       openAccordion === 'care' ? 'rotate-180' : ''
@@ -464,13 +551,18 @@ export default function SareeDetailPage() {
                 </button>
                 {openAccordion === 'care' && (
                   <div className="pb-4 text-stone-600 space-y-2 font-light leading-relaxed">
-                    <p>
+                    <p className="font-medium text-stone-700">
                       {saree.washCare ||
-                        'Gentle hand wash in cold water with mild liquid detergent. Do not wring or soak. Dry flat in cool shade.'}
+                        'Gentle cold water hand wash separately with mild detergent; dry in shade.'}
                     </p>
-                    <p>
-                      Warm iron on reverse side under a clean pressing cloth to protect the batik luster.
-                    </p>
+                    <ul className="list-disc pl-4 space-y-1 text-stone-600">
+                      <li>Actual shades may vary slightly from screen colors due to lighting.</li>
+                      <li>Wash new batik separately on the first wash to check for natural dye release.</li>
+                      <li>Avoid long soaking (no more than 5–15 minutes); never wring or twist.</li>
+                      <li>Dry flat or hung in cool shade away from direct harsh sunlight.</li>
+                      <li>Avoid bleach, harsh chemicals, and tumble dryers.</li>
+                      <li>Iron on the reverse side at low-medium heat using a clean cloth barrier.</li>
+                    </ul>
                   </div>
                 )}
               </div>
@@ -536,6 +628,30 @@ export default function SareeDetailPage() {
           </div>
         )}
       </div>
+
+      {/* Fullscreen Image Zoom Lightbox */}
+      {isZoomOpen && (
+        <div
+          onClick={() => setIsZoomOpen(false)}
+          className="fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={() => setIsZoomOpen(false)}
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-lg cursor-pointer"
+            aria-label="Close zoom view"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <img
+            src={currentImage}
+            alt={saree.name}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[88vh] object-contain rounded-2xl shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }
