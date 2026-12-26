@@ -8,7 +8,6 @@ import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
 import AboutPage from './pages/AboutPage';
-import CareGuidePage from './pages/CareGuidePage';
 import ContactPage from './pages/ContactPage';
 import SareeDetailPage from './pages/SareeDetailPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -46,8 +45,6 @@ function MainApp() {
         );
       case 'about':
         return <AboutPage setActivePage={setActivePage} />;
-      case 'care':
-        return <CareGuidePage />;
       case 'contact':
         return <ContactPage />;
       case 'saree-detail':

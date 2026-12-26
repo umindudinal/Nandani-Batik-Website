@@ -117,16 +117,6 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             </button>
 
             <button
-              onClick={() => handleNavClick('care')}
-              className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'care'
-                ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
-                : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
-                }`}
-            >
-              Saree Care Guide
-            </button>
-
-            <button
               onClick={() => handleNavClick('contact')}
               className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'contact'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
@@ -244,15 +234,6 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                 }`}
             >
               Our Heritage & Artisan Story
-            </button>
-            <button
-              onClick={() => handleNavClick('care')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'care'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              Saree Care Guide
             </button>
             <button
               onClick={() => handleNavClick('contact')}

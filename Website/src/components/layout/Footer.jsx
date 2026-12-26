@@ -187,14 +187,6 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
             <ul className="space-y-2.5 text-xs text-stone-400 font-light">
               <li>
                 <button
-                  onClick={() => handlePageClick('care')}
-                  className="hover:text-amber-200 transition-colors"
-                >
-                  Saree Care & Washing
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => handlePageClick('about')}
                   className="hover:text-amber-200 transition-colors"
                 >

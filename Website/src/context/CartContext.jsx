@@ -70,9 +70,6 @@ export const CartProvider = ({ children }) => {
       if (path === '/about' || path === '/heritage') {
         return { page: 'about', category: 'all', sareeId: null };
       }
-      if (path === '/care' || path === '/care-guide') {
-        return { page: 'care', category: 'all', sareeId: null };
-      }
       if (path === '/contact') {
         return { page: 'contact', category: 'all', sareeId: null };
       }
@@ -218,8 +215,6 @@ export const CartProvider = ({ children }) => {
       targetUrl = cat && cat !== 'all' ? `/shop?category=${encodeURIComponent(cat)}` : '/shop';
     } else if (page === 'about') {
       targetUrl = '/about';
-    } else if (page === 'care') {
-      targetUrl = '/care';
     } else if (page === 'contact') {
       targetUrl = '/contact';
     } else if (page === 'checkout') {
