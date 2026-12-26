@@ -119,6 +119,11 @@ export default function SareeCard({ saree }) {
         <h3 className="font-serif text-xs sm:text-base font-medium text-stone-900 group-hover:text-[#0b1a30] transition-colors line-clamp-1 leading-snug">
           {saree.name}
         </h3>
+        {saree.sinhalaName && (
+          <p className="text-[11px] sm:text-xs text-stone-500 line-clamp-1 leading-snug">
+            {saree.sinhalaName}
+          </p>
+        )}
 
         {/* Price & Color */}
         <div className="flex items-center justify-between pt-0.5 sm:pt-1 gap-1">

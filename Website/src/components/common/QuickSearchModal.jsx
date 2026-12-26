@@ -9,15 +9,16 @@ export default function QuickSearchModal() {
   const filteredSarees = useMemo(() => {
     if (!query.trim()) return [];
     const q = query.toLowerCase();
-    return sarees.filter(
+    return (sarees || []).filter(
       (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.sinhalaName.toLowerCase().includes(q) ||
-        s.fabric.toLowerCase().includes(q) ||
-        s.primaryColor.toLowerCase().includes(q) ||
-        s.categoryLabel.toLowerCase().includes(q)
+        (s.name || '').toLowerCase().includes(q) ||
+        (s.sinhalaName || '').toLowerCase().includes(q) ||
+        (s.fabric || '').toLowerCase().includes(q) ||
+        (s.primaryColor || '').toLowerCase().includes(q) ||
+        (s.categoryLabel || '').toLowerCase().includes(q) ||
+        (s.id || '').toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, sarees]);
 
   if (!isSearchOpen) return null;
 
@@ -96,10 +97,13 @@ export default function QuickSearchModal() {
                       e.target.src = '/sarees/saree 1.1.png';
                     }}
                   />
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h4 className="font-serif text-sm font-semibold text-slate-900 group-hover:text-[#0b1a30] transition-colors line-clamp-1">
                       {saree.name}
                     </h4>
+                    {saree.sinhalaName && (
+                      <p className="text-xs text-slate-600 line-clamp-1">{saree.sinhalaName}</p>
+                    )}
                     <p className="text-[11px] text-slate-500">{saree.fabric}</p>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-xs font-bold text-[#0b1a30]">

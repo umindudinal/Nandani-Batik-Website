@@ -278,6 +278,11 @@ export default function SareeDetailPage() {
               <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 font-normal tracking-tight leading-snug">
                 {saree.name}
               </h1>
+              {saree.sinhalaName && (
+                <p className="text-sm sm:text-base text-stone-500 mt-1.5 font-normal">
+                  {saree.sinhalaName}
+                </p>
+              )}
             </div>
 
             {/* Price Presentation */}

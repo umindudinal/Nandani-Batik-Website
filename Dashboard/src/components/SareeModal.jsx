@@ -606,11 +606,11 @@ export default function SareeModal({
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Local Title / Sub-title
+                  Saree Name (Sinhala / සිංහල නම)
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Floral Wax-Resist Super Voil Saree"
+                  placeholder="e.g. නිල් මානෙල් බතික් සාරිය"
                   value={formData.sinhalaName || ''}
                   onChange={(e) => setFormData({ ...formData, sinhalaName: e.target.value })}
                   className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
