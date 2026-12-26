@@ -296,12 +296,12 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0a1120] text-slate-300 flex flex-col items-center justify-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-brand-gold flex items-center justify-center text-[#0a1120] font-serif font-black text-xl shadow-xs">
+      <div className="min-h-dvh bg-[#f8fafc] text-slate-700 flex flex-col items-center justify-center gap-3">
+        <div className="w-10 h-10 rounded-xl bg-[#0b1a30] flex items-center justify-center text-amber-300 font-serif font-black text-xl shadow-xs">
           N
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
-          <Loader2 size={14} className="animate-spin text-brand-gold" />
+        <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+          <Loader2 size={14} className="animate-spin text-[#0b1a30]" />
           <span>Loading operations data...</span>
         </div>
       </div>

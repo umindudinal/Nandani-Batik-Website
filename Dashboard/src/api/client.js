@@ -158,6 +158,32 @@ export const api = {
   },
 
   // Admin Authentication
+  async getAdminStatus() {
+    const res = await fetchWithTimeout(`${API_BASE_URL}/admin/status`, {}, 8000);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to check admin status');
+    }
+    return data;
+  },
+
+  async registerAdmin(payload) {
+    const res = await fetchWithTimeout(
+      `${API_BASE_URL}/admin/register`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      },
+      10000
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to register admin');
+    }
+    return data;
+  },
+
   async adminLogin(username, password) {
     const res = await fetchWithTimeout(
       `${API_BASE_URL}/admin/login`,

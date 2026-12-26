@@ -10,6 +10,184 @@ function mapAdminResponse(admin) {
   };
 }
 
+function isMissingAdminsTableError(error) {
+  if (!error) return false;
+  const msg = (error.message || '').toLowerCase();
+  return (
+    error.code === '42P01' ||
+    error.code === 'PGRST205' ||
+    msg.includes('admins') ||
+    msg.includes('schema cache')
+  );
+}
+
+/** Check whether at least one admin exists so Dashboard knows to show Login vs Registration. */
+export async function getAdminStatus(req, res) {
+  try {
+    if (isSupabaseConfigured() && supabase) {
+      const { count, error } = await supabase
+        .from('admins')
+        .select('id', { count: 'exact', head: true });
+
+      if (error) {
+        if (isMissingAdminsTableError(error)) {
+          return res.json({
+            hasAdmin: true,
+            tableMissing: true,
+            error: 'Admin table is not created in Supabase yet.',
+          });
+        }
+        throw error;
+      }
+
+      const total = count || 0;
+      return res.json({
+        hasAdmin: total > 0,
+        count: total,
+        tableMissing: false,
+      });
+    }
+
+    const db = getLocalDb();
+    const list = Array.isArray(db.admins) ? db.admins : [];
+    return res.json({
+      hasAdmin: list.length > 0,
+      count: list.length,
+      tableMissing: false,
+    });
+  } catch (err) {
+    console.error('Admin status check error:', err);
+    res.status(500).json({ error: 'Unable to check admin status.' });
+  }
+}
+
+/** Validate strong password policy for admin registration. */
+function getPasswordValidationError(password) {
+  if (password.length < 8) {
+    return 'Password must be at least 8 characters long.';
+  }
+  if (!/[A-Z]/.test(password)) {
+    return 'Password must include at least one uppercase letter (A-Z).';
+  }
+  if (!/[a-z]/.test(password)) {
+    return 'Password must include at least one lowercase letter (a-z).';
+  }
+  if (!/[0-9]/.test(password)) {
+    return 'Password must include at least one number (0-9).';
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    return 'Password must include at least one special character (e.g. !@#$%^&*).';
+  }
+  return null;
+}
+
+/** Register the first Master Admin account (locked once at least one admin exists). */
+export async function registerAdmin(req, res) {
+  try {
+    const cleanFullName = (req.body?.fullName || '').trim();
+    const cleanUsername = (req.body?.username || '').trim();
+    const cleanEmail = (req.body?.email || '').trim().toLowerCase();
+    const password = req.body?.password || '';
+
+    if (!cleanFullName || !cleanUsername || !cleanEmail || !password) {
+      return res.status(400).json({
+        error: 'Full name, username, email, and password are required.',
+      });
+    }
+
+    if (cleanUsername.length < 3) {
+      return res.status(400).json({
+        error: 'Username must be at least 3 characters long.',
+      });
+    }
+
+    const passwordError = getPasswordValidationError(password);
+    if (passwordError) {
+      return res.status(400).json({ error: passwordError });
+    }
+
+    if (isSupabaseConfigured() && supabase) {
+      const { count, error: countErr } = await supabase
+        .from('admins')
+        .select('id', { count: 'exact', head: true });
+
+      if (countErr) {
+        if (isMissingAdminsTableError(countErr)) {
+          return res.status(503).json({
+            error: 'Admin table is not set up in Supabase yet. Run the admins SQL setup in Supabase SQL Editor.',
+          });
+        }
+        throw countErr;
+      }
+
+      if ((count || 0) > 0) {
+        return res.status(403).json({
+          error: 'An admin account already exists. Public admin registration is closed.',
+        });
+      }
+
+      const now = new Date().toISOString();
+      const { data: created, error: insertErr } = await supabase
+        .from('admins')
+        .insert([
+          {
+            full_name: cleanFullName,
+            username: cleanUsername,
+            email: cleanEmail,
+            password,
+            role: 'Administrator',
+            is_active: true,
+            last_login_at: now,
+            created_at: now,
+            updated_at: now,
+          },
+        ])
+        .select()
+        .single();
+
+      if (insertErr) throw insertErr;
+
+      return res.status(201).json({
+        success: true,
+        admin: mapAdminResponse(created),
+        token: `nb_admin_${Date.now()}`,
+      });
+    }
+
+    // Local JSON DB fallback
+    const db = getLocalDb();
+    if (Array.isArray(db.admins) && db.admins.length > 0) {
+      return res.status(403).json({
+        error: 'An admin account already exists. Public admin registration is closed.',
+      });
+    }
+
+    const newAdmin = {
+      id: `admin-${Date.now()}`,
+      fullName: cleanFullName,
+      username: cleanUsername,
+      email: cleanEmail,
+      password,
+      role: 'Administrator',
+      isActive: true,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    db.admins = [newAdmin];
+    saveLocalDb(db);
+
+    return res.status(201).json({
+      success: true,
+      admin: mapAdminResponse(newAdmin),
+      token: `nb_admin_${Date.now()}`,
+    });
+  } catch (err) {
+    console.error('Admin register error:', err);
+    res.status(500).json({ error: err.message || 'Could not create admin account.' });
+  }
+}
+
 /** Verify admin credentials against the Supabase `admins` table (with local DB fallback). */
 export async function loginAdmin(req, res) {
   try {
@@ -38,13 +216,7 @@ export async function loginAdmin(req, res) {
       }
 
       if (error) {
-        const msg = error.message || '';
-        if (
-          error.code === '42P01' ||
-          error.code === 'PGRST205' ||
-          msg.includes('admins') ||
-          msg.includes('schema cache')
-        ) {
+        if (isMissingAdminsTableError(error)) {
           return res.status(503).json({
             error: 'Admin table is not set up in Supabase yet. Run the admins SQL setup in Supabase SQL Editor.',
           });
@@ -62,7 +234,6 @@ export async function loginAdmin(req, res) {
         return res.status(403).json({ error: 'This admin account has been disabled.' });
       }
 
-      // Record last login timestamp cleanly without failing login on non-critical write issues
       try {
         await supabase
           .from('admins')
@@ -81,23 +252,9 @@ export async function loginAdmin(req, res) {
 
     // Local DB fallback when Supabase is not configured
     const db = getLocalDb();
-    if (!Array.isArray(db.admins) || db.admins.length === 0) {
-      db.admins = [
-        {
-          id: 'admin-local-1',
-          username: 'admin',
-          email: 'admin@nandanibatik.lk',
-          password: process.env.ADMIN_PASSWORD || 'nandani2026',
-          fullName: 'Nandani Batik Admin',
-          role: 'Administrator',
-          isActive: true,
-        },
-      ];
-      saveLocalDb(db);
-    }
-
+    const list = Array.isArray(db.admins) ? db.admins : [];
     const lower = cleanUser.toLowerCase();
-    const matched = db.admins.find(
+    const matched = list.find(
       (a) =>
         (a.username && a.username.toLowerCase() === lower) ||
         (a.email && a.email.toLowerCase() === lower)
