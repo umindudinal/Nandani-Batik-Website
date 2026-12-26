@@ -84,6 +84,9 @@ export default function CheckoutPage() {
   const [isUploadingSlip, setIsUploadingSlip] = useState(false);
   const [slipError, setSlipError] = useState('');
 
+  const effectiveShippingFee = formData.paymentMethod === 'bank' ? 0 : shippingFee;
+  const effectiveGrandTotal = cartSubtotal + effectiveShippingFee;
+
   const districts = [
     'Colombo',
     'Gampaha',
@@ -218,8 +221,8 @@ export default function CheckoutPage() {
         image: item.image,
       })),
       subtotal: cartSubtotal,
-      shippingFee: shippingFee,
-      grandTotal: cartGrandTotal,
+      shippingFee: effectiveShippingFee,
+      grandTotal: effectiveGrandTotal,
     };
 
     let resolvedOrderReference = null;
@@ -666,7 +669,7 @@ export default function CheckoutPage() {
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="Enter recipient's full name"
-                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none"
                   />
                 </div>
 
@@ -683,7 +686,7 @@ export default function CheckoutPage() {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. 077 123 4567"
-                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -714,7 +717,7 @@ export default function CheckoutPage() {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="name@email.com (for order updates or login)"
-                      className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-3.5 py-2.5 text-stone-800 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -731,7 +734,7 @@ export default function CheckoutPage() {
                     value={formData.address}
                     onChange={handleInputChange}
                     placeholder="House / Apartment number, Street name, Nearest landmark..."
-                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 resize-none"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none resize-none"
                   />
                 </div>
 
@@ -906,11 +909,16 @@ export default function CheckoutPage() {
                       className="mt-1 text-[#0b1a30] focus:ring-0 cursor-pointer"
                     />
                     <div className="flex-1">
-                      <strong className="font-medium text-stone-900 text-xs uppercase tracking-wider block">
-                        Direct Bank Transfer / Online Banking
-                      </strong>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <strong className="font-medium text-stone-900 text-xs uppercase tracking-wider block">
+                          Direct Bank Transfer / Online Banking
+                        </strong>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold uppercase tracking-wider">
+                          Free Delivery
+                        </span>
+                      </div>
                       <p className="text-stone-500 mt-1 leading-relaxed font-light">
-                        Transfer directly to our Commercial Bank atelier account and upload your deposit slip or payment receipt below.
+                        Transfer directly to our People&apos;s Bank atelier account, upload your deposit slip below, and enjoy free islandwide delivery.
                       </p>
                     </div>
                   </label>
@@ -919,13 +927,13 @@ export default function CheckoutPage() {
                     <div className="mt-3.5 pl-6 space-y-3">
                       <div className="p-3 bg-white border border-stone-200 rounded-xl text-[11px] text-stone-700 space-y-1">
                         <p>
-                          <strong>Bank:</strong> Commercial Bank of Ceylon
+                          <strong>Bank:</strong> People&apos;s Bank
                         </p>
                         <p>
-                          <strong>Account Name:</strong> Nandani Batik Atelier
+                          <strong>Account Name:</strong> W D Nandani Padma Kumari
                         </p>
                         <p>
-                          <strong>Account Number:</strong> 1000 8924 1150
+                          <strong>Account Number:</strong> 231200840047991
                         </p>
                         <p>
                           <strong>Branch:</strong> Medirigiriya
@@ -1029,7 +1037,7 @@ export default function CheckoutPage() {
               <span>
                 {isSubmitting
                   ? 'Confirming Order...'
-                  : `Complete Order • Rs. ${cartGrandTotal.toLocaleString()}`}
+                  : `Complete Order • Rs. ${effectiveGrandTotal.toLocaleString()}`}
               </span>
             </button>
 
@@ -1037,7 +1045,9 @@ export default function CheckoutPage() {
             <div className="text-center text-[11px] text-stone-400 flex items-center justify-center gap-4 pt-1">
               <span className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-stone-600" />
-                Islandwide Delivery (Rs. 350)
+                {effectiveShippingFee === 0
+                  ? 'Free Islandwide Delivery'
+                  : 'Islandwide Delivery (Rs. 350)'}
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5">
@@ -1099,13 +1109,24 @@ export default function CheckoutPage() {
                 <div className="flex justify-between text-stone-600">
                   <span>Islandwide Shipping</span>
                   <span className="font-medium text-stone-900 font-serif">
-                    Rs. {shippingFee.toLocaleString()}
+                    {effectiveShippingFee === 0 ? (
+                      <>
+                        {shippingFee > 0 && (
+                          <span className="line-through text-stone-400 mr-1.5 text-[11px]">
+                            Rs. {shippingFee.toLocaleString()}
+                          </span>
+                        )}
+                        <span className="font-sans text-xs font-semibold text-emerald-700">FREE</span>
+                      </>
+                    ) : (
+                      `Rs. ${effectiveShippingFee.toLocaleString()}`
+                    )}
                   </span>
                 </div>
                 <div className="flex justify-between text-base font-serif font-normal text-stone-900 pt-3 border-t border-stone-200">
                   <span>Grand Total</span>
                   <span className="text-lg font-medium">
-                    Rs. {cartGrandTotal.toLocaleString()}
+                    Rs. {effectiveGrandTotal.toLocaleString()}
                   </span>
                 </div>
               </div>

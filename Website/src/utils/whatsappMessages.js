@@ -141,7 +141,11 @@ export function buildOrderWhatsAppMessage({
     lines.push(`*Subtotal:* Rs. ${Number(subtotal).toLocaleString()}`);
   }
   if (shippingFee !== undefined && shippingFee !== null) {
-    lines.push(`*Delivery Fee:* Rs. ${Number(shippingFee).toLocaleString()}`);
+    lines.push(
+      Number(shippingFee) === 0
+        ? '*Delivery Fee:* FREE'
+        : `*Delivery Fee:* Rs. ${Number(shippingFee).toLocaleString()}`
+    );
   }
   if (grandTotal !== undefined && grandTotal !== null) {
     lines.push(`*Grand Total:* Rs. ${Number(grandTotal).toLocaleString()}`);

@@ -406,7 +406,13 @@ export default function TrackOrderPage() {
                   </div>
                   <div className="flex justify-between text-stone-600">
                     <span>Islandwide Delivery</span>
-                    <span>Rs. {trackedOrder.shippingFee.toLocaleString()}</span>
+                    <span>
+                      {Number(trackedOrder.shippingFee || 0) === 0 ? (
+                        <span className="font-semibold text-emerald-700">FREE</span>
+                      ) : (
+                        `Rs. ${trackedOrder.shippingFee.toLocaleString()}`
+                      )}
+                    </span>
                   </div>
                   <div className="flex justify-between font-serif text-base text-stone-900 pt-2 border-t border-stone-200">
                     <span>Grand Total</span>
