@@ -50,10 +50,10 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
     <header
       className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-200 ${isScrolled
         ? 'shadow-md shadow-[#0b1a30]/8 py-1.5'
-        : 'border-b border-slate-100 py-2'
+        : 'border-b border-slate-100 py-1.5 sm:py-2'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6">
         <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-4 flex-nowrap">
           {/* Mobile Hamburger Button */}
           <button
@@ -67,9 +67,9 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
           {/* Logo & Brand Identity */}
           <div
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0 min-w-0"
+            className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 min-w-0"
           >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full overflow-hidden border border-[#0b1a30]/80 shadow-xs group-hover:scale-105 transition-transform duration-200 bg-white shrink-0">
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-15 md:h-15 rounded-full overflow-hidden group-hover:scale-105 transition-transform duration-200 bg-white shrink-0">
               <img
                 src="/nandani-logo.jpg"
                 alt="Nandani Batik Logo"
@@ -84,10 +84,10 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
           </div>
 
           {/* Desktop Navigation Links - Single row, no line wraps */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 flex-nowrap whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 flex-nowrap whitespace-nowrap">
             <button
               onClick={() => handleNavClick('home')}
-              className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'home'
+              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'home'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -98,7 +98,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             {/* Saree Collection Link */}
             <button
               onClick={() => handleNavClick('shop', 'all')}
-              className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'shop'
+              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'shop'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -108,7 +108,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
 
             <button
               onClick={() => handleNavClick('about')}
-              className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'about'
+              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'about'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -118,7 +118,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
 
             <button
               onClick={() => handleNavClick('contact')}
-              className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'contact'
+              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'contact'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -128,7 +128,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
 
             <button
               onClick={() => handleNavClick('track-order')}
-              className={`px-2.5 py-1.5 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'track-order'
+              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'track-order'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}

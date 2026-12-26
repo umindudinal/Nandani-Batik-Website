@@ -699,7 +699,7 @@ export default function CheckoutPage() {
                       value={formData.whatsapp}
                       onChange={handleInputChange}
                       placeholder="e.g. 077 123 4567"
-                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -748,7 +748,7 @@ export default function CheckoutPage() {
                       name="district"
                       value={formData.district}
                       onChange={handleInputChange}
-                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 cursor-pointer"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none cursor-pointer"
                     >
                       {districts.map((d) => (
                         <option key={d} value={d}>
@@ -768,7 +768,7 @@ export default function CheckoutPage() {
                       value={formData.city}
                       onChange={handleInputChange}
                       placeholder="e.g. Medirigiriya, Maharagama"
-                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -784,7 +784,7 @@ export default function CheckoutPage() {
                     value={formData.notes}
                     onChange={handleInputChange}
                     placeholder="e.g. Call before arrival, deliver after 2 PM"
-                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none"
                   />
                 </div>
 
@@ -828,7 +828,7 @@ export default function CheckoutPage() {
                             value={accountPassword}
                             onChange={(e) => setAccountPassword(e.target.value)}
                             placeholder="Create a password to sign in later"
-                            className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-10 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 font-mono"
+                            className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-10 py-2.5 text-stone-800 focus:outline-none font-mono"
                           />
                           <button
                             type="button"

@@ -443,6 +443,10 @@ export default function SareeModal({
       const fabricMeta =
         FABRIC_META_MAP[formData.fabricType] || FABRIC_META_MAP['Normal Voil Sarees'];
 
+      const cleanedGallery = [formData.image, formData.hoverImage]
+        .map((url) => (typeof url === 'string' ? url.trim() : ''))
+        .filter((url, idx, arr) => Boolean(url) && arr.indexOf(url) === idx);
+
       const payload = {
         ...formData,
         id: (formData.id || '').trim() || undefined,
@@ -452,7 +456,7 @@ export default function SareeModal({
         price: Number(formData.price),
         originalPrice: formData.originalPrice ? Number(formData.originalPrice) : Number(formData.price),
         tags: tagsArray,
-        additionalImages: formData.additionalImages?.length ? formData.additionalImages : [formData.image],
+        additionalImages: cleanedGallery,
       };
 
       await onSave(payload);

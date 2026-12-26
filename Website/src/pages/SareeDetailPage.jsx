@@ -66,14 +66,15 @@ export default function SareeDetailPage() {
 
   const inWishlist = isInWishlist(saree.id);
 
-  // Gallery images
+  // Gallery images (keep up to the 2 primary photos: Cover & Hover/Angle)
+  const primaryImage = typeof saree.image === 'string' ? saree.image.trim() : '';
+  const secondaryImage = typeof saree.hoverImage === 'string' ? saree.hoverImage.trim() : '';
   const galleryImages = [
-    saree.image,
-    ...(saree.hoverImage && saree.hoverImage !== saree.image ? [saree.hoverImage] : []),
-    ...(saree.additionalImages || []).filter(
-      (img) => img !== saree.image && img !== saree.hoverImage
-    ),
-  ].filter(Boolean);
+    primaryImage,
+    ...(secondaryImage && secondaryImage !== primaryImage ? [secondaryImage] : []),
+  ]
+    .filter(Boolean)
+    .slice(0, 2);
 
   const currentImage =
     (galleryImages[activeImageIndex] && galleryImages[activeImageIndex].trim()) ||

@@ -233,10 +233,6 @@ export default function CartDrawer() {
                   <span>Order via WhatsApp</span>
                 </a>
               </div>
-
-              <div className="text-[11px] text-center text-stone-400 pt-1">
-                Islandwide Delivery (Rs. 350) • Cash on Delivery (COD) Available
-              </div>
             </div>
           )}
         </div>
