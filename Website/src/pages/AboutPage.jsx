@@ -29,33 +29,6 @@ export default function AboutPage({ setActivePage }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const steps = [
-    {
-      num: '01',
-      title: 'Molten Wax & The Canting Pen',
-      body: 'Our master illustrators draw freehand on breathable Normal Voil and fine Super Voil fabrics using hot beeswax and paraffin. Flowing from brass canting pens, the molten wax penetrates deep into the natural fibers to create an impenetrable barrier that resists subsequent dyes.',
-      tag: 'Freehand Illustration',
-    },
-    {
-      num: '02',
-      title: 'Cold Reactive Dye Bath',
-      body: 'The waxed voile fabric is carefully immersed in temperature-regulated cold reactive dyes. Because wax would melt in hot water, cold-bath chemistry is essential, bonding molecularly with fine voile yarns to guarantee permanent, unfading color depth.',
-      tag: 'Fiber-Reactive Alchemy',
-    },
-    {
-      num: '03',
-      title: 'The Signature Wax Crackle',
-      body: 'The cooled wax is hand-cracked in controlled patterns before the next dye bath. Fine micro-fissures allow the darker dye to seep through, creating the delicate marble-like veins that define authentic Ceylon wax batik and make every piece impossible to duplicate.',
-      tag: 'Inimitable Veining',
-    },
-    {
-      num: '04',
-      title: 'The Dewaxing & River Rinse',
-      body: 'Finally, the saree is submerged in rolling cauldrons of boiling water to release every trace of wax. Once cleansed and rinsed in pure water, the saree reveals its soft, featherlight voile handfeel and breathtaking, vibrant motifs.',
-      tag: 'Purity & Luster',
-    },
-  ];
-
   const pillars = [
     {
       title: '100% Hand-Drawn Wax Resist',
@@ -201,52 +174,7 @@ export default function AboutPage({ setActivePage }) {
           </div>
         </section>
 
-        {/* SECTION 2: The 4 Stages of the Craft (The Artisan Process) */}
-        <section className="space-y-10">
-          <div className="text-center max-w-xl mx-auto">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block mb-1">
-              Atelier Craftsmanship
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
-              The Four Stages of Creation
-            </h2>
-            <p className="text-xs text-stone-500 font-light mt-1">
-              From fine voile canvas to a finished handcrafted batik saree
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {steps.map((step, idx) => (
-              <div
-                key={idx}
-                className="bg-white p-7 sm:p-8 border border-stone-200/90 hover:border-stone-400/80 transition-colors flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                    <span className="font-serif text-3xl font-light text-stone-300">
-                      {step.num}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
-                      {step.tag}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-serif text-lg text-stone-900 font-medium">
-                      {step.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-xs text-stone-600 font-light leading-relaxed">
-                    {step.body}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 3: Visual Editorial Interlude — Voile Craft & Heritage */}
+        {/* Visual Editorial Interlude — Voile Craft & Heritage */}
         <section className="relative bg-[#0b1a30] text-white overflow-hidden p-8 sm:p-14 border border-stone-800 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7 space-y-4">
