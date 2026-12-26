@@ -260,7 +260,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Dilini Samarasekara"
-                        className="w-full bg-stone-50/70 focus:bg-white border border-stone-200 focus:border-[#0b1a30] rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -274,7 +274,7 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="e.g. 071 395 5066"
-                        className="w-full bg-stone-50/70 focus:bg-white border border-stone-200 focus:border-[#0b1a30] rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -289,7 +289,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. name@example.com"
-                        className="w-full bg-stone-50/70 focus:bg-white border border-stone-200 focus:border-[#0b1a30] rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -300,7 +300,7 @@ export default function ContactPage() {
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-stone-50/70 focus:bg-white border border-stone-200 focus:border-[#0b1a30] rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors cursor-pointer"
+                        className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors cursor-pointer"
                       >
                         <option value="General Saree Inquiry">General Saree Inquiry</option>
                         <option value="Custom Colorway Request">Custom Colorway & Design Request</option>
@@ -321,7 +321,7 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us which Normal Voil or Super Voil saree you are interested in, or ask any question..."
-                      className="w-full bg-stone-50/70 focus:bg-white border border-stone-200 focus:border-[#0b1a30] rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors resize-none"
+                      className="w-full bg-stone-50/70 border border-stone-200 rounded-xl px-4 py-3 text-stone-800 focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
