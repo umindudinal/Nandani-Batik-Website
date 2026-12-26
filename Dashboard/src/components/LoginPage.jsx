@@ -153,7 +153,7 @@ export default function LoginPage({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-dvh bg-linear-to-br from-[#faf8f5] via-[#f8fafc] to-[#eef2f7] flex flex-col justify-center items-center p-4 sm:p-6 text-slate-900 antialiased selection:bg-[#0b1a30] selection:text-white relative overflow-hidden">
+    <div className="min-h-dvh bg-linear-to-br from-brand-cream via-[#f8fafc] to-[#eef2f7] flex flex-col justify-center items-center p-4 sm:p-6 text-slate-900 antialiased selection:bg-[#0b1a30] selection:text-white relative overflow-hidden">
       {/* Subtle Light Ambient Accents */}
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl pointer-events-none" />
@@ -234,7 +234,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter username or email"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
+                  className="w-full focus:bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all"
                 />
               </div>
             </div>
@@ -251,7 +251,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full bg-slate-50/80 focus:bg-white border border-slate-200 focus:border-[#0b1a30] rounded-xl pl-10 pr-10 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0b1a30]/15 transition-all font-mono"
                 />
                 <button
                   type="button"
