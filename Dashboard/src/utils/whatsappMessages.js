@@ -17,7 +17,6 @@ const PUBLIC_BACKEND_ORIGIN = (() => {
 const PAYMENT_LABELS = {
   cod: 'Cash on Delivery (COD)',
   bank: 'Direct Bank Transfer',
-  card: 'Online Card Payment',
 };
 
 function resolveSareeShareUrl(sareeId) {

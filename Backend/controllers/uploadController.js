@@ -12,10 +12,12 @@ export async function uploadImage(req, res) {
     if (isSupabaseConfigured() && supabase) {
       try {
         const fileBuffer = req.file.buffer || fs.readFileSync(req.file.path);
+        const folderPrefix = req.body?.folder === 'bank-slips' ? 'bank-slips' : '';
         const publicUrl = await uploadImageToSupabase(
           fileBuffer,
           req.file.originalname,
-          req.file.mimetype
+          req.file.mimetype,
+          folderPrefix
         );
         // Clean up temp local file when present
         if (req.file.path) {

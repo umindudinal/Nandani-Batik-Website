@@ -117,7 +117,27 @@ export async function createOrder(req, res) {
         }
 
         const dbPayload = mapJsOrderToDb({ ...baseOrder, orderReference: nextRef });
-        const insertRes = await supabase.from('orders').insert([dbPayload]).select().single();
+        let insertRes = await supabase.from('orders').insert([dbPayload]).select().single();
+
+        // Graceful fallback if Supabase orders table has not run the bank_slip_url migration yet
+        if (
+          insertRes.error &&
+          (insertRes.error.code === '42703' ||
+            String(insertRes.error.message || '').includes('bank_slip_url') ||
+            String(insertRes.error.message || '').includes('schema cache'))
+        ) {
+          const fallbackPayload = { ...dbPayload };
+          if (fallbackPayload.bank_slip_url) {
+            fallbackPayload.notes = [
+              fallbackPayload.notes,
+              `[Bank Slip: ${fallbackPayload.bank_slip_url}]`,
+            ]
+              .filter(Boolean)
+              .join(' | ');
+          }
+          delete fallbackPayload.bank_slip_url;
+          insertRes = await supabase.from('orders').insert([fallbackPayload]).select().single();
+        }
 
         if (!insertRes.error) {
           data = insertRes.data;
@@ -312,6 +332,7 @@ function mapTrackedOrder(order) {
     city: order.city,
     paymentMethod: order.paymentMethod,
     paymentStatus: order.paymentStatus,
+    bankSlipUrl: order.bankSlipUrl || null,
     items: Array.isArray(order.items) ? order.items : [],
     subtotal: Number(order.subtotal || 0),
     shippingFee: Number(order.shippingFee || 0),

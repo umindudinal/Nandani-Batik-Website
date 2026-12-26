@@ -17,7 +17,6 @@ const PUBLIC_BACKEND_ORIGIN = (() => {
 const PAYMENT_LABELS = {
   cod: 'Cash on Delivery (COD)',
   bank: 'Direct Bank Transfer',
-  card: 'Online Card Payment',
 };
 
 /** Resolve a saree image path into a public HTTPS URL (ignoring localhost-only disk uploads). */
@@ -83,6 +82,7 @@ export function buildOrderWhatsAppMessage({
   city,
   paymentMethod,
   status,
+  bankSlipUrl,
   items = [],
   subtotal,
   shippingFee,
@@ -109,6 +109,11 @@ export function buildOrderWhatsAppMessage({
 
   if (paymentMethod) {
     lines.push(`*Payment:* ${PAYMENT_LABELS[paymentMethod] || paymentMethod}`);
+  }
+
+  const publicSlipUrl = resolvePublicImageUrl(bankSlipUrl);
+  if (publicSlipUrl) {
+    lines.push(`*Bank Slip:* ${publicSlipUrl}`);
   }
 
   if (Array.isArray(items) && items.length > 0) {

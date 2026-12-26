@@ -76,6 +76,12 @@ export function mapJsSareeToDb(item) {
   };
 }
 
+function extractBankSlipFromNotes(notes) {
+  if (!notes || typeof notes !== 'string') return null;
+  const match = notes.match(/\[Bank Slip:\s*(https?:\/\/[^\]]+)\]/i);
+  return match ? match[1].trim() : null;
+}
+
 export function mapDbOrderToJs(item) {
   if (!item) return null;
   return {
@@ -90,6 +96,7 @@ export function mapDbOrderToJs(item) {
     notes: item.notes,
     paymentMethod: item.payment_method || item.paymentMethod,
     paymentStatus: item.payment_status || item.paymentStatus,
+    bankSlipUrl: item.bank_slip_url || item.bankSlipUrl || extractBankSlipFromNotes(item.notes),
     items: typeof item.items === 'string' ? JSON.parse(item.items) : (item.items || []),
     subtotal: Number(item.subtotal || 0),
     shippingFee: Number(item.shipping_fee || item.shippingFee || 0),
@@ -112,6 +119,7 @@ export function mapJsOrderToDb(item) {
     notes: item.notes || null,
     payment_method: item.paymentMethod || 'cod',
     payment_status: item.paymentStatus || 'pending',
+    bank_slip_url: item.bankSlipUrl || null,
     items: item.items || [],
     subtotal: item.subtotal || 0,
     shipping_fee: item.shippingFee || 0,

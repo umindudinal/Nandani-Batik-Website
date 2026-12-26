@@ -128,7 +128,6 @@ export default function TrackOrderPage() {
   const paymentLabelMap = {
     cod: 'Cash on Delivery (COD)',
     bank: 'Direct Bank Transfer',
-    card: 'Online Card Payment',
   };
 
   return (
@@ -388,6 +387,19 @@ export default function TrackOrderPage() {
                       {paymentLabelMap[trackedOrder.paymentMethod] || trackedOrder.paymentMethod}
                     </span>
                   </div>
+                  {trackedOrder.bankSlipUrl && (
+                    <div className="flex justify-between items-center text-stone-600">
+                      <span>Bank Slip</span>
+                      <a
+                        href={trackedOrder.bankSlipUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#0b1a30] hover:underline"
+                      >
+                        View Uploaded Slip
+                      </a>
+                    </div>
+                  )}
                   <div className="flex justify-between text-stone-600">
                     <span>Subtotal</span>
                     <span>Rs. {trackedOrder.subtotal.toLocaleString()}</span>

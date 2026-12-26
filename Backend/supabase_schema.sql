@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS public.orders (
     notes TEXT,
     payment_method TEXT DEFAULT 'cod',
     payment_status TEXT DEFAULT 'pending',
+    bank_slip_url TEXT,
     items JSONB NOT NULL DEFAULT '[]'::jsonb,
     subtotal NUMERIC(10, 2) NOT NULL DEFAULT 0,
     shipping_fee NUMERIC(10, 2) NOT NULL DEFAULT 0,
@@ -68,6 +69,9 @@ CREATE TABLE IF NOT EXISTS public.orders (
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Ensure bank_slip_url exists if the orders table was previously created
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS bank_slip_url TEXT;
 
 -- 3. CUSTOMERS TABLE
 CREATE TABLE IF NOT EXISTS public.customers (

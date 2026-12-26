@@ -303,15 +303,27 @@ export default function App() {
     }
   };
 
-  // Update Order Status
-  const handleUpdateOrderStatus = async (id, status) => {
+  // Update Order Status / Payment Status
+  const handleUpdateOrderStatus = async (id, status, paymentStatus) => {
     // Optimistic update
     setOrders((prev) =>
-      prev.map((o) => (o.id === id ? { ...o, status } : o))
+      prev.map((o) =>
+        o.id === id
+          ? {
+              ...o,
+              ...(status ? { status } : {}),
+              ...(paymentStatus ? { paymentStatus } : {}),
+            }
+          : o
+      )
     );
     try {
-      await api.updateOrderStatus(id, status);
-      showToast(`Order status updated to "${status}"`);
+      await api.updateOrderStatus(id, status, paymentStatus);
+      showToast(
+        paymentStatus && !status
+          ? `Payment status updated to "${paymentStatus}"`
+          : `Order status updated to "${status}"`
+      );
       loadAllData(true);
     } catch (err) {
       showToast(`Failed to update order status: ${err.message}`, 'error');

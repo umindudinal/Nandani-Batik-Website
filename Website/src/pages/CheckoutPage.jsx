@@ -20,6 +20,11 @@ import {
   Mail,
   AlertCircle,
   Search,
+  Upload,
+  FileText,
+  X,
+  ExternalLink,
+  Loader2,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { buildOrderWhatsAppMessage } from '../utils/whatsappMessages';
@@ -74,6 +79,10 @@ export default function CheckoutPage() {
   const [accountPassword, setAccountPassword] = useState('');
   const [showAccountPassword, setShowAccountPassword] = useState(false);
   const [formError, setFormError] = useState('');
+  const [bankSlipUrl, setBankSlipUrl] = useState('');
+  const [bankSlipName, setBankSlipName] = useState('');
+  const [isUploadingSlip, setIsUploadingSlip] = useState(false);
+  const [slipError, setSlipError] = useState('');
 
   const districts = [
     'Colombo',
@@ -106,6 +115,46 @@ export default function CheckoutPage() {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === 'paymentMethod' && value !== 'bank') {
+      setSlipError('');
+    }
+  };
+
+  const handleBankSlipUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setSlipError('');
+    setFormError('');
+
+    if (file.size > 10 * 1024 * 1024) {
+      setSlipError('Bank slip file size must be under 10 MB.');
+      return;
+    }
+
+    setIsUploadingSlip(true);
+    try {
+      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+      const payload = new FormData();
+      payload.append('folder', 'bank-slips');
+      payload.append('image', file);
+
+      const res = await fetch(`${apiBase}/upload`, {
+        method: 'POST',
+        body: payload,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.url) {
+        throw new Error(data?.error || 'Failed to upload bank slip. Please try again.');
+      }
+
+      setBankSlipUrl(data.url);
+      setBankSlipName(file.name);
+    } catch (err) {
+      setSlipError(err.message || 'Could not upload bank slip. Please try again.');
+    } finally {
+      setIsUploadingSlip(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -113,6 +162,19 @@ export default function CheckoutPage() {
     if (cart.length === 0) return;
 
     setFormError('');
+    setSlipError('');
+
+    if (formData.paymentMethod === 'bank') {
+      if (isUploadingSlip) {
+        setFormError('Please wait for your bank transfer slip upload to complete.');
+        return;
+      }
+      if (!bankSlipUrl) {
+        setSlipError('Please upload your bank transfer deposit slip / receipt before completing the order.');
+        setFormError('Bank transfer slip is required when paying by Direct Bank Transfer.');
+        return;
+      }
+    }
 
     if (!customerProfile && createAccount && accountPassword.length < 6) {
       setFormError('Please enter a password of at least 6 characters to create your account.');
@@ -146,6 +208,8 @@ export default function CheckoutPage() {
       city: formData.city,
       notes: formData.notes,
       paymentMethod: formData.paymentMethod,
+      paymentStatus: 'pending',
+      bankSlipUrl: formData.paymentMethod === 'bank' ? bankSlipUrl : null,
       items: cart.map((item) => ({
         id: item.id,
         name: item.name,
@@ -253,7 +317,6 @@ export default function CheckoutPage() {
   const paymentLabels = {
     cod: 'Cash on Delivery (COD)',
     bank: 'Direct Bank Transfer',
-    card: 'Online Card Payment / Installments',
   };
 
   const whatsappReceiptText = confirmedOrder
@@ -266,6 +329,7 @@ export default function CheckoutPage() {
           district: confirmedOrder.district,
           city: confirmedOrder.city,
           paymentMethod: confirmedOrder.paymentMethod,
+          bankSlipUrl: confirmedOrder.bankSlipUrl,
           items: confirmedOrder.items,
           subtotal: confirmedOrder.subtotal,
           shippingFee: confirmedOrder.shippingFee,
@@ -358,6 +422,20 @@ export default function CheckoutPage() {
                     Rs. {confirmedOrder.grandTotal.toLocaleString()}
                   </strong>
                 </div>
+                {confirmedOrder.bankSlipUrl && (
+                  <div className="col-span-2 pt-2 border-t border-stone-200/60 flex items-center justify-between gap-2">
+                    <span className="text-stone-500">Bank Transfer Slip Uploaded</span>
+                    <a
+                      href={confirmedOrder.bankSlipUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#0b1a30] font-semibold hover:underline"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      <span>View Receipt</span>
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Items List */}
@@ -812,30 +890,34 @@ export default function CheckoutPage() {
                 </label>
 
                 {/* Option 2: Bank Transfer */}
-                <label
-                  className={`flex items-start gap-3 p-4 border rounded-xl transition-all cursor-pointer ${formData.paymentMethod === 'bank'
+                <div
+                  className={`p-4 border rounded-xl transition-all ${formData.paymentMethod === 'bank'
                     ? 'border-stone-900 bg-stone-50/80 shadow-xs'
                     : 'border-stone-200 hover:border-stone-300 bg-white'
                     }`}
                 >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="bank"
-                    checked={formData.paymentMethod === 'bank'}
-                    onChange={handleInputChange}
-                    className="mt-1 text-[#0b1a30] focus:ring-0 cursor-pointer"
-                  />
-                  <div className="flex-1">
-                    <strong className="font-medium text-stone-900 text-xs uppercase tracking-wider block">
-                      Direct Bank Transfer / Online Banking
-                    </strong>
-                    <p className="text-stone-500 mt-1 leading-relaxed font-light">
-                      Transfer directly to our Commercial Bank atelier account. WhatsApp your deposit slip to initiate immediate dispatch.
-                    </p>
+                  <label className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="bank"
+                      checked={formData.paymentMethod === 'bank'}
+                      onChange={handleInputChange}
+                      className="mt-1 text-[#0b1a30] focus:ring-0 cursor-pointer"
+                    />
+                    <div className="flex-1">
+                      <strong className="font-medium text-stone-900 text-xs uppercase tracking-wider block">
+                        Direct Bank Transfer / Online Banking
+                      </strong>
+                      <p className="text-stone-500 mt-1 leading-relaxed font-light">
+                        Transfer directly to our Commercial Bank atelier account and upload your deposit slip or payment receipt below.
+                      </p>
+                    </div>
+                  </label>
 
-                    {formData.paymentMethod === 'bank' && (
-                      <div className="mt-3 p-3 bg-white border border-stone-200 rounded-xl text-[11px] text-stone-700 space-y-1">
+                  {formData.paymentMethod === 'bank' && (
+                    <div className="mt-3.5 pl-6 space-y-3">
+                      <div className="p-3 bg-white border border-stone-200 rounded-xl text-[11px] text-stone-700 space-y-1">
                         <p>
                           <strong>Bank:</strong> Commercial Bank of Ceylon
                         </p>
@@ -849,37 +931,91 @@ export default function CheckoutPage() {
                           <strong>Branch:</strong> Medirigiriya
                         </p>
                       </div>
-                    )}
-                  </div>
-                </label>
 
-                {/* Option 3: Card / Installments */}
-                <label
-                  className={`flex items-start gap-3 p-4 border rounded-xl transition-all cursor-pointer ${formData.paymentMethod === 'card'
-                    ? 'border-stone-900 bg-stone-50/80 shadow-xs'
-                    : 'border-stone-200 hover:border-stone-300 bg-white'
-                    }`}
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="card"
-                    checked={formData.paymentMethod === 'card'}
-                    onChange={handleInputChange}
-                    className="mt-1 text-[#0b1a30] focus:ring-0 cursor-pointer"
-                  />
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <strong className="font-medium text-stone-900 text-xs uppercase tracking-wider block">
-                        Credit / Debit Card or 3-Month Installments
-                      </strong>
-                      <span className="text-[10px] text-stone-400 font-medium">Koko & Mintpay</span>
+                      {/* Bank Slip Upload Box */}
+                      <div className="p-3.5 bg-white border border-dashed border-stone-300 rounded-xl space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] uppercase tracking-wider font-semibold text-stone-700">
+                            Upload Bank Slip / Receipt <span className="text-red-500">*</span>
+                          </span>
+                          <span className="text-[10px] text-stone-400">JPG, PNG or PDF (Max 10MB)</span>
+                        </div>
+
+                        {slipError && (
+                          <p className="text-[11px] text-rose-600 flex items-center gap-1.5">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>{slipError}</span>
+                          </p>
+                        )}
+
+                        {!bankSlipUrl ? (
+                          <label className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-700 font-medium cursor-pointer transition-colors">
+                            {isUploadingSlip ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin text-[#0b1a30]" />
+                                <span>Uploading bank slip...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Upload className="w-4 h-4 text-[#0b1a30]" />
+                                <span>Choose Slip Photo or PDF</span>
+                              </>
+                            )}
+                            <input
+                              type="file"
+                              accept="image/*,.pdf"
+                              disabled={isUploadingSlip}
+                              onChange={handleBankSlipUpload}
+                              className="hidden"
+                            />
+                          </label>
+                        ) : (
+                          <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              {/\.pdf($|\?)/i.test(bankSlipUrl) || /\.pdf$/i.test(bankSlipName) ? (
+                                <div className="w-10 h-10 rounded-lg bg-white border border-emerald-200 flex items-center justify-center text-rose-600 shrink-0">
+                                  <FileText className="w-5 h-5" />
+                                </div>
+                              ) : (
+                                <img
+                                  src={bankSlipUrl}
+                                  alt="Bank Slip Preview"
+                                  className="w-10 h-10 rounded-lg object-cover border border-emerald-200 bg-white shrink-0"
+                                />
+                              )}
+                              <div className="min-w-0">
+                                <p className="text-xs font-semibold text-emerald-900 truncate">
+                                  {bankSlipName || 'Bank slip uploaded'}
+                                </p>
+                                <a
+                                  href={bankSlipUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-[11px] text-emerald-700 hover:underline"
+                                >
+                                  <ExternalLink className="w-3 h-3" />
+                                  <span>Preview uploaded slip</span>
+                                </a>
+                              </div>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setBankSlipUrl('');
+                                setBankSlipName('');
+                              }}
+                              className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-white transition-colors shrink-0 cursor-pointer"
+                              title="Remove uploaded slip"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <p className="text-stone-500 mt-1 leading-relaxed font-light">
-                      Secure payment link or 3 interest-free monthly installments via Koko or Mintpay.
-                    </p>
-                  </div>
-                </label>
+                  )}
+                </div>
               </div>
             </div>
 

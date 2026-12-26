@@ -47,19 +47,21 @@ export const supabase = isSupabaseConfigured()
   : null;
 
 /**
- * Upload an image buffer to Supabase Storage 'saree-images' bucket
+ * Upload an image or receipt file buffer to Supabase Storage 'saree-images' bucket
  */
-export async function uploadImageToSupabase(fileBuffer, fileName, mimeType) {
+export async function uploadImageToSupabase(fileBuffer, fileName, mimeType, folderPrefix = '') {
   if (!supabase) {
     throw new Error('Supabase is not configured yet');
   }
 
-  const cleanFileName = `${Date.now()}-${Math.round(Math.random() * 1e6)}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+  const cleanBaseName = `${Date.now()}-${Math.round(Math.random() * 1e6)}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+  const cleanPrefix = folderPrefix ? `${folderPrefix.replace(/^\/+|\/+$/g, '')}/` : '';
+  const storagePath = `${cleanPrefix}${cleanBaseName}`;
   const bucketName = 'saree-images';
 
   const { data, error } = await supabase.storage
     .from(bucketName)
-    .upload(cleanFileName, fileBuffer, {
+    .upload(storagePath, fileBuffer, {
       contentType: mimeType,
       upsert: false,
     });

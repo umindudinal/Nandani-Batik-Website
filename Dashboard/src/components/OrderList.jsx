@@ -12,6 +12,10 @@ import {
   Truck,
   CreditCard,
   AlertTriangle,
+  FileText,
+  ExternalLink,
+  X,
+  Eye,
 } from 'lucide-react';
 import { buildCustomerOrderWhatsAppMessage } from '../utils/whatsappMessages';
 
@@ -38,6 +42,7 @@ export default function OrderList({
   const [hasUserSelectedTab, setHasUserSelectedTab] = useState(false);
   const [search, setSearch] = useState('');
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
+  const [selectedSlipOrder, setSelectedSlipOrder] = useState(null);
 
   // If there are no pending orders on initial load, auto-focus the first active status with orders
   React.useEffect(() => {
@@ -352,15 +357,68 @@ export default function OrderList({
                       </div>
                     </div>
 
-                    <div className="pt-2">
-                      <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">
-                        <CreditCard size={12} className="text-slate-500" />
-                        <span className="capitalize">
-                          {order.paymentMethod === 'cod'
-                            ? 'Cash on Delivery (COD)'
-                            : order.paymentMethod || 'Cash on Delivery'}
+                    <div className="pt-2 space-y-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">
+                          <CreditCard size={12} className="text-slate-500" />
+                          <span>
+                            {order.paymentMethod === 'cod'
+                              ? 'Cash on Delivery (COD)'
+                              : order.paymentMethod === 'bank'
+                                ? 'Direct Bank Transfer'
+                                : order.paymentMethod || 'Cash on Delivery'}
+                          </span>
+                        </div>
+
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
+                            order.paymentStatus === 'paid'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          }`}
+                        >
+                          {order.paymentStatus === 'paid' ? 'Paid' : 'Pending'}
                         </span>
                       </div>
+
+                      {order.paymentMethod === 'bank' && (
+                        <div className="space-y-1.5">
+                          {order.bankSlipUrl ? (
+                            <button
+                              type="button"
+                              onClick={() => setSelectedSlipOrder(order)}
+                              className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0b1a30] hover:bg-[#162d52] text-white text-[11px] font-medium transition-colors cursor-pointer"
+                            >
+                              <Eye size={12} className="text-amber-300" />
+                              <span>View Bank Slip</span>
+                            </button>
+                          ) : (
+                            <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
+                              No bank slip uploaded
+                            </div>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onUpdateOrderStatus(
+                                order.id,
+                                undefined,
+                                order.paymentStatus === 'paid' ? 'pending' : 'paid'
+                              )
+                            }
+                            className={`w-full px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                              order.paymentStatus === 'paid'
+                                ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                            }`}
+                          >
+                            {order.paymentStatus === 'paid'
+                              ? 'Mark Payment Pending'
+                              : 'Verify Slip & Mark Paid'}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -404,6 +462,99 @@ export default function OrderList({
               >
                 Yes, Delete Order
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bank Slip Viewer Modal */}
+      {selectedSlipOrder && (
+        <div
+          onClick={() => setSelectedSlipOrder(null)}
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden"
+          >
+            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900">
+                  Bank Transfer Slip · {selectedSlipOrder.orderReference}
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  {selectedSlipOrder.customerName} · Rs. {Number(selectedSlipOrder.grandTotal || 0).toLocaleString()}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedSlipOrder(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 cursor-pointer"
+                aria-label="Close bank slip viewer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-5 bg-slate-100/70 flex items-center justify-center max-h-[68vh] overflow-auto">
+              {/\.pdf($|\?)/i.test(selectedSlipOrder.bankSlipUrl || '') ? (
+                <div className="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-3">
+                  <FileText className="w-10 h-10 text-rose-600 mx-auto" />
+                  <p className="text-xs font-medium text-slate-700">
+                    PDF Bank Receipt Uploaded
+                  </p>
+                  <a
+                    href={selectedSlipOrder.bankSlipUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0b1a30] text-white text-xs font-medium"
+                  >
+                    <ExternalLink size={13} />
+                    <span>Open PDF Receipt</span>
+                  </a>
+                </div>
+              ) : (
+                <img
+                  src={selectedSlipOrder.bankSlipUrl}
+                  alt={`Bank slip for ${selectedSlipOrder.orderReference}`}
+                  className="max-w-full max-h-[60vh] object-contain rounded-xl border border-slate-200 bg-white shadow-xs"
+                />
+              )}
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
+              <a
+                href={selectedSlipOrder.bankSlipUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <ExternalLink size={13} />
+                <span>Open in New Tab</span>
+              </a>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextPayStatus =
+                      selectedSlipOrder.paymentStatus === 'paid' ? 'pending' : 'paid';
+                    onUpdateOrderStatus(selectedSlipOrder.id, undefined, nextPayStatus);
+                    setSelectedSlipOrder((prev) =>
+                      prev ? { ...prev, paymentStatus: nextPayStatus } : null
+                    );
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    selectedSlipOrder.paymentStatus === 'paid'
+                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  }`}
+                >
+                  {selectedSlipOrder.paymentStatus === 'paid'
+                    ? 'Mark Payment Pending'
+                    : 'Verify & Mark Paid'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
