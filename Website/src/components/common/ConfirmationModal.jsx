@@ -99,7 +99,7 @@ export default function ConfirmationModal() {
       aria-modal="true"
     >
       <div
-        className="w-full max-w-md bg-white border border-stone-200/90 shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-200 text-stone-900"
+        className="w-full max-w-md bg-white border border-stone-200/90 rounded-2xl shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-200 text-stone-900"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle Luxury Top Accent Bar */}
@@ -148,7 +148,7 @@ export default function ConfirmationModal() {
               <button
                 type="button"
                 onClick={handleCancel}
-                className="px-4 py-2.5 text-xs font-medium text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 border border-stone-200/80 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-medium text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 border border-stone-200/80 transition-colors cursor-pointer"
               >
                 {cancelText}
               </button>
@@ -158,7 +158,7 @@ export default function ConfirmationModal() {
               type="button"
               onClick={handleConfirm}
               autoFocus
-              className={`px-5 py-2.5 text-xs font-semibold tracking-wide transition-all cursor-pointer shadow-xs ${
+              className={`px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer shadow-xs ${
                 type === 'danger'
                   ? 'bg-[#c1272d] hover:bg-[#a61c22] text-white shadow-rose-900/15'
                   : 'bg-[#0b1a30] hover:bg-stone-900 text-white'

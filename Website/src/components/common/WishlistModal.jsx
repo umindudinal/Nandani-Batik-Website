@@ -132,7 +132,7 @@ export default function WishlistModal() {
                             toggleWishlist(saree);
                           }
                         }}
-                        className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-2.5 px-4 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
+                        className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-2.5 px-4 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
                       >
                         <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
                         <span>Move to Bag</span>
@@ -154,7 +154,7 @@ export default function WishlistModal() {
                   if (navigateTo) navigateTo('checkout');
                   else setActivePage('checkout');
                 }}
-                className="w-full border border-stone-300 hover:border-stone-800 hover:bg-stone-50 text-stone-800 py-3 px-6 text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-center cursor-pointer"
+                className="w-full border border-stone-300 hover:border-stone-800 hover:bg-stone-50 text-stone-800 py-3 px-6 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-center cursor-pointer"
               >
                 <span>Move All to Bag & Checkout</span>
                 <ArrowRight className="w-3.5 h-3.5" />

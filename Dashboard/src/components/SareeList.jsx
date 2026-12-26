@@ -146,7 +146,7 @@ export default function SareeList({
               placeholder="Search sarees by name, fabric, design, SKU..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-7 py-2 md:py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-slate-800 transition-colors"
+              className="w-full pl-9 pr-7 py-2 md:py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none transition-colors"
             />
             {search && (
               <button
@@ -198,7 +198,7 @@ export default function SareeList({
               onClick={onOpenAddModal}
               className="flex items-center gap-1.5 px-3.5 py-2 md:py-1.5 bg-[#0a1120] hover:bg-[#16233b] text-white text-xs font-medium rounded-lg transition-colors shadow-xs active:scale-[0.98]"
             >
-              <Plus size={14} className="text-[#c59b27]" />
+              <Plus size={14} className="text-brand-gold" />
               <span>Add Saree</span>
             </button>
           </div>
@@ -214,7 +214,7 @@ export default function SareeList({
           <select
             value={selectedFabricType}
             onChange={(e) => setSelectedFabricType(e.target.value)}
-            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none"
           >
             <option value="all">Fabric: All</option>
             {FABRIC_TYPES.map((ft) => (
@@ -228,7 +228,7 @@ export default function SareeList({
           <select
             value={selectedDesignType}
             onChange={(e) => setSelectedDesignType(e.target.value)}
-            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none"
           >
             <option value="all">Design: All</option>
             {DESIGN_TYPES.map((dt) => (
@@ -242,7 +242,7 @@ export default function SareeList({
           <select
             value={selectedColourType}
             onChange={(e) => setSelectedColourType(e.target.value)}
-            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none"
           >
             <option value="all">Colour Type: All</option>
             {COLOUR_TYPES.map((ct) => (
@@ -256,7 +256,7 @@ export default function SareeList({
           <select
             value={selectedMainColour}
             onChange={(e) => setSelectedMainColour(e.target.value)}
-            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none"
           >
             <option value="all">Main Colour: All</option>
             {MAIN_COLOURS.map((col) => (
@@ -270,7 +270,7 @@ export default function SareeList({
           <select
             value={stockFilter}
             onChange={(e) => setStockFilter(e.target.value)}
-            className="col-span-2 sm:col-span-1 w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-slate-800"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none"
           >
             <option value="all">Stock: All</option>
             <option value="inStock">In Stock Only</option>
@@ -291,7 +291,7 @@ export default function SareeList({
             <span>{sarees.filter((s) => s.inStock).length} in stock</span>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#c59b27]" />
+            <span className="w-2 h-2 rounded-full bg-brand-gold" />
             <span>{sarees.filter((s) => s.isBestseller).length} bestsellers</span>
           </span>
         </div>
@@ -380,7 +380,7 @@ export default function SareeList({
                         <button
                           onClick={() => onToggleField(saree.id, 'isBestseller', !saree.isBestseller)}
                           className={`p-1.5 rounded transition-colors ${
-                            saree.isBestseller ? 'text-[#c59b27] bg-amber-50' : 'text-slate-300'
+                            saree.isBestseller ? 'text-brand-gold bg-amber-50' : 'text-slate-300'
                           }`}
                           title="Toggle Bestseller"
                         >
@@ -417,7 +417,7 @@ export default function SareeList({
 
               {/* Desktop Table View */}
               <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-left text-xs min-w-[800px]">
+                <table className="w-full text-left text-xs min-w-200">
                 <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 uppercase font-mono text-[10px] tracking-wider">
                   <tr>
                     <th className="px-4 py-3">Saree Item</th>
@@ -539,7 +539,7 @@ export default function SareeList({
                             onClick={() => onToggleField(saree.id, 'isBestseller', !saree.isBestseller)}
                             className={`p-1 rounded transition-colors ${
                               saree.isBestseller
-                                ? 'text-[#c59b27] hover:text-amber-600 bg-amber-50'
+                                ? 'text-brand-gold hover:text-amber-600 bg-amber-50'
                                 : 'text-slate-300 hover:text-slate-500'
                             }`}
                             title="Toggle Bestseller Badge"
@@ -601,7 +601,7 @@ export default function SareeList({
               className="bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col justify-between hover:border-slate-300 transition-all group"
             >
               <div>
-                <div className="relative aspect-[4/5] bg-slate-100 overflow-hidden">
+                <div className="relative aspect-4/5 bg-slate-100 overflow-hidden">
                   <img
                     src={saree.image && saree.image.trim() ? saree.image.trim() : '/sarees/saree 1.1.png'}
                     alt={saree.name}
@@ -613,7 +613,7 @@ export default function SareeList({
                   {/* Badges */}
                   <div className="absolute top-2 left-2 flex flex-col gap-1">
                     {saree.isBestseller && (
-                      <span className="bg-[#c59b27] text-[#0a1120] text-[10px] font-bold px-2 py-0.5 rounded shadow-xs flex items-center gap-1">
+                      <span className="bg-brand-gold text-[#0a1120] text-[10px] font-bold px-2 py-0.5 rounded shadow-xs flex items-center gap-1">
                         <Star size={10} className="fill-current" /> Bestseller
                       </span>
                     )}

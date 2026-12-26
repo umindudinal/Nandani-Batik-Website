@@ -165,9 +165,9 @@ export default function SareeDetailPage() {
                   <button
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-18 h-24 sm:w-20 sm:h-28 overflow-hidden bg-stone-100 transition-all duration-200 shrink-0 ${
+                    className={`relative w-18 h-24 sm:w-20 sm:h-28 rounded-xl overflow-hidden bg-stone-100 transition-all duration-200 shrink-0 ${
                       activeImageIndex === idx
-                        ? 'ring-1 ring-stone-900 opacity-100'
+                        ? 'ring-2 ring-stone-900 opacity-100'
                         : 'opacity-60 hover:opacity-100'
                     }`}
                   >
@@ -185,7 +185,7 @@ export default function SareeDetailPage() {
             )}
 
             {/* Main Showcase Image */}
-            <div className="relative aspect-3/4 w-full overflow-hidden bg-[#f4f2ee] shadow-xs group">
+            <div className="relative aspect-3/4 w-full rounded-2xl overflow-hidden bg-[#f4f2ee] shadow-xs border border-stone-200/70 group">
               <img
                 src={currentImage}
                 alt={saree.name}
@@ -198,17 +198,17 @@ export default function SareeDetailPage() {
               {/* Minimal Badges */}
               <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-10">
                 {saree.isNew && (
-                  <span className="bg-[#0b1a30] text-amber-200 text-[10px] font-medium tracking-widest uppercase px-2.5 py-1">
+                  <span className="bg-[#0b1a30] text-amber-200 text-[10px] font-medium tracking-widest uppercase px-2.5 py-1 rounded-full">
                     New Arrival
                   </span>
                 )}
                 {saree.isBestseller && (
-                  <span className="bg-brand-gold text-white text-[10px] font-medium tracking-widest uppercase px-2.5 py-1">
+                  <span className="bg-brand-gold text-white text-[10px] font-medium tracking-widest uppercase px-2.5 py-1 rounded-full">
                     Bestseller
                   </span>
                 )}
                 {saree.discountPercent > 0 && (
-                  <span className="bg-stone-900 text-white text-[10px] font-medium tracking-widest uppercase px-2.5 py-1">
+                  <span className="bg-stone-900 text-white text-[10px] font-medium tracking-widest uppercase px-2.5 py-1 rounded-full">
                     -{saree.discountPercent}%
                   </span>
                 )}
@@ -331,7 +331,7 @@ export default function SareeDetailPage() {
             <div className="space-y-4 pt-2">
               <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <span className="text-xs uppercase tracking-wider text-stone-500">Quantity</span>
-                <div className="flex items-center border border-stone-300 bg-white">
+                <div className="flex items-center border border-stone-300 rounded-xl overflow-hidden bg-white">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     disabled={quantity <= 1}
@@ -368,7 +368,7 @@ export default function SareeDetailPage() {
               <div className="space-y-2.5">
                 <button
                   onClick={() => addToCart(saree, quantity)}
-                  className="w-full bg-[#0b1a30] hover:bg-[#152e54] text-white py-4 px-6 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200"
+                  className="w-full bg-[#0b1a30] hover:bg-[#152e54] text-white py-4 px-6 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 text-amber-300" />
                   <span>Add to Shopping Bag</span>
@@ -378,7 +378,7 @@ export default function SareeDetailPage() {
                   href={`https://wa.me/94713955066?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full border border-stone-800 hover:bg-stone-900 hover:text-white text-stone-800 py-3.5 px-6 text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200"
+                  className="w-full border border-stone-800 hover:bg-stone-900 hover:text-white text-stone-800 py-3.5 px-6 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-600" />
                   <span>Inquire / Order via WhatsApp</span>

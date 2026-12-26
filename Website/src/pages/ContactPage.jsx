@@ -78,10 +78,10 @@ export default function ContactPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {/* Store Address */}
-            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-3 py-1 rounded-full border border-amber-200/60">
                     Showroom Address
                   </span>
                   <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
@@ -109,10 +109,10 @@ export default function ContactPage() {
             </div>
 
             {/* Phone & WhatsApp */}
-            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-3 py-1 rounded-full border border-amber-200/60">
                     Phone & WhatsApp
                   </span>
                   <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
@@ -162,10 +162,10 @@ export default function ContactPage() {
             </div>
 
             {/* Email & Facebook */}
-            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-3 py-1 rounded-full border border-amber-200/60">
                     Email & Social
                   </span>
                   <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
@@ -202,10 +202,10 @@ export default function ContactPage() {
             </div>
 
             {/* Opening Hours & Delivery */}
-            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
+            <div className="bg-white p-5 sm:p-7 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-2.5 py-1 border border-amber-200/60">
+                  <span className="text-[10px] uppercase tracking-widest text-amber-800 font-medium bg-amber-50/80 px-3 py-1 rounded-full border border-amber-200/60">
                     Opening Hours & Delivery
                   </span>
                   <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200/80 flex items-center justify-center text-stone-700">
@@ -229,7 +229,7 @@ export default function ContactPage() {
         </section>
 
         {/* 2. CONTACT FORM */}
-        <section className="bg-white border border-stone-300/80 p-5 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <section className="bg-white border border-stone-300/80 rounded-2xl p-5 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
           <div className="max-w-2xl mx-auto space-y-7">
             <div className="text-center space-y-2">
               <span className="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-semibold block">
@@ -244,7 +244,7 @@ export default function ContactPage() {
             </div>
 
             {submitted ? (
-              <div className="p-6 sm:p-8 bg-stone-50 border border-stone-200 text-center space-y-4">
+              <div className="p-6 sm:p-8 bg-stone-50 border border-stone-200 rounded-2xl text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-[#0b1a30] text-white flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6 stroke-2" />
                 </div>
@@ -287,7 +287,7 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Dilini Samarasekara"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
 
@@ -301,7 +301,7 @@ export default function ContactPage() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="e.g. 071 395 5066"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
                 </div>
@@ -316,7 +316,7 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. name@example.com"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
 
@@ -327,7 +327,7 @@ export default function ContactPage() {
                     <select
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     >
                       <option value="General Saree Inquiry">General Saree Inquiry</option>
                       <option value="Custom Colorway Request">Custom Colorway & Design Request</option>
@@ -348,14 +348,14 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell us which Normal Voil or Super Voil saree you are interested in, or ask any question..."
-                    className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 resize-none"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 resize-none"
                   />
                 </div>
 
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-3.5 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-3.5 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 text-emerald-400" />
                     <span>Send Message via WhatsApp</span>
@@ -391,11 +391,11 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="bg-white p-2 sm:p-3 border border-stone-200/90 shadow-xs">
+          <div className="bg-white p-2 sm:p-3 border border-stone-200/90 rounded-2xl shadow-xs">
             <iframe
               title="Nandani Saree Center Location Map"
               src={CONTACT_INFO.mapEmbedUrl}
-              className="w-full h-72 sm:h-96 border-0 block"
+              className="w-full h-72 sm:h-96 border-0 rounded-xl block"
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -417,7 +417,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="bg-white border border-stone-200/90 divide-y max-w-3xl mx-auto shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+          <div className="bg-white border border-stone-200/90 rounded-2xl divide-y max-w-3xl mx-auto shadow-[0_1px_4px_rgba(0,0,0,0.02)] overflow-hidden">
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (

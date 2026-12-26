@@ -242,7 +242,7 @@ export default function CheckoutPage() {
     return (
       <div className="bg-brand-cream min-h-screen py-12 lg:py-20 text-stone-900 antialiased selection:bg-[#0b1a30] selection:text-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="bg-white border border-stone-200/90 p-8 sm:p-12 shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-8 text-center">
+          <div className="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-12 shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-8 text-center">
             {/* Atelier Crest Seal */}
             <div className="w-16 h-16 rounded-full border-2 border-stone-300 mx-auto overflow-hidden shadow-xs">
               <img
@@ -254,7 +254,7 @@ export default function CheckoutPage() {
 
             {/* Header Titles */}
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-amber-800 font-semibold bg-amber-50/90 px-3 py-1 border border-amber-200/60">
+              <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-amber-800 font-semibold bg-amber-50/90 px-3.5 py-1 rounded-full border border-amber-200/60">
                 <Check className="w-3 h-3 stroke-[2.5]" />
                 <span>Order Registered & Confirmed</span>
               </div>
@@ -267,7 +267,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Order Reference Box */}
-            <div className="p-4 bg-stone-50 border border-stone-200 flex items-center justify-between max-w-sm mx-auto">
+            <div className="p-4 bg-stone-50 border border-stone-200 rounded-xl flex items-center justify-between max-w-sm mx-auto">
               <div className="text-left">
                 <span className="text-[10px] uppercase tracking-wider text-stone-400 block font-medium">
                   Atelier Order Reference
@@ -278,7 +278,7 @@ export default function CheckoutPage() {
               </div>
               <button
                 onClick={handleCopy}
-                className="px-3 py-1.5 border border-stone-300 hover:border-stone-800 bg-white text-stone-700 hover:text-stone-900 text-xs uppercase tracking-wider font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 border border-stone-300 hover:border-stone-800 bg-white text-stone-700 hover:text-stone-900 rounded-full text-xs uppercase tracking-wider font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Copy reference code"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -292,7 +292,7 @@ export default function CheckoutPage() {
                 Delivery & Dispatch Details
               </span>
 
-              <div className="grid grid-cols-2 gap-3 text-stone-600 bg-stone-50/70 p-4 border border-stone-200/80">
+              <div className="grid grid-cols-2 gap-3 text-stone-600 bg-stone-50/70 p-4 rounded-xl border border-stone-200/80">
                 <div>
                   <span className="text-stone-400 block text-[10px] uppercase tracking-wider">Recipient</span>
                   <strong className="text-stone-900 font-medium">{confirmedOrder.customerName}</strong>
@@ -347,7 +347,7 @@ export default function CheckoutPage() {
                 href={`https://wa.me/94713955066?text=${whatsappReceiptText}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-3.5 px-6 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-3.5 px-6 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
                 <span>Confirm Dispatch on WhatsApp</span>
@@ -355,7 +355,7 @@ export default function CheckoutPage() {
 
               <button
                 onClick={handleBackToShop}
-                className="w-full border border-stone-300 hover:border-stone-900 text-stone-800 py-3 text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
+                className="w-full border border-stone-300 hover:border-stone-900 text-stone-800 py-3 rounded-full text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
               >
                 Continue Browsing Catalog
               </button>
@@ -381,7 +381,7 @@ export default function CheckoutPage() {
         </p>
         <button
           onClick={handleBackToShop}
-          className="mt-6 px-7 py-3 bg-[#0b1a30] hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-medium transition-colors flex items-center gap-2 cursor-pointer"
+          className="mt-6 px-7 py-3 bg-[#0b1a30] hover:bg-stone-800 text-white rounded-full text-xs uppercase tracking-widest font-medium transition-colors flex items-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Explore Saree Collection</span>
@@ -443,7 +443,7 @@ export default function CheckoutPage() {
           {/* Left Column: Form Details (7 cols) */}
           <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-6">
             {/* Section I: Customer Contact & Delivery Address */}
-            <div className="bg-white p-4 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5 sm:space-y-6">
+            <div className="bg-white p-4 sm:p-8 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <div>
                   <h2 className="font-serif text-base sm:text-lg font-normal text-stone-900">
@@ -458,7 +458,7 @@ export default function CheckoutPage() {
               <div className="space-y-4 text-xs">
                 {/* Customer Account Pre-fill Banner */}
                 {customerProfile ? (
-                  <div className="p-3.5 bg-amber-50/90 border border-amber-200/90 flex items-center justify-between gap-3 text-xs">
+                  <div className="p-3.5 bg-amber-50/90 border border-amber-200/90 rounded-xl flex items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-amber-200 text-amber-900 font-bold flex items-center justify-center text-xs shrink-0">
                         {customerProfile.fullName.charAt(0).toUpperCase()}
@@ -481,7 +481,7 @@ export default function CheckoutPage() {
                     </button>
                   </div>
                 ) : (
-                  <div className="p-3.5 bg-stone-50 border border-stone-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-stone-700">
+                  <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-stone-700">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                       <span>Already have a registered customer account?</span>
@@ -489,7 +489,7 @@ export default function CheckoutPage() {
                     <button
                       type="button"
                       onClick={() => (navigateTo ? navigateTo('login') : setActivePage('login'))}
-                      className="text-xs font-semibold bg-white border border-stone-300 hover:border-stone-800 text-stone-900 px-3.5 py-1.5 rounded-md transition-colors shrink-0 cursor-pointer"
+                      className="text-xs font-semibold bg-white border border-stone-300 hover:border-stone-800 text-stone-900 px-3.5 py-1.5 rounded-full transition-colors shrink-0 cursor-pointer"
                     >
                       Log In to Auto-Fill
                     </button>
@@ -508,7 +508,7 @@ export default function CheckoutPage() {
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="Enter recipient's full name"
-                    className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                   />
                 </div>
 
@@ -525,7 +525,7 @@ export default function CheckoutPage() {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. 077 123 4567"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
                   <div>
@@ -538,7 +538,7 @@ export default function CheckoutPage() {
                       value={formData.whatsapp}
                       onChange={handleInputChange}
                       placeholder="e.g. 077 123 4567"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
                 </div>
@@ -555,7 +555,7 @@ export default function CheckoutPage() {
                     value={formData.address}
                     onChange={handleInputChange}
                     placeholder="House / Apartment number, Street name, Nearest landmark..."
-                    className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none resize-none"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 resize-none"
                   />
                 </div>
 
@@ -569,7 +569,7 @@ export default function CheckoutPage() {
                       name="district"
                       value={formData.district}
                       onChange={handleInputChange}
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none cursor-pointer"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 cursor-pointer"
                     >
                       {districts.map((d) => (
                         <option key={d} value={d}>
@@ -589,7 +589,7 @@ export default function CheckoutPage() {
                       value={formData.city}
                       onChange={handleInputChange}
                       placeholder="e.g. Medirigiriya, Maharagama"
-                      className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                     />
                   </div>
                 </div>
@@ -605,14 +605,14 @@ export default function CheckoutPage() {
                     value={formData.notes}
                     onChange={handleInputChange}
                     placeholder="e.g. Call before arrival, deliver after 2 PM"
-                    className="w-full bg-white border border-stone-300 rounded-none px-3.5 py-2.5 text-stone-800 focus:outline-none"
+                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                   />
                 </div>
               </div>
             </div>
 
             {/* Section II: Payment Method */}
-            <div className="bg-white p-4 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-4 sm:space-y-5">
+            <div className="bg-white p-4 sm:p-8 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-4 sm:space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <div>
                   <h2 className="font-serif text-base sm:text-lg font-normal text-stone-900">
@@ -627,7 +627,7 @@ export default function CheckoutPage() {
               <div className="space-y-3 text-xs">
                 {/* Option 1: COD */}
                 <label
-                  className={`flex items-start gap-3 p-4 border transition-all cursor-pointer ${formData.paymentMethod === 'cod'
+                  className={`flex items-start gap-3 p-4 border rounded-xl transition-all cursor-pointer ${formData.paymentMethod === 'cod'
                     ? 'border-stone-900 bg-stone-50/80 shadow-xs'
                     : 'border-stone-200 hover:border-stone-300 bg-white'
                     }`}
@@ -652,7 +652,7 @@ export default function CheckoutPage() {
 
                 {/* Option 2: Bank Transfer */}
                 <label
-                  className={`flex items-start gap-3 p-4 border transition-all cursor-pointer ${formData.paymentMethod === 'bank'
+                  className={`flex items-start gap-3 p-4 border rounded-xl transition-all cursor-pointer ${formData.paymentMethod === 'bank'
                     ? 'border-stone-900 bg-stone-50/80 shadow-xs'
                     : 'border-stone-200 hover:border-stone-300 bg-white'
                     }`}
@@ -674,7 +674,7 @@ export default function CheckoutPage() {
                     </p>
 
                     {formData.paymentMethod === 'bank' && (
-                      <div className="mt-3 p-3 bg-white border border-stone-200 text-[11px] text-stone-700 space-y-1">
+                      <div className="mt-3 p-3 bg-white border border-stone-200 rounded-xl text-[11px] text-stone-700 space-y-1">
                         <p>
                           <strong>Bank:</strong> Commercial Bank of Ceylon
                         </p>
@@ -694,7 +694,7 @@ export default function CheckoutPage() {
 
                 {/* Option 3: Card / Installments */}
                 <label
-                  className={`flex items-start gap-3 p-4 border transition-all cursor-pointer ${formData.paymentMethod === 'card'
+                  className={`flex items-start gap-3 p-4 border rounded-xl transition-all cursor-pointer ${formData.paymentMethod === 'card'
                     ? 'border-stone-900 bg-stone-50/80 shadow-xs'
                     : 'border-stone-200 hover:border-stone-300 bg-white'
                     }`}
@@ -726,7 +726,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-4 px-6 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full bg-[#0b1a30] hover:bg-stone-800 text-white py-4 px-6 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-60"
             >
               <Lock className="w-3.5 h-3.5 text-amber-300" />
               <span>
@@ -752,7 +752,7 @@ export default function CheckoutPage() {
 
           {/* Right Column: Order Summary (5 cols, Sticky) */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <div className="bg-white border border-stone-200/90 p-4 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5 sm:space-y-6">
+            <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <h3 className="font-serif text-base font-normal text-stone-900">
                   Atelier Order Manifest
@@ -766,7 +766,7 @@ export default function CheckoutPage() {
               <div className="space-y-4 max-h-96 overflow-y-auto pr-1 divide-y divide-stone-100">
                 {cart.map((item) => (
                   <div key={item.id} className="flex gap-3.5 items-start pt-3">
-                    <div className="w-16 h-20 bg-stone-100 shrink-0 border border-stone-200 overflow-hidden">
+                    <div className="w-16 h-20 rounded-xl bg-stone-100 shrink-0 border border-stone-200 overflow-hidden">
                       <img
                         src={item.image && item.image.trim() ? item.image.trim() : '/sarees/saree 1.1.png'}
                         alt={item.name}
@@ -822,7 +822,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Concierge Assistance Card */}
-            <div className="bg-white border border-stone-200/90 p-5 text-xs text-stone-600 space-y-2">
+            <div className="bg-white border border-stone-200/90 rounded-2xl p-5 text-xs text-stone-600 space-y-2">
               <div className="flex items-center gap-2 text-stone-800 font-medium">
                 <Phone className="w-3.5 h-3.5 text-stone-700" />
                 <span>Need assistance with your order?</span>

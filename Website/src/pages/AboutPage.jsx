@@ -104,14 +104,14 @@ export default function AboutPage({ setActivePage }) {
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 items-center">
           {/* Portrait Image Showcase with Luxury Frame */}
           <div className="md:col-span-5 relative">
-            <div className="relative aspect-3/4 bg-stone-100 overflow-hidden border border-stone-300/80 shadow-md">
+            <div className="relative aspect-3/4 rounded-2xl bg-stone-100 overflow-hidden border border-stone-300/80 shadow-md">
               <img
                 src={bg_1}
                 alt="Handcrafted Nandani Batik Saree in Sri Lanka"
                 className="w-full h-full object-cover object-top filter contrast-[1.02]"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 text-white text-[11px] font-light tracking-wide bg-black/40 backdrop-blur-xs p-2.5 border border-white/20">
+              <div className="absolute bottom-4 left-4 right-4 text-white text-[11px] font-light tracking-wide bg-black/40 backdrop-blur-xs p-3 rounded-xl border border-white/20">
                 <span className="font-serif italic block text-amber-200 text-xs">
                   The Voile Batik Atelier
                 </span>
@@ -158,7 +158,7 @@ export default function AboutPage({ setActivePage }) {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 onClick={() => handleShopNavigation('all')}
-                className="bg-[#0b1a30] hover:bg-stone-800 text-white px-6 py-3 text-xs uppercase tracking-widest font-medium transition-colors flex items-center gap-2 cursor-pointer"
+                className="bg-[#0b1a30] hover:bg-stone-800 text-white px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>View Atelier Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
@@ -166,7 +166,7 @@ export default function AboutPage({ setActivePage }) {
 
               <button
                 onClick={() => handleShopNavigation('super-voil')}
-                className="border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
+                className="border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
               >
                 Super Voil Collection
               </button>
@@ -175,7 +175,7 @@ export default function AboutPage({ setActivePage }) {
         </section>
 
         {/* Visual Editorial Interlude — Voile Craft & Heritage */}
-        <section className="relative bg-[#0b1a30] text-white overflow-hidden p-8 sm:p-14 border border-stone-800 shadow-xl">
+        <section className="relative bg-[#0b1a30] text-white rounded-3xl overflow-hidden p-7 sm:p-14 border border-stone-800 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7 space-y-4">
               <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-semibold block">
@@ -190,7 +190,7 @@ export default function AboutPage({ setActivePage }) {
               <div className="pt-2">
                 <button
                   onClick={() => handleShopNavigation('super-voil')}
-                  className="bg-white hover:bg-stone-100 text-[#0b1a30] px-6 py-3 text-xs uppercase tracking-widest font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="bg-white hover:bg-stone-100 text-[#0b1a30] px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Explore Super Voil Collection</span>
                   <ArrowRight className="w-3.5 h-3.5 text-stone-900" />
@@ -199,7 +199,7 @@ export default function AboutPage({ setActivePage }) {
             </div>
 
             <div className="md:col-span-5 relative">
-              <div className="aspect-4/5 bg-stone-900 overflow-hidden border border-white/20 shadow-lg">
+              <div className="aspect-4/5 rounded-2xl bg-stone-900 overflow-hidden border border-white/20 shadow-lg">
                 <img
                   src={bg_2}
                   alt="Nandani Batik Super Voil Saree"
@@ -228,7 +228,7 @@ export default function AboutPage({ setActivePage }) {
             {pillars.map((pillar, idx) => (
               <div
                 key={idx}
-                className="bg-white p-7 sm:p-8 border border-stone-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-3"
+                className="bg-white p-7 sm:p-8 border border-stone-200/90 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.02)] space-y-3"
               >
                 <div className="w-8 h-8 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center text-stone-800">
                   <Check className="w-4 h-4 stroke-2" />
@@ -247,7 +247,7 @@ export default function AboutPage({ setActivePage }) {
         </section>
 
         {/* SECTION 5: Master Artisan Quote & WhatsApp Concierge */}
-        <section className="bg-white border border-stone-300/80 p-8 sm:p-14 text-center max-w-3xl mx-auto space-y-8 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+        <section className="bg-white border border-stone-300/80 rounded-2xl p-8 sm:p-14 text-center max-w-3xl mx-auto space-y-8 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
           {/* Brand Seal */}
           <div className="w-16 h-16 rounded-full border-2 border-stone-300 mx-auto overflow-hidden shadow-xs">
             <img
@@ -273,7 +273,7 @@ export default function AboutPage({ setActivePage }) {
               href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20would%20like%20to%20learn%20more%20about%20your%20handcrafted%20sarees%20and%20heritage."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-[#0b1a30] hover:bg-stone-800 text-white px-7 py-3 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full sm:w-auto bg-[#0b1a30] hover:bg-stone-800 text-white px-7 py-3 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-emerald-400" />
               <span>Inquire with Our Atelier on WhatsApp</span>
@@ -281,7 +281,7 @@ export default function AboutPage({ setActivePage }) {
 
             <button
               onClick={() => handleShopNavigation('all')}
-              className="w-full sm:w-auto border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full sm:w-auto border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Explore The Collection</span>
               <ArrowRight className="w-3.5 h-3.5" />

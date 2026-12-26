@@ -209,7 +209,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               placeholder="Search by name, motif, fabric, colour..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-stone-200 pl-10 pr-9 py-2 text-xs focus:outline-none transition-colors"
+              className="w-full bg-white border border-stone-200 rounded-full pl-10 pr-9 py-2 text-xs focus:outline-none focus:border-stone-500 transition-colors"
             />
             {searchQuery && (
               <button
@@ -230,7 +230,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             {/* Mobile Filter Button */}
             <button
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-1.5 px-3 py-2 bg-white border border-stone-200 text-stone-800 text-xs font-medium cursor-pointer"
+              className="lg:hidden flex items-center gap-1.5 px-3.5 py-2 bg-white border border-stone-200 rounded-full text-stone-800 text-xs font-medium cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-amber-800" />
               <span>Filters {isFiltered ? '(Active)' : ''}</span>
@@ -241,7 +241,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full appearance-none bg-white border border-stone-200 hover:border-stone-400 text-stone-800 text-xs pl-3 pr-7 py-2 focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-white border border-stone-200 hover:border-stone-400 rounded-full text-stone-800 text-xs pl-3.5 pr-8 py-2 focus:outline-none cursor-pointer"
               >
                 <option value="featured">Featured Drapes</option>
                 <option value="newest">New Arrivals</option>
@@ -261,7 +261,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             </span>
 
             {activeCategory !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span>Fabric: {activeCategoryObj ? activeCategoryObj.name : activeCategory}</span>
                 <button
                   onClick={() => handleSelectFabricCategory('all')}
@@ -273,7 +273,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             )}
 
             {selectedDesignType !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span>Design: {selectedDesignType}</span>
                 <button
                   onClick={() => setSelectedDesignType('all')}
@@ -285,7 +285,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             )}
 
             {selectedColourType !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span>Colour Type: {selectedColourType}</span>
                 <button
                   onClick={() => setSelectedColourType('all')}
@@ -297,7 +297,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             )}
 
             {selectedMainColour !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span
                   className="w-2.5 h-2.5 rounded-full border border-stone-400 shrink-0"
                   style={{
@@ -316,7 +316,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             )}
 
             {maxPrice < 10000 && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span>Up to Rs. {maxPrice.toLocaleString()}</span>
                 <button
                   onClick={() => setMaxPrice(10000)}
@@ -328,7 +328,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             )}
 
             {searchQuery.trim() && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-stone-200/80 text-stone-800 text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-stone-200/80 text-stone-800 text-[11px] font-medium">
                 <span>"{searchQuery}"</span>
                 <button
                   onClick={() => setSearchQuery('')}
@@ -351,7 +351,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
         {/* Catalog Grid with Desktop Sidebar Filter */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-10 items-start">
           {/* Desktop Left Sidebar Filter */}
-          <aside className="hidden lg:block lg:sticky lg:top-24 self-start bg-white border border-stone-200/90 p-5 space-y-6 shadow-xs">
+          <aside className="hidden lg:block lg:sticky lg:top-24 self-start bg-white border border-stone-200/90 rounded-2xl p-5 space-y-6 shadow-xs">
             <div className="flex items-center justify-between pb-3 border-b border-stone-200">
               <h3 className="font-serif text-sm uppercase tracking-wider text-stone-900 font-medium">
                 Refine Selection
@@ -388,7 +388,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                     <button
                       key={c.id}
                       onClick={() => handleSelectFabricCategory(c.id)}
-                      className={`w-full text-left px-2.5 py-1.5 transition-colors flex items-center justify-between cursor-pointer ${
+                      className={`w-full text-left px-3 py-1.5 rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
                         isActive
                           ? 'bg-[#0b1a30] text-white font-medium'
                           : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900'
@@ -410,7 +410,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               <div className="space-y-1 text-xs">
                 <button
                   onClick={() => setSelectedDesignType('all')}
-                  className={`w-full text-left px-2.5 py-1.5 transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left px-3 py-1.5 rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
                     selectedDesignType === 'all'
                       ? 'bg-[#0b1a30] text-white font-medium'
                       : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900'
@@ -426,7 +426,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                     <button
                       key={d}
                       onClick={() => setSelectedDesignType(isSelected ? 'all' : d)}
-                      className={`w-full text-left px-2.5 py-1.5 transition-colors flex items-center justify-between cursor-pointer ${
+                      className={`w-full text-left px-3 py-1.5 rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
                         isSelected
                           ? 'bg-[#0b1a30] text-white font-medium'
                           : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900'
@@ -448,7 +448,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 <button
                   onClick={() => setSelectedColourType('all')}
-                  className={`p-1.5 text-[11px] border text-center transition-colors cursor-pointer ${
+                  className={`p-1.5 rounded-lg text-[11px] border text-center transition-colors cursor-pointer ${
                     selectedColourType === 'all'
                       ? 'bg-[#0b1a30] text-white border-[#0b1a30] font-medium'
                       : 'border-stone-200 text-stone-700 hover:bg-stone-50'
@@ -462,7 +462,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                     <button
                       key={ct}
                       onClick={() => setSelectedColourType(isSelected ? 'all' : ct)}
-                      className={`p-1.5 text-[11px] border text-center transition-colors cursor-pointer truncate ${
+                      className={`p-1.5 rounded-lg text-[11px] border text-center transition-colors cursor-pointer truncate ${
                         isSelected
                           ? 'bg-[#0b1a30] text-white border-[#0b1a30] font-medium'
                           : 'border-stone-200 text-stone-700 hover:bg-stone-50'
@@ -498,7 +498,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                       key={col.name}
                       onClick={() => setSelectedMainColour(isSelected ? 'all' : col.name)}
                       title={col.name}
-                      className={`flex items-center gap-1.5 p-1.5 border transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 p-1.5 rounded-lg border transition-all cursor-pointer ${
                         isSelected
                           ? 'border-[#0b1a30] bg-stone-50 shadow-xs font-semibold'
                           : 'border-stone-200/80 hover:border-stone-400'
@@ -553,7 +553,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                 </span>
               </div>
             ) : filteredSarees.length === 0 ? (
-              <div className="bg-white border border-stone-200/90 p-12 text-center space-y-4">
+              <div className="bg-white border border-stone-200/90 rounded-2xl p-10 sm:p-12 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto">
                   <ShoppingBag className="w-6 h-6 stroke-[1.5]" />
                 </div>
@@ -569,7 +569,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                   <div className="pt-2">
                     <button
                       onClick={handleResetFilters}
-                      className="bg-[#0b1a30] hover:bg-stone-800 text-white px-6 py-2.5 text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
+                      className="bg-[#0b1a30] hover:bg-stone-800 text-white px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
                     >
                       Clear All Filters
                     </button>
@@ -614,7 +614,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                     <button
                       key={c.id}
                       onClick={() => handleSelectFabricCategory(c.id)}
-                      className={`w-full text-left px-3 py-1.5 text-xs transition-colors flex items-center justify-between ${
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
                         activeCategory === c.id
                           ? 'bg-[#0b1a30] text-white font-medium'
                           : 'text-stone-700 hover:bg-stone-50'
@@ -635,7 +635,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                 <div className="space-y-1">
                   <button
                     onClick={() => setSelectedDesignType('all')}
-                    className={`w-full text-left px-3 py-1.5 text-xs transition-colors flex items-center justify-between ${
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
                       selectedDesignType === 'all'
                         ? 'bg-[#0b1a30] text-white font-medium'
                         : 'text-stone-700 hover:bg-stone-50'
@@ -648,7 +648,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                     <button
                       key={d}
                       onClick={() => setSelectedDesignType(selectedDesignType === d ? 'all' : d)}
-                      className={`w-full text-left px-3 py-1.5 text-xs transition-colors flex items-center justify-between ${
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
                         selectedDesignType === d
                           ? 'bg-[#0b1a30] text-white font-medium'
                           : 'text-stone-700 hover:bg-stone-50'
@@ -669,7 +669,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     onClick={() => setSelectedColourType('all')}
-                    className={`p-2 text-xs border text-center ${
+                    className={`p-2 rounded-lg text-xs border text-center ${
                       selectedColourType === 'all'
                         ? 'bg-[#0b1a30] text-white border-[#0b1a30]'
                         : 'border-stone-200 text-stone-700'
@@ -683,7 +683,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                       onClick={() =>
                         setSelectedColourType(selectedColourType === ct ? 'all' : ct)
                       }
-                      className={`p-2 text-xs border text-center truncate ${
+                      className={`p-2 rounded-lg text-xs border text-center truncate ${
                         selectedColourType === ct
                           ? 'bg-[#0b1a30] text-white border-[#0b1a30]'
                           : 'border-stone-200 text-stone-700'
@@ -707,7 +707,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                       onClick={() =>
                         setSelectedMainColour(selectedMainColour === col.name ? 'all' : col.name)
                       }
-                      className={`p-1.5 border text-left flex items-center gap-1.5 text-[11px] ${
+                      className={`p-1.5 rounded-lg border text-left flex items-center gap-1.5 text-[11px] ${
                         selectedMainColour === col.name
                           ? 'border-[#0b1a30] bg-stone-50 font-bold'
                           : 'border-stone-200 text-stone-700'
@@ -752,7 +752,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             <div className="pt-4 border-t border-stone-200 space-y-2">
               <button
                 onClick={() => setMobileFilterOpen(false)}
-                className="w-full bg-[#0b1a30] text-white py-3 text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
+                className="w-full bg-[#0b1a30] text-white py-3 rounded-full text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
               >
                 Apply Filters ({filteredSarees.length} Pieces)
               </button>

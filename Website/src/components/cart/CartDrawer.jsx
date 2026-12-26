@@ -147,7 +147,7 @@ export default function CartDrawer() {
                     {/* Quantity Stepper & Item Total */}
                     <div className="flex items-center justify-between pt-3 mt-2 border-t border-stone-100 gap-2">
                       <div className="flex items-center gap-2">
-                        <div className="flex items-center border border-stone-300 bg-white">
+                        <div className="flex items-center border border-stone-300 rounded-xl overflow-hidden bg-white">
                           <button
                             onClick={() => updateQuantity(item.id, -1)}
                             className="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
@@ -217,7 +217,7 @@ export default function CartDrawer() {
               <div className="space-y-2.5 pt-1">
                 <button
                   onClick={handleCheckout}
-                  className="w-full bg-[#0b1a30] hover:bg-stone-800 active:scale-99 text-white py-4 px-6 text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
+                  className="w-full bg-[#0b1a30] hover:bg-stone-800 active:scale-99 text-white py-4 px-6 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -227,7 +227,7 @@ export default function CartDrawer() {
                   href={`https://wa.me/94713955066?text=${cartWhatsAppText}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full border border-stone-300 hover:border-stone-800 hover:bg-stone-50 text-stone-800 py-3 px-6 text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-center"
+                  className="w-full border border-stone-300 hover:border-stone-800 hover:bg-stone-50 text-stone-800 py-3 px-6 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-center"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
                   <span>Order via WhatsApp</span>

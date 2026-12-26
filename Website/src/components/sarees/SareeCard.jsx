@@ -23,7 +23,7 @@ export default function SareeCard({ saree }) {
       className="group cursor-pointer flex flex-col bg-transparent transition-all duration-300"
     >
       {/* Image Container */}
-      <div className="relative aspect-3/4 w-full overflow-hidden bg-[#f4f2ee] mb-2.5 sm:mb-4">
+      <div className="relative aspect-3/4 w-full overflow-hidden rounded-2xl border border-stone-200/70 bg-[#f4f2ee] mb-2.5 sm:mb-4">
         {/* Main Image */}
         <img
           src={primaryImage}
@@ -55,17 +55,17 @@ export default function SareeCard({ saree }) {
         {/* Minimal Badges */}
         <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
           {!saree.inStock && (
-            <span className="bg-stone-900/90 text-white text-[9px] font-bold tracking-widest uppercase px-2 py-0.5">
+            <span className="bg-stone-900/90 text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full">
               Sold Out
             </span>
           )}
           {saree.inStock && saree.isNew && (
-            <span className="bg-[#0b1a30] text-amber-200 text-[9px] font-semibold tracking-widest uppercase px-2 py-0.5">
+            <span className="bg-[#0b1a30] text-amber-200 text-[9px] font-semibold tracking-widest uppercase px-2.5 py-0.5 rounded-full">
               New
             </span>
           )}
           {saree.inStock && saree.isBestseller && (
-            <span className="bg-brand-gold text-white text-[9px] font-semibold tracking-widest uppercase px-2 py-0.5">
+            <span className="bg-brand-gold text-white text-[9px] font-semibold tracking-widest uppercase px-2.5 py-0.5 rounded-full">
               Bestseller
             </span>
           )}
@@ -96,7 +96,7 @@ export default function SareeCard({ saree }) {
                 e.stopPropagation();
                 addToCart(saree, 1);
               }}
-              className="w-full bg-[#0b1a30]/95 hover:bg-[#0b1a30] text-white py-2.5 px-3 text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-all"
+              className="w-full bg-[#0b1a30]/95 hover:bg-[#0b1a30] text-white py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-all"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
               <span>Add to Bag</span>
