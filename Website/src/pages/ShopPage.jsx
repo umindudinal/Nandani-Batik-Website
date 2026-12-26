@@ -74,9 +74,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             saree.category === activeCategory ||
             saree.fabricType === activeCategory ||
             (activeCategory === 'normal-voil' && saree.fabricType === 'Normal Voil Sarees') ||
-            (activeCategory === 'super-voil' && saree.fabricType === 'Super Voil Sarees') ||
-            (activeCategory === 'cotton-batik' && saree.fabricType === 'Cotton Batik Sarees') ||
-            (activeCategory === 'silk-batik' && saree.fabricType === 'Silk Batik Sarees');
+            (activeCategory === 'super-voil' && saree.fabricType === 'Super Voil Sarees');
           if (!matchCat) return false;
         }
 
@@ -86,9 +84,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             saree.fabricType === selectedFabricType ||
             saree.categoryLabel === selectedFabricType ||
             (selectedFabricType === 'Normal Voil Sarees' && saree.category === 'normal-voil') ||
-            (selectedFabricType === 'Super Voil Sarees' && saree.category === 'super-voil') ||
-            (selectedFabricType === 'Cotton Batik Sarees' && saree.category === 'cotton-batik') ||
-            (selectedFabricType === 'Silk Batik Sarees' && saree.category === 'silk-batik');
+            (selectedFabricType === 'Super Voil Sarees' && saree.category === 'super-voil');
           if (!matchFabric) return false;
         }
 
@@ -385,9 +381,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                             s.category === c.id ||
                             s.fabricType === c.name ||
                             (c.id === 'normal-voil' && s.fabricType === 'Normal Voil Sarees') ||
-                            (c.id === 'super-voil' && s.fabricType === 'Super Voil Sarees') ||
-                            (c.id === 'cotton-batik' && s.fabricType === 'Cotton Batik Sarees') ||
-                            (c.id === 'silk-batik' && s.fabricType === 'Silk Batik Sarees')
+                            (c.id === 'super-voil' && s.fabricType === 'Super Voil Sarees')
                         ).length;
                   const isActive = activeCategory === c.id;
                   return (

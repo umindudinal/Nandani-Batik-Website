@@ -8,8 +8,8 @@ export default function FeaturesBar() {
       description: 'Drawn with molten beeswax and canting pens by master Sri Lankan artisans. Zero digital prints.',
     },
     {
-      title: 'Pure Silk & Ceylon Handloom',
-      description: 'Lustrous mulberry silks and breathable combed cottons dyed in rich, colorfast reactive baths.',
+      title: 'Normal Voil & Super Voil',
+      description: 'Breathable Normal Voil and ultra-soft Super Voil weaves dyed in rich, colorfast reactive baths.',
     },
     {
       title: 'Colorfast Artisan Dyeing',

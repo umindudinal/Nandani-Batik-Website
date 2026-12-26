@@ -21,7 +21,7 @@ import { useCart } from '../context/CartContext';
 
 export default function CareGuidePage() {
   const { navigateTo, setActivePage } = useCart();
-  const [activeFabric, setActiveFabric] = useState('silk');
+  const [activeFabric, setActiveFabric] = useState('super-voil');
   const [openFaq, setOpenFaq] = useState(null);
 
   const goToShop = () => {
@@ -33,107 +33,91 @@ export default function CareGuidePage() {
   };
 
   const fabrics = {
-    silk: {
-      title: 'Pure Mulberry & Artisan Silk Batik',
+    'super-voil': {
+      title: 'Super Voil Batik Sarees',
       description:
-        'Pure silk is a natural protein fiber that possesses incomparable drape, natural thermal balance, and a rich, soft sheen. Authentic wax crackles on silk are precious and require gentle, mindful handling.',
-      laundering: 'Professional Dry Clean Recommended (or cold water dip with baby shampoo)',
+        'Our ultra-soft, finely woven Super Voil fabric offers an airy, graceful drape with vivid hand-drawn batik artwork. Because the weave is delicate and deeply dyed, gentle cold washing preserves both fabric smoothness and colour brilliance.',
+      laundering: 'Gentle cold hand wash with mild liquid detergent (or soft dry clean)',
       waterTemp: 'Cold water only (below 25°C)',
-      ironing: 'Reverse side, low to medium heat with a damp cotton pressing cloth',
-      storage: 'Breathable unbleached cotton or muslin wrap; change folds every 3–4 months',
+      ironing: 'Reverse side, low to medium heat with a damp pressing cloth',
+      storage: 'Breathable soft cloth or muslin wrap; change folds every 3–4 months',
       keyRules: [
-        'Always trust high-grade dry cleaning specialists experienced with natural dyes and wax batik.',
-        'If spot-cleaning at home, never rub or scrub the silk fibers. Blot gently with a dry, lint-free white cotton cloth.',
-        'Never spray perfumes, hair mist, or alcohol-based deodorants directly on the fabric or zari borders.',
-        'Never wring, twist, or tumble-dry. Silk loses up to 20% of its tensile strength when saturated with water.',
-        'Store flat or on broad padded wooden hangers. Avoid thin wire hangers that create permanent shoulder dimples.',
+        'Wash separately for the first two washes in cold water with mild, bleach-free liquid detergent.',
+        'If spot-cleaning, never scrub harshly; dab gently with a soft white cloth dipped in cold water.',
+        'Never spray perfumes or alcohol-based deodorants directly onto the batik motifs.',
+        'Never wring, twist, or tumble-dry. Gently press out excess water inside a clean towel.',
+        'Dry flat or over a smooth padded hanger in cool, airy shade away from harsh midday sun.',
       ],
     },
-    cotton: {
-      title: 'Ceylon Handloom & Combed Cotton',
+    'normal-voil': {
+      title: 'Normal Voil Batik Sarees',
       description:
-        'Woven on traditional Sri Lankan handlooms, our combed cotton sarees are breathable, durable, and naturally soft. Natural vegetable and reactive dyes settle deep into the cotton fibers.',
-      laundering: 'Gentle hand wash in cold water (first wash with rock salt to fix dyes)',
+        'Lightweight, breathable Normal Voil batik sarees are crafted for effortless everyday elegance in Sri Lanka’s tropical climate. Reactive batik dyes bond deeply with the airy voile weave for lasting colour clarity.',
+      laundering: 'Gentle hand wash in cold water (first wash with a pinch of salt to set dyes)',
       waterTemp: 'Cold to room temperature water',
-      ironing: 'Medium-high heat while the saree is slightly damp for a crisp, regal drape',
-      storage: 'Cool, well-ventilated wardrobe; avoid airtight non-breathable plastic wrappers',
+      ironing: 'Medium heat on the reverse side while slightly damp for a crisp drape',
+      storage: 'Cool, well-ventilated wardrobe; avoid sealed plastic wrappers',
       keyRules: [
-        'First Wash Ritual: Soak in cold water with 1 teaspoon of rock salt for 10 minutes to lock the reactive dye.',
-        'Always wash separately during the first two washes to prevent any surface pigment transfer.',
-        'Use mild, pH-neutral detergent free from chlorine bleaching agents or optical brighteners.',
-        'Dry in deep, airy shade. Avoid direct harsh tropical noon sun which dries out cotton yarn elasticity.',
-        'For an authentic structured look, apply light natural rice starch during the final rinse if desired.',
-      ],
-    },
-    georgette: {
-      title: 'Georgette, Chiffon & Light Voile',
-      description:
-        'Crafted with tightly twisted fine yarns, these ethereal drapes are exceptionally lightweight and fluid. Because the weave is delicate, extra care is taken to preserve both the wax art and fabric texture.',
-      laundering: 'Delicate hand dip or gentle dry clean',
-      waterTemp: 'Cold water exclusively',
-      ironing: 'Very low heat (Silk/Synthetic setting) without steam droplets',
-      storage: 'Folded gently inside a muslin sleeve; do not hang for prolonged months to prevent stretching',
-      keyRules: [
-        'Never soak georgette or chiffon for more than 5 minutes to prevent fabric crinkle contraction.',
-        'Use broad safety pins or saree pin guards to prevent sharp pins from tearing delicate yarns.',
-        'Never steam press from zero distance; keep the steamer nozzle at least 6 inches away.',
-        'Do not hang on wire hangers; the natural weight of the drape will cause the garment to stretch unevenly.',
-        'Gently roll inside a clean, dry towel to absorb excess water before laying flat to dry.',
+        'First Wash Ritual: Soak briefly in cold water with 1 teaspoon of salt for 10 minutes to lock reactive dyes.',
+        'Always wash separately during the first two washes to prevent any minor surface dye transfer.',
+        'Use mild, pH-neutral detergent free from chlorine bleach or optical brighteners.',
+        'Dry in well-ventilated shade — avoid direct harsh noon sunlight that fades vibrant pigments.',
+        'Apply light natural starch during the final rinse only if you prefer extra pleat stiffness.',
       ],
     },
   };
 
-  const currentFabricData = fabrics[activeFabric];
+  const currentFabricData = fabrics[activeFabric] || fabrics['super-voil'];
 
   const rituals = [
     {
       roman: 'I',
       title: 'Mindful Cleansing',
       icon: Droplets,
-      body: 'Pure silk sarees flourish with professional dry cleaning. For handloom cottons, a gentle dip in cold water with mild baby shampoo or gentle liquid soap preserves both the botanical dye vibrancy and the hand-applied beeswax veining.',
+      body: 'Normal Voil and Super Voil batik sarees flourish with a gentle dip in cold water using mild liquid soap or baby shampoo, preserving both dye vibrancy and hand-drawn wax crackle patterns.',
     },
     {
       roman: 'II',
       title: 'The Deep Shade Drying',
       icon: Wind,
-      body: 'Never expose wet batik to direct tropical noon sunlight, as ultraviolet rays break down organic dye bonds and silk proteins. Roll the wet saree gently inside a clean terry towel to absorb excess moisture, then dry flat in cool, well-ventilated shade.',
+      body: 'Never expose wet batik to direct tropical noon sunlight, as ultraviolet rays weaken dye bonds over time. Roll the wet saree gently inside a clean terry towel to absorb excess moisture, then dry flat in cool, well-ventilated shade.',
     },
     {
       roman: 'III',
       title: 'Reverse Pressing Secret',
       icon: Flame,
-      body: 'Always iron your batik saree on the reverse (inner) side. Place a clean, damp unbleached cotton pressing cloth between the iron and fabric. This shields the molten wax crackle patterns from direct heat and restores the original luster.',
+      body: 'Always iron your voile batik saree on the reverse (inner) side. Place a clean, lightly damp pressing cloth between the iron and fabric to restore crisp pleats while protecting delicate batik artistry.',
     },
     {
       roman: 'IV',
-      title: 'Breathing Muslin Storage',
+      title: 'Breathing Cloth Storage',
       icon: Archive,
-      body: 'Discard synthetic plastic dry-cleaning bags immediately, as plastic traps humidity and causes mold in Sri Lanka’s climate. Wrap your heirloom in pure white muslin or soft cotton cloth. Refold along new crease lines every 3 to 4 months.',
+      body: 'Discard synthetic plastic dry-cleaning bags immediately, as plastic traps humidity and causes mold in Sri Lanka’s climate. Wrap your saree in pure white breathable cloth or muslin and refold along new crease lines every 3 to 4 months.',
     },
   ];
 
   const dos = [
-    'Wrap each saree individually in pure, unbleached white muslin or breathable cotton pouches.',
+    'Wrap each saree individually in clean, breathable white cloth or soft muslin pouches.',
     'Apply perfume, hairspray, and body lotions at least 10 minutes before draping your saree so alcohol evaporates fully.',
-    'Refold stored sarees every 3 to 4 months along fresh lines to relieve tension on the natural yarn creases.',
+    'Refold stored sarees every 3 to 4 months along fresh lines to keep voile creases soft and even.',
     'Use broad, smooth wooden or padded fabric hangers for sarees that you wear regularly.',
     'Air out your collection in a shaded, well-ventilated room or air-conditioned space twice a year during monsoon seasons.',
-    'Use safety pin protectors or place a small button between the pin and the saree fabric to prevent tears.',
+    'Use safety pin protectors or place a small button between the pin and the delicate voile fabric to prevent snags.',
   ];
 
   const donts = [
-    'Never spray perfumes, attar, or deos directly onto the saree, as alcohol dissolves reactive wax pigments and tarnishes zari.',
+    'Never spray perfumes, attar, or deos directly onto the saree, as alcohol can dull reactive batik pigments.',
     'Never store sarees in sealed plastic covers, which trap tropical humidity and promote fungal mildew.',
     'Never place chemical naphthalene balls (mothballs) in direct contact with sarees; use natural cedarwood or dried neem leaves.',
-    'Never wring, twist, or scrub handcrafted batik fabric with stiff brushes or washboards.',
-    'Never hang heavy silk sarees on thin wire hangers that create permanent fabric distortions at the shoulders.',
-    'Never iron directly on the front surface of heavy wax motifs or metallic borders without a pressing cloth.',
+    'Never wring, twist, or scrub handcrafted batik voile with stiff brushes or washboards.',
+    'Never hang delicate voile sarees on thin metal wire hangers that leave sharp shoulder marks.',
+    'Never iron directly on the front surface at high heat without a clean pressing cloth.',
   ];
 
   const faqs = [
     {
       q: 'What should I do if curry, tea, or wine spills on my saree during an event?',
-      a: 'Act swiftly but gently. Never rub the stain, as rubbing drives the pigment deeper into the natural fibers. Blot immediately with a dry white napkin or clean tissue to absorb the liquid. If needed, dab very gently with a damp white cotton cloth dipped in cold water, working from the outside edge of the stain toward the center. Take it to a reputed dry cleaner as soon as possible and specify the nature of the stain.',
+      a: 'Act swiftly but gently. Never rub the stain, as rubbing drives the pigment deeper into the voile fibers. Blot immediately with a dry white napkin or clean tissue to absorb the liquid. If needed, dab very gently with a damp white cloth dipped in cold water, working from the outside edge of the stain toward the center, or take it to a trusted dry cleaner.',
     },
     {
       q: 'How do I protect my sarees from high humidity and mildew during Sri Lankan monsoon seasons?',
@@ -141,15 +125,15 @@ export default function CareGuidePage() {
     },
     {
       q: 'Why should I avoid using traditional naphthalene balls (mothballs)?',
-      a: 'Naphthalene balls release chemical gases that react with natural vegetable and reactive dyes, causing discoloration and dulling fine metallic zari threads. Instead, place dried neem leaves, dried cinnamon quills, cloves, or natural cedarwood blocks wrapped in cotton pouches inside your wardrobe corners.',
+      a: 'Naphthalene balls release chemical gases that can react with natural and reactive batik dyes, causing subtle fading or odor absorption. Instead, place dried neem leaves, dried cinnamon quills, cloves, or natural cedarwood blocks wrapped in small cloth pouches inside your wardrobe corners.',
     },
     {
-      q: 'Can I machine wash my casual Nandani handloom cotton batik saree?',
-      a: 'While our handloom cotton is naturally durable, we strongly recommend gentle hand washing for the first 3 washes. If using a modern washing machine thereafter, always place the saree inside a protective laundry mesh bag, select the "Delicates" or "Hand Wash" cycle in cold water, and use a mild liquid detergent without bleach.',
+      q: 'Can I machine wash my Nandani Normal Voil or Super Voil batik saree?',
+      a: 'We strongly recommend gentle hand washing for the first 3 washes. If using a modern washing machine thereafter for Normal Voil, always place the saree inside a protective laundry mesh bag, select the "Delicates" or "Hand Wash" cycle in cold water, and use a mild liquid detergent without bleach.',
     },
     {
-      q: 'How do I maintain the crisp, elegant fall of pleated silk or cotton batik sarees?',
-      a: 'After wear, hang the saree on a broad padded hanger in a well-ventilated room for 4 hours to let body heat and moisture dissipate naturally before folding. Press the pleats on the reverse side with a warm iron over a damp pressing cloth. Never iron over safety pins.',
+      q: 'How do I maintain the crisp, elegant fall of pleated Normal Voil and Super Voil sarees?',
+      a: 'After wear, hang the saree on a broad padded hanger in a well-ventilated room for 4 hours to let body heat and moisture dissipate naturally before folding. Press the pleats on the reverse side with a warm iron over a lightly damp pressing cloth. Never iron over safety pins.',
     },
   ];
 
@@ -265,34 +249,24 @@ export default function CareGuidePage() {
           <div className="flex justify-center">
             <div className="inline-flex p-1 bg-stone-200/60 border border-stone-300/60 rounded-full max-w-full overflow-x-auto no-scrollbar">
               <button
-                onClick={() => setActiveFabric('silk')}
+                onClick={() => setActiveFabric('super-voil')}
                 className={`px-4 sm:px-6 py-2.5 rounded-full text-xs tracking-wider uppercase font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  activeFabric === 'silk'
+                  activeFabric === 'super-voil'
                     ? 'bg-[#0b1a30] text-white shadow-sm'
                     : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
-                Pure Silk Batik
+                Super Voil Batik
               </button>
               <button
-                onClick={() => setActiveFabric('cotton')}
+                onClick={() => setActiveFabric('normal-voil')}
                 className={`px-4 sm:px-6 py-2.5 rounded-full text-xs tracking-wider uppercase font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  activeFabric === 'cotton'
+                  activeFabric === 'normal-voil'
                     ? 'bg-[#0b1a30] text-white shadow-sm'
                     : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
-                Handloom Cotton
-              </button>
-              <button
-                onClick={() => setActiveFabric('georgette')}
-                className={`px-4 sm:px-6 py-2.5 rounded-full text-xs tracking-wider uppercase font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  activeFabric === 'georgette'
-                    ? 'bg-[#0b1a30] text-white shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-              >
-                Georgette & Voile
+                Normal Voil Batik
               </button>
             </div>
           </div>
@@ -492,7 +466,7 @@ export default function CareGuidePage() {
               Have an Heirloom Nandani Saree Needing Advice?
             </h3>
             <p className="text-xs text-stone-500 font-light max-w-lg mx-auto pt-1 leading-relaxed">
-              If you are uncertain about laundering an older vintage piece, treating a specific stain, or preparing a pure silk saree for storage, send our master atelier team a photo on WhatsApp.
+              If you are uncertain about laundering an older batik piece, treating a specific stain, or preparing your Normal Voil or Super Voil saree for storage, send our master atelier team a photo on WhatsApp.
             </p>
           </div>
 

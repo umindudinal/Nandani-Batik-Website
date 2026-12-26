@@ -33,13 +33,13 @@ export default function AboutPage({ setActivePage }) {
     {
       num: '01',
       title: 'Molten Wax & The Canting Pen',
-      body: 'Our master illustrators draw freehand on raw mulberry silk using hot beeswax and paraffin. Flowing from brass canting pens, the molten wax penetrates deep into the natural fibers to create an impenetrable barrier that resists subsequent dyes.',
+      body: 'Our master illustrators draw freehand on breathable Normal Voil and fine Super Voil fabrics using hot beeswax and paraffin. Flowing from brass canting pens, the molten wax penetrates deep into the natural fibers to create an impenetrable barrier that resists subsequent dyes.',
       tag: 'Freehand Illustration',
     },
     {
       num: '02',
       title: 'Cold Reactive Dye Bath',
-      body: 'The waxed silk is carefully immersed in temperature-regulated cold reactive dyes. Because wax would melt in hot water, cold-bath chemistry is essential, bonding molecularly with silk proteins to guarantee permanent, unfading color depth.',
+      body: 'The waxed voile fabric is carefully immersed in temperature-regulated cold reactive dyes. Because wax would melt in hot water, cold-bath chemistry is essential, bonding molecularly with fine voile yarns to guarantee permanent, unfading color depth.',
       tag: 'Fiber-Reactive Alchemy',
     },
     {
@@ -51,7 +51,7 @@ export default function AboutPage({ setActivePage }) {
     {
       num: '04',
       title: 'The Dewaxing & River Rinse',
-      body: 'Finally, the saree is submerged in rolling cauldrons of boiling water to release every trace of wax. Once cleansed and rinsed in pure water, the saree reveals its soft, featherlight handfeel and breathtaking, vibrant motifs.',
+      body: 'Finally, the saree is submerged in rolling cauldrons of boiling water to release every trace of wax. Once cleansed and rinsed in pure water, the saree reveals its soft, featherlight voile handfeel and breathtaking, vibrant motifs.',
       tag: 'Purity & Luster',
     },
   ];
@@ -63,9 +63,9 @@ export default function AboutPage({ setActivePage }) {
         'We never use machine roller prints or digital screen transfers. Every line, swirl, and border is drawn by human hands, carrying the breath and soul of Sri Lankan craftsmanship.',
     },
     {
-      title: 'Pure Natural Fibers Only',
+      title: 'Fine Normal & Super Voile Fabrics',
       description:
-        'We reject synthetic polyester blends. Our canvases are pure mulberry silk, tussar silk, and Ceylon combed handloom cotton that breathe naturally in tropical heat.',
+        'We craft exclusively on breathable Normal Voil and ultra-soft Super Voil fabrics — rejecting heavy synthetic polyesters — so every drape stays airy, graceful, and comfortable in tropical heat.',
     },
     {
       title: 'Sustaining Female Artisan Clusters',
@@ -102,7 +102,7 @@ export default function AboutPage({ setActivePage }) {
 
           {/* Lead Paragraph */}
           <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
-            In an era flooded with machine-printed synthetic polyesters, Nandani Batik preserves the sacred patience of authentic wax-resist textile art. Every drape begins as virgin natural silk or handspun Ceylon cotton, transformed by master artisans through hot molten beeswax, brass canting pens, and generational intuition.
+            In an era flooded with machine-printed synthetics, Nandani Batik preserves the sacred patience of authentic wax-resist textile art. Every drape begins as breathable Normal Voil or ultra-soft Super Voil fabric, transformed by master artisans through hot molten beeswax, brass canting pens, and generational intuition.
           </p>
 
           {/* Heritage Seals */}
@@ -114,7 +114,7 @@ export default function AboutPage({ setActivePage }) {
             <span>•</span>
             <span className="flex items-center gap-1.5">
               <Feather className="w-3.5 h-3.5 text-stone-700" />
-              Pure Silk & Handloom Cotton
+              Normal Voil & Super Voil
             </span>
             <span>•</span>
             <span className="flex items-center gap-1.5">
@@ -140,9 +140,9 @@ export default function AboutPage({ setActivePage }) {
               <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 text-white text-[11px] font-light tracking-wide bg-black/40 backdrop-blur-xs p-2.5 border border-white/20">
                 <span className="font-serif italic block text-amber-200 text-xs">
-                  The Handloom Atelier
+                  The Voile Batik Atelier
                 </span>
-                Pure Mulberry silk with hand-drawn beeswax flora
+                Fine Super Voil with hand-drawn beeswax flora
               </div>
             </div>
 
@@ -178,7 +178,7 @@ export default function AboutPage({ setActivePage }) {
                 The distinctive micro-crackle veins running through our motifs are born from the natural flexing of dried beeswax during cold dyeing. No two sarees can ever be identical; every single piece holds subtle, unrepeatable variations that serve as the fingerprint of its maker.
               </p>
               <p>
-                From luminous pure silk drapes for special evening occasions to featherweight handloom cottons and voile for everyday grace, our creations carry forward a proud legacy of Sri Lankan cultural identity.
+                From ultra-soft Super Voil drapes for special occasions to featherweight Normal Voil sarees for everyday grace, our creations carry forward a proud legacy of Sri Lankan cultural identity.
               </p>
             </div>
 
@@ -192,10 +192,10 @@ export default function AboutPage({ setActivePage }) {
               </button>
 
               <button
-                onClick={() => handleShopNavigation('silk-batik')}
+                onClick={() => handleShopNavigation('super-voil')}
                 className="border border-stone-300 hover:border-stone-900 text-stone-800 px-6 py-3 text-xs uppercase tracking-widest font-medium transition-colors cursor-pointer"
               >
-                Silk Batik Collection
+                Super Voil Collection
               </button>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function AboutPage({ setActivePage }) {
               The Four Stages of Creation
             </h2>
             <p className="text-xs text-stone-500 font-light mt-1">
-              From raw silk canvas to a finished handcrafted batik saree
+              From fine voile canvas to a finished handcrafted batik saree
             </p>
           </div>
 
@@ -246,25 +246,25 @@ export default function AboutPage({ setActivePage }) {
           </div>
         </section>
 
-        {/* SECTION 3: Visual Editorial Interlude — Silk & Ceremonial Heritage */}
+        {/* SECTION 3: Visual Editorial Interlude — Voile Craft & Heritage */}
         <section className="relative bg-[#0b1a30] text-white overflow-hidden p-8 sm:p-14 border border-stone-800 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7 space-y-4">
               <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-semibold block">
-                Silk & Ceremonial Heritage
+                Voile Craft & Signature Heritage
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight">
-                Pure Mulberry Silk & Signature Batik Drapes
+                Fine Super Voil & Signature Batik Drapes
               </h3>
               <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed max-w-xl pt-1">
-                For over a decade, Nandani Batik has hand-crafted luminous silk and fine cotton sarees celebrating Sri Lankan cultural artistry. Every signature piece is hand-waxed and immersion-dyed in rich, enduring colourways for unforgettable occasions.
+                For over a decade, Nandani Batik has hand-crafted breathable Normal Voil and ultra-soft Super Voil sarees celebrating Sri Lankan cultural artistry. Every signature piece is hand-waxed and immersion-dyed in rich, enduring colourways for unforgettable occasions.
               </p>
               <div className="pt-2">
                 <button
-                  onClick={() => handleShopNavigation('silk-batik')}
+                  onClick={() => handleShopNavigation('super-voil')}
                   className="bg-white hover:bg-stone-100 text-[#0b1a30] px-6 py-3 text-xs uppercase tracking-widest font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <span>Explore Silk Collection</span>
+                  <span>Explore Super Voil Collection</span>
                   <ArrowRight className="w-3.5 h-3.5 text-stone-900" />
                 </button>
               </div>
@@ -274,7 +274,7 @@ export default function AboutPage({ setActivePage }) {
               <div className="aspect-4/5 bg-stone-900 overflow-hidden border border-white/20 shadow-lg">
                 <img
                   src={bg_2}
-                  alt="Nandani Batik Pure Silk Saree"
+                  alt="Nandani Batik Super Voil Saree"
                   className="w-full h-full object-cover object-top filter brightness-95"
                 />
               </div>

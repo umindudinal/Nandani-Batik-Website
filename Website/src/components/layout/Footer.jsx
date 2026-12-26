@@ -104,7 +104,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
             </div>
 
             <p className="text-xs text-stone-400 leading-relaxed max-w-md font-light">
-              Nandani Batik celebrates the timeless elegance of Sri Lankan textile artistry. We craft authentic pure silk, super voile, and handloom cotton batik sarees with hot beeswax, immersion dyes, and dedicated master artisans.
+              Nandani Batik celebrates the timeless elegance of Sri Lankan textile artistry. We craft authentic Normal Voil and Super Voil batik sarees with hot beeswax, immersion dyes, and dedicated master artisans.
             </p>
 
             {/* Newsletter Subscription */}
@@ -166,22 +166,6 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                   className="hover:text-amber-200 transition-colors"
                 >
                   Super Voil Sarees
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handlePageClick('shop', 'cotton-batik')}
-                  className="hover:text-amber-200 transition-colors"
-                >
-                  Cotton Batik Sarees
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handlePageClick('shop', 'silk-batik')}
-                  className="hover:text-amber-200 transition-colors"
-                >
-                  Silk Batik Sarees
                 </button>
               </li>
               <li>

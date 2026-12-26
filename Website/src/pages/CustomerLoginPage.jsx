@@ -792,7 +792,7 @@ export default function CustomerLoginPage() {
           {/* Main Saree Model Image */}
           <img
             src="/sarees/saree 1.1.png"
-            alt="Nandani Batik Pure Silk Saree"
+            alt="Nandani Batik Super Voil Saree"
             className="w-full h-full object-cover object-top"
           />
 
@@ -805,7 +805,7 @@ export default function CustomerLoginPage() {
               100% Hand-Drawn Sri Lankan Artistry
             </span>
             <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug drop-shadow-sm">
-              Nil Manel Royal Indigo Silk Saree
+              Nil Manel Royal Indigo Super Voil Saree
             </h3>
             <p className="font-serif italic text-[11px] text-stone-300 font-light max-w-sm">
               Authentic hand-waxed Sri Lankan batik drapes, created for life's most cherished celebrations.

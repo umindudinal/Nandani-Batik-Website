@@ -68,9 +68,7 @@ export default function SareeList({
           item.fabricType === selectedFabricType ||
           item.categoryLabel === selectedFabricType ||
           (selectedFabricType === 'Normal Voil Sarees' && item.category === 'normal-voil') ||
-          (selectedFabricType === 'Super Voil Sarees' && item.category === 'super-voil') ||
-          (selectedFabricType === 'Cotton Batik Sarees' && item.category === 'cotton-batik') ||
-          (selectedFabricType === 'Silk Batik Sarees' && item.category === 'silk-batik');
+          (selectedFabricType === 'Super Voil Sarees' && item.category === 'super-voil');
         if (!matchesFabric) return false;
       }
 

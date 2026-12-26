@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS public.sarees (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     sinhala_name TEXT,
-    category TEXT NOT NULL DEFAULT 'silk-batik',
+    category TEXT NOT NULL DEFAULT 'normal-voil',
     category_label TEXT,
     fabric_type TEXT,
     design_type TEXT,

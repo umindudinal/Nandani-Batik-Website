@@ -6,7 +6,7 @@ export default function ArtisanStory({ setActivePage }) {
     {
       number: '01',
       title: 'Beeswax & Canting Drawing',
-      desc: 'Each drape begins with melted natural beeswax. Master artisans hand-draw traditional motifs using fine-tipped brass canting pens directly onto pure mulberry silk or handloom fabric.',
+      desc: 'Each drape begins with melted natural beeswax. Master artisans hand-draw traditional motifs using fine-tipped brass canting pens directly onto breathable Normal Voil and Super Voil fabrics.',
     },
     {
       number: '02',

@@ -1,9 +1,7 @@
-// 4 Primary Fabric Types as requested
+// 2 Primary Voile Fabric Types
 export const FABRIC_TYPES = [
   'Normal Voil Sarees',
   'Super Voil Sarees',
-  'Cotton Batik Sarees',
-  'Silk Batik Sarees',
 ];
 
 // 7 Saree Design Types

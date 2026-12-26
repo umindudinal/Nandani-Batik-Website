@@ -11,14 +11,12 @@ export default function BestsellerSection({ setActivePage, setSelectedCategory }
     { id: 'all', label: 'All Sarees' },
     { id: 'normal-voil', label: 'Normal Voil Sarees' },
     { id: 'super-voil', label: 'Super Voil Sarees' },
-    { id: 'cotton-batik', label: 'Cotton Batik Sarees' },
-    { id: 'silk-batik', label: 'Silk Batik Sarees' },
   ];
 
   const filteredSarees =
     activeTab === 'all'
       ? sarees.slice(0, 8)
-      : sarees.filter((s) => s.category === activeTab || (activeTab === 'normal-voil' && s.fabricType === 'Normal Voil Sarees') || (activeTab === 'super-voil' && s.fabricType === 'Super Voil Sarees') || (activeTab === 'cotton-batik' && s.fabricType === 'Cotton Batik Sarees') || (activeTab === 'silk-batik' && s.fabricType === 'Silk Batik Sarees')).slice(0, 8);
+      : sarees.filter((s) => s.category === activeTab || (activeTab === 'normal-voil' && s.fabricType === 'Normal Voil Sarees') || (activeTab === 'super-voil' && s.fabricType === 'Super Voil Sarees')).slice(0, 8);
 
   const handleViewAll = () => {
     if (setSelectedCategory) {

@@ -1,14 +1,10 @@
-import saree_1_1 from '../assets/images/sarees/saree 1.1.png';
-import saree_2_1 from '../assets/images/sarees/saree 2.1.png';
 import saree_3_2 from '../assets/images/sarees/saree 3.2.png';
 import saree_4_1 from '../assets/images/sarees/saree 4.1.png';
 
-// 4 Primary Fabric Types as requested
+// 2 Primary Voile Fabric Types
 export const FABRIC_TYPES = [
   'Normal Voil Sarees',
   'Super Voil Sarees',
-  'Cotton Batik Sarees',
-  'Silk Batik Sarees',
 ];
 
 // 7 Saree Design Types
@@ -67,19 +63,5 @@ export const categories = [
     fabricType: 'Super Voil Sarees',
     description: 'Premium ultra-soft voile sarees with refined artisan motifs',
     image: saree_4_1,
-  },
-  {
-    id: 'cotton-batik',
-    name: 'Cotton Batik Sarees',
-    fabricType: 'Cotton Batik Sarees',
-    description: '100% breathable pure cotton batik sarees crafted for all occasions',
-    image: saree_1_1,
-  },
-  {
-    id: 'silk-batik',
-    name: 'Silk Batik Sarees',
-    fabricType: 'Silk Batik Sarees',
-    description: 'Luxurious authentic silk batik sarees with rich hand-waxed lustre',
-    image: saree_2_1,
   },
 ];

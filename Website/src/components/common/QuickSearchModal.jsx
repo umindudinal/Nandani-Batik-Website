@@ -30,7 +30,7 @@ export default function QuickSearchModal() {
           <input
             type="text"
             autoFocus
-            placeholder="Search sarees by name, fabric (silk, cotton), color (blue, red)..."
+            placeholder="Search sarees by name, fabric (Normal Voil, Super Voil), color (blue, red)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 focus:outline-none"
@@ -54,7 +54,7 @@ export default function QuickSearchModal() {
         {/* Quick Suggestion Pills */}
         <div className="px-5 py-3 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs text-slate-600 bg-white">
           <span className="font-semibold text-slate-400 shrink-0">Popular:</span>
-          {['Pure Silk', 'Dark Blue', 'Handloom Cotton', 'Silk Batik', 'Emerald', 'Nil Manel'].map(
+          {['Super Voil', 'Normal Voil', 'Dark Blue', 'Floral', 'Emerald', 'Nil Manel'].map(
             (tag) => (
               <button
                 key={tag}
@@ -75,7 +75,7 @@ export default function QuickSearchModal() {
             </div>
           ) : filteredSarees.length === 0 ? (
             <div className="text-center py-10 text-slate-500 text-xs">
-              No matching sarees found for "{query}". Try searching for "Silk", "Cotton", or "Blue".
+              No matching sarees found for "{query}". Try searching for "Super Voil", "Normal Voil", or "Blue".
             </div>
           ) : (
             <div className="space-y-3">

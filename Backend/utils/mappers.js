@@ -45,7 +45,7 @@ export function mapJsSareeToDb(item) {
     id: item.id,
     name: item.name,
     sinhala_name: item.sinhalaName || null,
-    category: item.category || 'silk-batik',
+    category: item.category || 'normal-voil',
     category_label: item.categoryLabel || item.fabricType || null,
     fabric_type: item.fabricType || item.categoryLabel || null,
     design_type: item.designType || null,

@@ -91,7 +91,7 @@ export default function CartDrawer() {
                   Your bag is empty
                 </h3>
                 <p className="text-xs text-stone-500 max-w-xs mb-6 font-light">
-                  Explore our handcrafted pure silk and handloom cotton sarees to add timeless elegance to your collection.
+                  Explore our handcrafted Normal Voil and Super Voil batik sarees to add timeless elegance to your collection.
                 </p>
                 <button
                   onClick={() => {

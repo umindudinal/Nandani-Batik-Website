@@ -466,7 +466,7 @@ export default function SareeDetailPage() {
                   <div className="pb-4 text-stone-600 space-y-2 font-light leading-relaxed">
                     <p>
                       {saree.washCare ||
-                        'Dry clean recommended for silk drapes. If washing at home, hand wash gently in cold water with mild silk detergent. Do not wring or soak. Dry in shade.'}
+                        'Gentle hand wash in cold water with mild liquid detergent. Do not wring or soak. Dry flat in cool shade.'}
                     </p>
                     <p>
                       Warm iron on reverse side under a clean pressing cloth to protect the batik luster.

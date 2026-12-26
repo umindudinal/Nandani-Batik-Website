@@ -11,12 +11,10 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client';
 
-// 4 Primary Fabric Types
+// 2 Primary Fabric Types (Normal Voil & Super Voil)
 export const FABRIC_TYPES = [
   'Normal Voil Sarees',
   'Super Voil Sarees',
-  'Cotton Batik Sarees',
-  'Silk Batik Sarees',
 ];
 
 // 7 Saree Design Types
@@ -65,8 +63,8 @@ export const SAREE_LENGTH_OPTIONS = [
 export const BLOUSE_PIECE_OPTIONS = [
   '0.8m Hand-batik matching blouse fabric included',
   '1.0m Hand-batik matching blouse fabric included',
-  '1.0m Pure raw silk contrast blouse fabric included',
-  '0.8m Plain contrast blouse fabric included',
+  '1.0m Plain contrast voile blouse fabric included',
+  '0.8m Plain contrast voile blouse fabric included',
   'Not Included (Saree drape only)',
 ];
 
@@ -91,10 +89,9 @@ export const PALLU_DETAILS_OPTIONS = [
 
 export const WASH_CARE_OPTIONS = [
   'Gentle hand wash or dry clean recommended to preserve batik vibrancy',
-  'Strictly professional dry clean only to preserve pure silk luster',
-  'Cold water gentle hand wash with mild silk/wool shampoo; dry in shade',
-  'Normal hand wash in cold water with mild detergent; dry in shade',
-  'Do not soak; gentle hand wash and iron on reverse side with low heat',
+  'Gentle cold water hand wash with mild detergent; dry in shade',
+  'Normal hand wash in cold water with mild liquid detergent; dry in shade',
+  'Do not soak; gentle hand wash and iron on reverse side with low-medium heat',
 ];
 
 export default function SareeModal({
@@ -217,8 +214,6 @@ export default function SareeModal({
     const slugMap = {
       'Normal Voil Sarees': 'normal-voil',
       'Super Voil Sarees': 'super-voil',
-      'Cotton Batik Sarees': 'cotton-batik',
-      'Silk Batik Sarees': 'silk-batik',
     };
     const catId = slugMap[fabricName] || 'normal-voil';
     setFormData((prev) => ({
@@ -522,7 +517,7 @@ export default function SareeModal({
                   type="text"
                   autoFocus
                   required
-                  placeholder="e.g. Nil Manel Royal Indigo Pure Silk Saree"
+                  placeholder="e.g. Nil Manel Royal Indigo Super Voil Saree"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
@@ -535,7 +530,7 @@ export default function SareeModal({
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Nil Manel Royal Indigo Silk Saree"
+                  placeholder="e.g. Floral Wax-Resist Super Voil Saree"
                   value={formData.sinhalaName || ''}
                   onChange={(e) => setFormData({ ...formData, sinhalaName: e.target.value })}
                   className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"

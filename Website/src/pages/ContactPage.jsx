@@ -411,7 +411,7 @@ export default function ContactPage() {
               Experience the Craftsmanship of Ceylon
             </h3>
             <p className="text-xs text-stone-500 font-light max-w-lg mx-auto pt-1 leading-relaxed">
-              Discover our latest collection of handcrafted pure silk, super voile, and breathable handloom cotton batik sarees.
+              Discover our latest collection of handcrafted Normal Voil and Super Voil batik sarees.
             </p>
           </div>
 
