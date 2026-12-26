@@ -209,17 +209,20 @@ export async function shareSareePreview(req, res) {
 <head>
   <meta charset="utf-8" />
   <title>${escapeHtml(title)}</title>
-  <meta property="og:type" content="product" />
+  <meta name="description" content="${escapeHtml(description)}" />
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nandani Batik" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(targetUrl)}" />
-  ${imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />` : ''}
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta http-equiv="refresh" content="0;url=${escapeHtml(targetUrl)}" />
+  ${imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />\n  <meta property="og:image:secure_url" content="${escapeHtml(imageUrl)}" />\n  <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />` : ''}
+  <meta name="twitter:card" content="${imageUrl ? 'summary_large_image' : 'summary'}" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
 </head>
 <body>
   <p>Redirecting to <a href="${escapeHtml(targetUrl)}">${escapeHtml(title)}</a>...</p>
+  <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
 </body>
 </html>`;
 

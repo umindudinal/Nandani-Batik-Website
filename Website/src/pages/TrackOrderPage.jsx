@@ -338,7 +338,7 @@ export default function TrackOrderPage() {
                 <h3 className="font-semibold text-stone-900 uppercase tracking-wider text-[11px]">
                   Sarees Ordered ({trackedOrder.items.length})
                 </h3>
-                <div className="divide-y divide-stone-100 border border-stone-200/80 rounded-xl px-3.5 bg-stone-50/40">
+                <div className="divide-y divide-stone-100 border rounded-xl px-3.5 bg-stone-50/40">
                   {trackedOrder.items.map((item, idx) => (
                     <div key={idx} className="py-2.5 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
