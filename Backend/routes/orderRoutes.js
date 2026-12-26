@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   getOrders,
+  trackOrder,
   createOrder,
   updateOrderStatus,
   deleteOrder,
@@ -9,6 +10,7 @@ import {
 const router = Router();
 
 router.get('/', getOrders);
+router.get('/track', trackOrder);
 router.post('/', createOrder);
 router.patch('/:id/status', updateOrderStatus);
 router.delete('/:id', deleteOrder);

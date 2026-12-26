@@ -11,6 +11,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import SareeDetailPage from './pages/SareeDetailPage';
 import CheckoutPage from './pages/CheckoutPage';
+import TrackOrderPage from './pages/TrackOrderPage';
 import CustomerLoginPage from './pages/CustomerLoginPage';
 import CustomerProfilePage from './pages/CustomerProfilePage';
 
@@ -51,6 +52,8 @@ function MainApp() {
         return <SareeDetailPage />;
       case 'checkout':
         return <CheckoutPage />;
+      case 'track-order':
+        return <TrackOrderPage />;
       case 'profile':
         return <CustomerProfilePage />;
       case 'login':

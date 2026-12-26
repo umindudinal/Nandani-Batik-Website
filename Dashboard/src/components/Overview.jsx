@@ -225,7 +225,7 @@ export default function Overview({
 
               {/* Desktop / Tablet Table View */}
               <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-left text-xs min-w-[550px]">
+                <table className="w-full text-left text-xs min-w-137.5">
                   <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 uppercase font-mono text-[10px] tracking-wider">
                     <tr>
                       <th className="px-4 py-3">Order Ref</th>

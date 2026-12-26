@@ -87,7 +87,7 @@ export default function Header({
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="hidden md:inline text-xs font-semibold max-w-[130px] truncate">
+            <span className="hidden md:inline text-xs font-semibold max-w-32.5 truncate">
               {adminUser?.fullName || 'Admin Profile'}
             </span>
           </button>

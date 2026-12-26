@@ -195,6 +195,14 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
               </li>
               <li>
                 <button
+                  onClick={() => handlePageClick('track-order')}
+                  className="hover:text-amber-200 transition-colors"
+                >
+                  Track Your Order
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => handlePageClick('contact')}
                   className="hover:text-amber-200 transition-colors"
                 >

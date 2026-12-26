@@ -252,3 +252,102 @@ export async function deleteOrder(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
+
+function normalizePhoneTail(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('94') && digits.length >= 11) return digits.slice(-9);
+  if (digits.startsWith('0') && digits.length >= 10) return digits.slice(1);
+  return digits.length >= 9 ? digits.slice(-9) : digits;
+}
+
+function mapTrackedOrder(order) {
+  return {
+    orderReference: order.orderReference,
+    customerName: order.customerName,
+    district: order.district,
+    city: order.city,
+    paymentMethod: order.paymentMethod,
+    paymentStatus: order.paymentStatus,
+    items: Array.isArray(order.items) ? order.items : [],
+    subtotal: Number(order.subtotal || 0),
+    shippingFee: Number(order.shippingFee || 0),
+    grandTotal: Number(order.grandTotal || 0),
+    status: order.status || 'pending',
+    createdAt: order.createdAt,
+    updatedAt: order.updatedAt,
+  };
+}
+
+// 5. Public Guest Order Tracking (requires both Order Reference AND matching Phone Number)
+export async function trackOrder(req, res) {
+  try {
+    const rawRef = String(req.query?.ref || '')
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9-]/g, '');
+    const rawPhone = String(req.query?.phone || '').trim();
+
+    if (!rawRef || !rawPhone) {
+      return res.status(400).json({
+        error: 'Both Order Reference and Contact Phone Number are required.',
+      });
+    }
+
+    const normalizedRef = rawRef.startsWith('NB-') ? rawRef : `NB-${rawRef}`;
+    const phoneTail = normalizePhoneTail(rawPhone);
+
+    if (phoneTail.length < 7) {
+      return res.status(400).json({
+        error: 'Please enter a valid contact phone number.',
+      });
+    }
+
+    if (isSupabaseConfigured() && supabase) {
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .or(`order_reference.ilike.${rawRef},order_reference.ilike.${normalizedRef}`)
+        .limit(5);
+
+      if (error) throw error;
+
+      const matched = (data || [])
+        .map(mapDbOrderToJs)
+        .find((ord) => {
+          const ordPhone = normalizePhoneTail(ord.phone);
+          const ordWa = normalizePhoneTail(ord.whatsapp);
+          return ordPhone === phoneTail || ordWa === phoneTail;
+        });
+
+      if (!matched) {
+        return res.status(404).json({
+          error: 'No matching order found. Please check your Order Reference and Phone Number.',
+        });
+      }
+
+      return res.json({ order: mapTrackedOrder(matched) });
+    }
+
+    const db = getLocalDb();
+    const matched = (db.orders || []).find((ord) => {
+      const ordRef = String(ord.orderReference || '').trim().toUpperCase();
+      const refMatch = ordRef === rawRef || ordRef === normalizedRef;
+      if (!refMatch) return false;
+      const ordPhone = normalizePhoneTail(ord.phone);
+      const ordWa = normalizePhoneTail(ord.whatsapp);
+      return ordPhone === phoneTail || ordWa === phoneTail;
+    });
+
+    if (!matched) {
+      return res.status(404).json({
+        error: 'No matching order found. Please check your Order Reference and Phone Number.',
+      });
+    }
+
+    return res.json({ order: mapTrackedOrder(matched) });
+  } catch (err) {
+    console.error('Order track error:', err);
+    res.status(500).json({ error: 'Unable to look up order right now. Please try again.' });
+  }
+}

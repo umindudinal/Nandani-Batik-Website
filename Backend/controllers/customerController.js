@@ -436,8 +436,13 @@ export async function loginCustomer(req, res) {
       });
     }
 
-    // If account has password and user provided password, check match
-    if (customerPassword && password && customerPassword !== password) {
+    if (!customerPassword) {
+      return res.status(401).json({
+        error: 'This profile was saved during guest checkout without a password. Register with your phone/email to set a password, or use Track Order.'
+      });
+    }
+
+    if (!password || customerPassword !== password) {
       return res.status(401).json({
         error: 'Incorrect password. Please try again.'
       });

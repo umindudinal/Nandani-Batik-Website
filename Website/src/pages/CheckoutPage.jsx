@@ -15,6 +15,11 @@ import {
   Package,
   Sparkles,
   ArrowRight,
+  Eye,
+  EyeOff,
+  Mail,
+  AlertCircle,
+  Search,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
@@ -64,6 +69,10 @@ export default function CheckoutPage() {
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [createAccount, setCreateAccount] = useState(false);
+  const [accountPassword, setAccountPassword] = useState('');
+  const [showAccountPassword, setShowAccountPassword] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const districts = [
     'Colombo',
@@ -102,14 +111,24 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (cart.length === 0) return;
 
+    setFormError('');
+
+    if (!customerProfile && createAccount && accountPassword.length < 6) {
+      setFormError('Please enter a password of at least 6 characters to create your account.');
+      return;
+    }
+
     setIsSubmitting(true);
     const refCode = `NB-${Math.floor(100000 + Math.random() * 900000)}`;
+    const cleanEmail = (formData.email || '').trim().toLowerCase();
+    const shouldCreatePassword = !customerProfile && createAccount && accountPassword.length >= 6;
 
     const orderPayload = {
       orderReference: refCode,
       customerName: formData.fullName,
       phone: formData.phone,
       whatsapp: formData.whatsapp || formData.phone,
+      email: cleanEmail,
       address: formData.address,
       district: formData.district,
       city: formData.city,
@@ -140,7 +159,8 @@ export default function CheckoutPage() {
             fullName: formData.fullName,
             phone: formData.phone,
             whatsapp: formData.whatsapp || formData.phone,
-            email: formData.email,
+            email: cleanEmail,
+            password: shouldCreatePassword ? accountPassword : undefined,
             address: formData.address,
             district: formData.district,
             city: formData.city,
@@ -158,7 +178,7 @@ export default function CheckoutPage() {
             fullName: formData.fullName,
             phone: formData.phone,
             whatsapp: formData.whatsapp || formData.phone,
-            email: formData.email,
+            email: cleanEmail,
             address: formData.address,
             district: formData.district,
             city: formData.city,
@@ -179,6 +199,7 @@ export default function CheckoutPage() {
 
     setConfirmedOrder({
       ...orderPayload,
+      accountCreated: shouldCreatePassword,
       date: new Date().toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'short',
@@ -341,8 +362,18 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* Actions: WhatsApp Dispatch & Back to Catalog */}
+            {/* Actions: WhatsApp Dispatch, Track Order & Back to Catalog */}
             <div className="space-y-3 pt-4 border-t border-stone-100">
+              {confirmedOrder.accountCreated && (
+                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>
+                    Your customer account has been created. You can sign in anytime using your{' '}
+                    <strong>{confirmedOrder.email || confirmedOrder.phone}</strong>.
+                  </span>
+                </div>
+              )}
+
               <a
                 href={`https://wa.me/94713955066?text=${whatsappReceiptText}`}
                 target="_blank"
@@ -352,6 +383,30 @@ export default function CheckoutPage() {
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
                 <span>Confirm Dispatch on WhatsApp</span>
               </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem(
+                      'nandani_track_prefill',
+                      JSON.stringify({
+                        ref: confirmedOrder.orderReference,
+                        phone: confirmedOrder.phone,
+                      })
+                    );
+                  } catch {
+                    // ignore
+                  }
+                  if (navigateTo) navigateTo('track-order');
+                  else if (setActivePage) setActivePage('track-order');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-full border border-[#0b1a30]/30 bg-stone-50 hover:bg-stone-100 text-[#0b1a30] py-3 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Track Order Status</span>
+              </button>
 
               <button
                 onClick={handleBackToShop}
@@ -456,6 +511,13 @@ export default function CheckoutPage() {
               </div>
 
               <div className="space-y-4 text-xs">
+                {formError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                    <span>{formError}</span>
+                  </div>
+                )}
+
                 {/* Customer Account Pre-fill Banner */}
                 {customerProfile ? (
                   <div className="p-3.5 bg-amber-50/90 border border-amber-200/90 rounded-xl flex items-center justify-between gap-3 text-xs">
@@ -543,6 +605,24 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                {/* Email Address (Optional) */}
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider text-stone-600 font-medium mb-1.5">
+                    Email Address (Optional)
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      placeholder="name@email.com (for order updates or login)"
+                      className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
+                    />
+                  </div>
+                </div>
+
                 {/* Street Address */}
                 <div>
                   <label className="block text-[11px] uppercase tracking-wider text-stone-600 font-medium mb-1.5">
@@ -608,6 +688,69 @@ export default function CheckoutPage() {
                     className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800"
                   />
                 </div>
+
+                {/* Optional Account Creation for Guest Shoppers */}
+                {!customerProfile && (
+                  <div className="p-4 rounded-xl bg-stone-50/90 border border-stone-200 space-y-3">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={createAccount}
+                        onChange={(e) => {
+                          setCreateAccount(e.target.checked);
+                          if (!e.target.checked) {
+                            setAccountPassword('');
+                            setFormError('');
+                          }
+                        }}
+                        className="mt-0.5 rounded border-stone-300 text-[#0b1a30] focus:ring-[#0b1a30]"
+                      />
+                      <div>
+                        <span className="font-semibold text-stone-900 block">
+                          Save details &amp; create a password for future orders (Optional)
+                        </span>
+                        <span className="text-[11px] text-stone-500">
+                          No need to create an account if you prefer guest checkout — you can still track orders anytime using your Order Reference &amp; Phone Number.
+                        </span>
+                      </div>
+                    </label>
+
+                    {createAccount && (
+                      <div className="pt-1 space-y-1.5">
+                        <label className="block text-[11px] uppercase tracking-wider text-stone-600 font-medium">
+                          Account Password (min 6 characters) <span className="text-red-500">*</span>
+                        </label>
+                        <div className="relative">
+                          <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <input
+                            type={showAccountPassword ? 'text' : 'password'}
+                            required={createAccount}
+                            minLength={6}
+                            value={accountPassword}
+                            onChange={(e) => setAccountPassword(e.target.value)}
+                            placeholder="Create a password to sign in later"
+                            className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-10 py-2.5 text-stone-800 focus:outline-none focus:border-stone-800 font-mono"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowAccountPassword((prev) => !prev)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 cursor-pointer"
+                            aria-label={showAccountPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showAccountPassword ? (
+                              <EyeOff className="w-4 h-4" />
+                            ) : (
+                              <Eye className="w-4 h-4" />
+                            )}
+                          </button>
+                        </div>
+                        <p className="text-[11px] text-stone-500">
+                          You can sign in later using your Email (if entered) or Phone Number.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 
