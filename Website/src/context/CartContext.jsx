@@ -67,6 +67,9 @@ export const CartProvider = ({ children }) => {
       if (path === '/shop' || path === '/collection' || path === '/sarees') {
         return { page: 'shop', category: catParam, sareeId: null };
       }
+      if (path === '/handloom' || path === '/handloom-sarees') {
+        return { page: 'handloom', category: 'handloom', sareeId: null };
+      }
       if (path === '/about' || path === '/heritage') {
         return { page: 'about', category: 'all', sareeId: null };
       }
@@ -216,6 +219,8 @@ export const CartProvider = ({ children }) => {
     } else if (page === 'shop') {
       const cat = category !== null ? category : selectedCategory;
       targetUrl = cat && cat !== 'all' ? `/shop?category=${encodeURIComponent(cat)}` : '/shop';
+    } else if (page === 'handloom') {
+      targetUrl = '/handloom';
     } else if (page === 'about') {
       targetUrl = '/about';
     } else if (page === 'contact') {

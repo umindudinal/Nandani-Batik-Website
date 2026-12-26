@@ -7,6 +7,7 @@ import Footer from './components/layout/Footer';
 // Pages
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
+import HandloomPage from './pages/HandloomPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import SareeDetailPage from './pages/SareeDetailPage';
@@ -44,6 +45,8 @@ function MainApp() {
             setSelectedCategory={setSelectedCategory}
           />
         );
+      case 'handloom':
+        return <HandloomPage />;
       case 'about':
         return <AboutPage setActivePage={setActivePage} />;
       case 'contact':

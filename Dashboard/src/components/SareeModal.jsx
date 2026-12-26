@@ -11,15 +11,17 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client';
 
-// 2 Primary Fabric Types (Normal Voil & Super Voil)
+// Primary Saree Types (Normal Voil, Super Voil & Handloom)
 export const FABRIC_TYPES = [
   'Normal Voil Sarees',
   'Super Voil Sarees',
+  'Handloom Sarees',
 ];
 
 const FABRIC_META_MAP = {
   'Normal Voil Sarees': { category: 'normal-voil', fabric: 'Normal Voile Cotton' },
   'Super Voil Sarees': { category: 'super-voil', fabric: 'Super Voile Cotton' },
+  'Handloom Sarees': { category: 'handloom', fabric: 'Pure Handloom Cotton' },
 };
 
 // 7 Saree Design Types
@@ -67,6 +69,7 @@ export const SAREE_LENGTH_OPTIONS = [
 
 export const BLOUSE_PIECE_OPTIONS = [
   '1 Yard unstitched matching batik blouse piece included',
+  '1 Yard unstitched matching handloom blouse piece included',
   '1 Yard plain contrast voile blouse piece included',
   '0.8 Yard unstitched matching blouse piece included',
   'Not Included (Saree drape only)',
@@ -77,6 +80,7 @@ export const CRAFTING_DURATION_OPTIONS = [
   '2-3 days of artisan hand-waxing',
   '4-5 days of multi-bath wax immersion',
   '5-7 days of master heirloom wax batik',
+  'Handwoven on traditional wooden loom',
   '1-2 days of artisanal crackle detailing',
   '7-10 days of bespoke heirloom handcraft',
 ];
@@ -519,24 +523,22 @@ export default function SareeModal({
                   className="flex flex-col items-center gap-1 relative z-10 group focus:outline-none"
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-semibold transition-all ${
-                      isCurrent
-                        ? 'bg-[#0a1120] text-white ring-4 ring-slate-100 shadow-xs'
-                        : isCompleted
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-semibold transition-all ${isCurrent
+                      ? 'bg-[#0a1120] text-white ring-4 ring-slate-100 shadow-xs'
+                      : isCompleted
                         ? 'bg-emerald-600 text-white'
                         : 'bg-white border border-slate-200 text-slate-400 group-hover:border-slate-400'
-                    }`}
+                      }`}
                   >
                     {isCompleted ? <Check size={13} /> : step.num}
                   </div>
                   <span
-                    className={`text-[10px] font-medium tracking-tight whitespace-nowrap transition-colors ${
-                      isCurrent
-                        ? 'text-slate-900 font-bold'
-                        : isCompleted
+                    className={`text-[10px] font-medium tracking-tight whitespace-nowrap transition-colors ${isCurrent
+                      ? 'text-slate-900 font-bold'
+                      : isCompleted
                         ? 'text-slate-600'
                         : 'text-slate-400'
-                    }`}
+                      }`}
                   >
                     <span className="sm:hidden">{step.short}</span>
                     <span className="hidden sm:inline">{step.label}</span>
@@ -580,11 +582,10 @@ export default function SareeModal({
                   value={formData.id || ''}
                   onChange={(e) => setFormData({ ...formData, id: e.target.value })}
                   placeholder="NB-20261226-001"
-                  className={`w-full text-xs p-2.5 border border-slate-200 rounded-lg font-mono focus:outline-none ${
-                    initialData
-                      ? 'bg-slate-50 text-slate-500 cursor-not-allowed'
-                      : 'bg-slate-50/70 text-slate-900'
-                  }`}
+                  className={`w-full text-xs p-2.5 border border-slate-200 rounded-lg font-mono focus:outline-none ${initialData
+                    ? 'bg-slate-50 text-slate-500 cursor-not-allowed'
+                    : 'bg-slate-50/70 text-slate-900'
+                    }`}
                 />
               </div>
 
@@ -878,20 +879,18 @@ export default function SareeModal({
                         key={col.name}
                         onClick={() => handleToggleColour(col.name)}
                         title={isSelected ? `Selected: ${col.name} (Click to remove)` : `Click to select ${col.name}`}
-                        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs border transition-all cursor-pointer ${
-                          isSelected
-                            ? 'border-[#0a1120] bg-[#0a1120] text-white font-medium shadow-xs scale-102 ring-2 ring-[#0a1120]/20'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                        }`}
+                        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs border transition-all cursor-pointer ${isSelected
+                          ? 'border-[#0a1120] bg-[#0a1120] text-white font-medium shadow-xs scale-102 ring-2 ring-[#0a1120]/20'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                          }`}
                       >
                         <span
-                          className={`w-3 h-3 rounded-full shrink-0 ${
-                            isWhite
-                              ? 'border border-slate-300'
-                              : isSelected
+                          className={`w-3 h-3 rounded-full shrink-0 ${isWhite
+                            ? 'border border-slate-300'
+                            : isSelected
                               ? 'border border-white/80'
                               : 'border border-transparent'
-                          }`}
+                            }`}
                           style={{ backgroundColor: col.hex }}
                         />
                         <span>{col.name}</span>
@@ -1096,8 +1095,8 @@ export default function SareeModal({
                       customFields.length
                         ? '__custom__'
                         : SAREE_LENGTH_OPTIONS.includes(formData.length)
-                        ? formData.length
-                        : '__custom__'
+                          ? formData.length
+                          : '__custom__'
                     }
                     onChange={(e) => handleSpecDropdownChange('length', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
@@ -1132,8 +1131,8 @@ export default function SareeModal({
                       customFields.blousePiece
                         ? '__custom__'
                         : BLOUSE_PIECE_OPTIONS.includes(formData.blousePiece)
-                        ? formData.blousePiece
-                        : '__custom__'
+                          ? formData.blousePiece
+                          : '__custom__'
                     }
                     onChange={(e) => handleSpecDropdownChange('blousePiece', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
@@ -1171,8 +1170,8 @@ export default function SareeModal({
                       customFields.craftTime
                         ? '__custom__'
                         : CRAFTING_DURATION_OPTIONS.includes(formData.craftTime)
-                        ? formData.craftTime
-                        : '__custom__'
+                          ? formData.craftTime
+                          : '__custom__'
                     }
                     onChange={(e) => handleSpecDropdownChange('craftTime', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"
@@ -1207,8 +1206,8 @@ export default function SareeModal({
                       customFields.washCare
                         ? '__custom__'
                         : WASH_CARE_OPTIONS.includes(formData.washCare)
-                        ? formData.washCare
-                        : '__custom__'
+                          ? formData.washCare
+                          : '__custom__'
                     }
                     onChange={(e) => handleSpecDropdownChange('washCare', e.target.value)}
                     className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none"

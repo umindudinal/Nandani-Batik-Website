@@ -68,7 +68,8 @@ export default function SareeList({
           item.fabricType === selectedFabricType ||
           item.categoryLabel === selectedFabricType ||
           (selectedFabricType === 'Normal Voil Sarees' && item.category === 'normal-voil') ||
-          (selectedFabricType === 'Super Voil Sarees' && item.category === 'super-voil');
+          (selectedFabricType === 'Super Voil Sarees' && item.category === 'super-voil') ||
+          (selectedFabricType === 'Handloom Sarees' && item.category === 'handloom');
         if (!matchesFabric) return false;
       }
 
@@ -174,18 +175,16 @@ export default function SareeList({
               <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
                 <button
                   onClick={() => setViewMode('table')}
-                  className={`p-1.5 rounded-md text-xs transition-colors ${
-                    viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                  }`}
+                  className={`p-1.5 rounded-md text-xs transition-colors ${viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+                    }`}
                   title="List / Table View"
                 >
                   <ListIcon size={14} />
                 </button>
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-md text-xs transition-colors ${
-                    viewMode === 'grid' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                  }`}
+                  className={`p-1.5 rounded-md text-xs transition-colors ${viewMode === 'grid' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+                    }`}
                   title="Grid View"
                 >
                   <Grid size={14} />
@@ -361,14 +360,12 @@ export default function SareeList({
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => onToggleField(saree.id, 'inStock', !saree.inStock)}
-                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
-                            saree.inStock ? 'bg-emerald-600' : 'bg-slate-300'
-                          }`}
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${saree.inStock ? 'bg-emerald-600' : 'bg-slate-300'
+                            }`}
                         >
                           <span
-                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                              saree.inStock ? 'translate-x-4.5' : 'translate-x-0.5'
-                            }`}
+                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${saree.inStock ? 'translate-x-4.5' : 'translate-x-0.5'
+                              }`}
                           />
                         </button>
                         <span className="text-[11px] font-medium text-slate-600">
@@ -379,18 +376,16 @@ export default function SareeList({
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => onToggleField(saree.id, 'isBestseller', !saree.isBestseller)}
-                          className={`p-1.5 rounded transition-colors ${
-                            saree.isBestseller ? 'text-brand-gold bg-amber-50' : 'text-slate-300'
-                          }`}
+                          className={`p-1.5 rounded transition-colors ${saree.isBestseller ? 'text-brand-gold bg-amber-50' : 'text-slate-300'
+                            }`}
                           title="Toggle Bestseller"
                         >
                           <Star size={14} className={saree.isBestseller ? 'fill-current' : ''} />
                         </button>
                         <button
                           onClick={() => onToggleField(saree.id, 'isNew', !saree.isNew)}
-                          className={`p-1.5 rounded transition-colors ${
-                            saree.isNew ? 'text-blue-600 bg-blue-50' : 'text-slate-300'
-                          }`}
+                          className={`p-1.5 rounded transition-colors ${saree.isNew ? 'text-blue-600 bg-blue-50' : 'text-slate-300'
+                            }`}
                           title="Toggle New"
                         >
                           <Sparkles size={14} />
@@ -418,172 +413,168 @@ export default function SareeList({
               {/* Desktop Table View */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs min-w-200">
-                <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 uppercase font-mono text-[10px] tracking-wider">
-                  <tr>
-                    <th className="px-4 py-3">Saree Item</th>
-                    <th className="px-4 py-3">Fabric Type</th>
-                    <th className="px-4 py-3">Design & Colour</th>
-                    <th className="px-4 py-3">Price (LKR)</th>
-                    <th className="px-4 py-3">Main Colour</th>
-                    <th className="px-4 py-3 text-center">In Stock</th>
-                    <th className="px-4 py-3 text-center">Featured</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {filteredSarees.map((saree) => (
-                    <tr key={saree.id} className="hover:bg-slate-50/70 transition-colors group">
-                      {/* Thumbnail & Title */}
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={saree.image && saree.image.trim() ? saree.image.trim() : '/sarees/saree 1.1.png'}
-                            alt={saree.name}
-                            className="w-10 h-10 rounded-md object-cover border border-slate-200 shrink-0 bg-slate-50"
-                            onError={(e) => {
-                              e.target.src = '/sarees/saree 1.1.png';
-                            }}
-                          />
-                          <div className="min-w-0 max-w-xs">
-                            <div className="font-medium text-slate-900 truncate">
-                              {saree.name}
-                            </div>
-                            <div className="flex items-center gap-2 mt-0.5">
-                              {saree.sinhalaName && (
-                                <span className="text-[11px] text-slate-500 truncate">
-                                  {saree.sinhalaName}
+                  <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 uppercase font-mono text-[10px] tracking-wider">
+                    <tr>
+                      <th className="px-4 py-3">Saree Item</th>
+                      <th className="px-4 py-3">Fabric Type</th>
+                      <th className="px-4 py-3">Design & Colour</th>
+                      <th className="px-4 py-3">Price (LKR)</th>
+                      <th className="px-4 py-3">Main Colour</th>
+                      <th className="px-4 py-3 text-center">In Stock</th>
+                      <th className="px-4 py-3 text-center">Featured</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {filteredSarees.map((saree) => (
+                      <tr key={saree.id} className="hover:bg-slate-50/70 transition-colors group">
+                        {/* Thumbnail & Title */}
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={saree.image && saree.image.trim() ? saree.image.trim() : '/sarees/saree 1.1.png'}
+                              alt={saree.name}
+                              className="w-10 h-10 rounded-md object-cover border border-slate-200 shrink-0 bg-slate-50"
+                              onError={(e) => {
+                                e.target.src = '/sarees/saree 1.1.png';
+                              }}
+                            />
+                            <div className="min-w-0 max-w-xs">
+                              <div className="font-medium text-slate-900 truncate">
+                                {saree.name}
+                              </div>
+                              <div className="flex items-center gap-2 mt-0.5">
+                                {saree.sinhalaName && (
+                                  <span className="text-[11px] text-slate-500 truncate">
+                                    {saree.sinhalaName}
+                                  </span>
+                                )}
+                                <span className="font-mono text-[10px] text-slate-400">
+                                  #{saree.id}
                                 </span>
-                              )}
-                              <span className="font-mono text-[10px] text-slate-400">
-                                #{saree.id}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Fabric Type */}
+                        <td className="px-4 py-3">
+                          <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700">
+                            {saree.fabricType || saree.categoryLabel || saree.category}
+                          </span>
+                        </td>
+
+                        {/* Design & Colour Combination */}
+                        <td className="px-4 py-3">
+                          <div className="space-y-1">
+                            {saree.designType && (
+                              <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-amber-50 text-amber-900 font-medium mr-1">
+                                {saree.designType}
+                              </span>
+                            )}
+                            {saree.colourType && (
+                              <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-sky-50 text-sky-800 font-medium">
+                                {saree.colourType}
+                              </span>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* Price */}
+                        <td className="px-4 py-3">
+                          <div className="font-mono font-medium text-slate-900">
+                            Rs. {Number(saree.price).toLocaleString()}
+                          </div>
+                          {saree.originalPrice && saree.originalPrice > saree.price && (
+                            <div className="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
+                              <span className="text-slate-400 line-through">
+                                Rs. {Number(saree.originalPrice).toLocaleString()}
+                              </span>
+                              <span className="text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded font-medium">
+                                -{saree.discountPercent || Math.round(((saree.originalPrice - saree.price) / saree.originalPrice) * 100)}%
                               </span>
                             </div>
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Fabric Type */}
-                      <td className="px-4 py-3">
-                        <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700">
-                          {saree.fabricType || saree.categoryLabel || saree.category}
-                        </span>
-                      </td>
-
-                      {/* Design & Colour Combination */}
-                      <td className="px-4 py-3">
-                        <div className="space-y-1">
-                          {saree.designType && (
-                            <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-amber-50 text-amber-900 font-medium mr-1">
-                              {saree.designType}
-                            </span>
                           )}
-                          {saree.colourType && (
-                            <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-sky-50 text-sky-800 font-medium">
-                              {saree.colourType}
-                            </span>
-                          )}
-                        </div>
-                      </td>
+                        </td>
 
-                      {/* Price */}
-                      <td className="px-4 py-3">
-                        <div className="font-mono font-medium text-slate-900">
-                          Rs. {Number(saree.price).toLocaleString()}
-                        </div>
-                        {saree.originalPrice && saree.originalPrice > saree.price && (
-                          <div className="flex items-center gap-1.5 text-[10px] font-mono mt-0.5">
-                            <span className="text-slate-400 line-through">
-                              Rs. {Number(saree.originalPrice).toLocaleString()}
-                            </span>
-                            <span className="text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded font-medium">
-                              -{saree.discountPercent || Math.round(((saree.originalPrice - saree.price) / saree.originalPrice) * 100)}%
+                        {/* Main Colour */}
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
+                              style={{ backgroundColor: saree.colorHex || '#0b1a30' }}
+                            />
+                            <span className="text-slate-700 text-[11px] font-medium">
+                              {saree.mainColour || saree.primaryColor || 'Batik'}
                             </span>
                           </div>
-                        )}
-                      </td>
+                        </td>
 
-                      {/* Main Colour */}
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
-                            style={{ backgroundColor: saree.colorHex || '#0b1a30' }}
-                          />
-                          <span className="text-slate-700 text-[11px] font-medium">
-                            {saree.mainColour || saree.primaryColor || 'Batik'}
-                          </span>
-                        </div>
-                      </td>
-
-                      {/* In Stock Toggle */}
-                      <td className="px-4 py-3 text-center">
-                        <button
-                          onClick={() => onToggleField(saree.id, 'inStock', !saree.inStock)}
-                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
-                            saree.inStock ? 'bg-emerald-600' : 'bg-slate-300'
-                          }`}
-                          title={saree.inStock ? 'In Stock (Click to set Sold Out)' : 'Sold Out (Click to set In Stock)'}
-                        >
-                          <span
-                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                              saree.inStock ? 'translate-x-4.5' : 'translate-x-0.5'
-                            }`}
-                          />
-                        </button>
-                      </td>
-
-                      {/* Featured (Bestseller & New) */}
-                      <td className="px-4 py-3 text-center">
-                        <div className="inline-flex items-center gap-1">
+                        {/* In Stock Toggle */}
+                        <td className="px-4 py-3 text-center">
                           <button
-                            onClick={() => onToggleField(saree.id, 'isBestseller', !saree.isBestseller)}
-                            className={`p-1 rounded transition-colors ${
-                              saree.isBestseller
+                            onClick={() => onToggleField(saree.id, 'inStock', !saree.inStock)}
+                            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${saree.inStock ? 'bg-emerald-600' : 'bg-slate-300'
+                              }`}
+                            title={saree.inStock ? 'In Stock (Click to set Sold Out)' : 'Sold Out (Click to set In Stock)'}
+                          >
+                            <span
+                              className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${saree.inStock ? 'translate-x-4.5' : 'translate-x-0.5'
+                                }`}
+                            />
+                          </button>
+                        </td>
+
+                        {/* Featured (Bestseller & New) */}
+                        <td className="px-4 py-3 text-center">
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              onClick={() => onToggleField(saree.id, 'isBestseller', !saree.isBestseller)}
+                              className={`p-1 rounded transition-colors ${saree.isBestseller
                                 ? 'text-brand-gold hover:text-amber-600 bg-amber-50'
                                 : 'text-slate-300 hover:text-slate-500'
-                            }`}
-                            title="Toggle Bestseller Badge"
-                          >
-                            <Star size={14} className={saree.isBestseller ? 'fill-current' : ''} />
-                          </button>
-                          <button
-                            onClick={() => onToggleField(saree.id, 'isNew', !saree.isNew)}
-                            className={`p-1 rounded transition-colors ${
-                              saree.isNew
+                                }`}
+                              title="Toggle Bestseller Badge"
+                            >
+                              <Star size={14} className={saree.isBestseller ? 'fill-current' : ''} />
+                            </button>
+                            <button
+                              onClick={() => onToggleField(saree.id, 'isNew', !saree.isNew)}
+                              className={`p-1 rounded transition-colors ${saree.isNew
                                 ? 'text-blue-600 hover:text-blue-700 bg-blue-50'
                                 : 'text-slate-300 hover:text-slate-500'
-                            }`}
-                            title="Toggle New Arrival Badge"
-                          >
-                            <Sparkles size={14} />
-                          </button>
-                        </div>
-                      </td>
+                                }`}
+                              title="Toggle New Arrival Badge"
+                            >
+                              <Sparkles size={14} />
+                            </button>
+                          </div>
+                        </td>
 
-                      {/* Actions */}
-                      <td className="px-4 py-3 text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <button
-                            onClick={() => onOpenEditModal(saree)}
-                            className="p-1.5 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-                            title="Edit Saree Details"
-                          >
-                            <Edit2 size={14} />
-                          </button>
-                          <button
-                            onClick={() => setDeleteConfirmId(saree.id)}
-                            className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                            title="Delete Saree"
-                          >
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                        {/* Actions */}
+                        <td className="px-4 py-3 text-right">
+                          <div className="flex items-center justify-end gap-1">
+                            <button
+                              onClick={() => onOpenEditModal(saree)}
+                              className="p-1.5 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                              title="Edit Saree Details"
+                            >
+                              <Edit2 size={14} />
+                            </button>
+                            <button
+                              onClick={() => setDeleteConfirmId(saree.id)}
+                              className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              title="Delete Saree"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </>
           )}
         </div>
@@ -626,11 +617,10 @@ export default function SareeList({
 
                   <div className="absolute bottom-2 left-2">
                     <span
-                      className={`text-[10px] font-medium px-2 py-0.5 rounded ${
-                        saree.inStock
-                          ? 'bg-emerald-600/90 text-white'
-                          : 'bg-rose-600/90 text-white'
-                      }`}
+                      className={`text-[10px] font-medium px-2 py-0.5 rounded ${saree.inStock
+                        ? 'bg-emerald-600/90 text-white'
+                        : 'bg-rose-600/90 text-white'
+                        }`}
                     >
                       {saree.inStock ? 'In Stock' : 'Sold Out'}
                     </span>
@@ -685,11 +675,10 @@ export default function SareeList({
               <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <button
                   onClick={() => onToggleField(saree.id, 'inStock', !saree.inStock)}
-                  className={`text-[11px] font-medium px-2 py-0.5 rounded transition-colors ${
-                    saree.inStock
-                      ? 'text-emerald-700 hover:bg-emerald-100/60'
-                      : 'text-slate-500 hover:bg-slate-200/60'
-                  }`}
+                  className={`text-[11px] font-medium px-2 py-0.5 rounded transition-colors ${saree.inStock
+                    ? 'text-emerald-700 hover:bg-emerald-100/60'
+                    : 'text-slate-500 hover:bg-slate-200/60'
+                    }`}
                 >
                   {saree.inStock ? 'Mark Sold Out' : 'Mark In Stock'}
                 </button>

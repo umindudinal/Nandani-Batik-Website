@@ -1,7 +1,8 @@
-// 2 Primary Voile Fabric Types
+// Primary Saree Types (Normal Voil, Super Voil & Handloom)
 export const FABRIC_TYPES = [
   'Normal Voil Sarees',
   'Super Voil Sarees',
+  'Handloom Sarees',
 ];
 
 // 7 Saree Design Types

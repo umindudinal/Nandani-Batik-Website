@@ -15,17 +15,21 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import {
-  categories,
-  FABRIC_TYPES,
+  batikCategories,
   DESIGN_TYPES,
   COLOUR_TYPES,
   MAIN_COLOURS,
+  isHandloomSaree,
 } from '../data/categories';
 import SareeCard from '../components/sarees/SareeCard';
 
 export default function ShopPage({ selectedCategory, setSelectedCategory }) {
   const { sarees, isSareesLoading } = useCart();
-  const categoryList = categories;
+  const categoryList = batikCategories;
+  const batikSarees = useMemo(
+    () => (sarees || []).filter((s) => s && !isHandloomSaree(s)),
+    [sarees]
+  );
 
   const [activeCategory, setActiveCategory] = useState(selectedCategory || 'all');
   const [selectedFabricType, setSelectedFabricType] = useState('all');
@@ -64,7 +68,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
   };
 
   const filteredSarees = useMemo(() => {
-    return (sarees || [])
+    return batikSarees
       .filter((saree) => {
         if (!saree) return false;
 
@@ -144,7 +148,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
         return 0; // 'featured' retains original order
       });
   }, [
-    sarees,
+    batikSarees,
     activeCategory,
     selectedFabricType,
     selectedDesignType,
@@ -188,7 +192,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
               Authentic Handcrafted Drape Collection
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-stone-900 font-medium tracking-tight">
-              Saree Atelier
+              Batik Sarees
             </h1>
             <p className="text-stone-600 text-xs sm:text-sm mt-3 leading-relaxed font-light">
               A curated collection of authentic Sri Lankan handcrafted traditional and contemporary batik sarees by Nandani Batik. Filter effortlessly by fabric weave, artisan motif, and colour palette.
@@ -375,8 +379,8 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
                 {categoryList.map((c) => {
                   const count =
                     c.id === 'all'
-                      ? sarees.length
-                      : sarees.filter(
+                      ? batikSarees.length
+                      : batikSarees.filter(
                           (s) =>
                             s.category === c.id ||
                             s.fabricType === c.name ||

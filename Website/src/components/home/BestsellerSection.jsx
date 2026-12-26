@@ -17,13 +17,13 @@ export default function BestsellerSection({ setActivePage, setSelectedCategory }
     activeTab === 'all'
       ? sarees.slice(0, 8)
       : sarees
-          .filter(
-            (s) =>
-              s.category === activeTab ||
-              (activeTab === 'normal-voil' && s.fabricType === 'Normal Voil Sarees') ||
-              (activeTab === 'super-voil' && s.fabricType === 'Super Voil Sarees')
-          )
-          .slice(0, 8);
+        .filter(
+          (s) =>
+            s.category === activeTab ||
+            (activeTab === 'normal-voil' && s.fabricType === 'Normal Voil Sarees') ||
+            (activeTab === 'super-voil' && s.fabricType === 'Super Voil Sarees')
+        )
+        .slice(0, 8);
 
   const handleViewAll = () => {
     if (navigateTo) {
@@ -60,11 +60,10 @@ export default function BestsellerSection({ setActivePage, setSelectedCategory }
                 <button
                   key={cat.id}
                   onClick={() => setActiveTab(cat.id)}
-                  className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#0b1a30] text-white shadow-2xs'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
-                  }`}
+                  className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all cursor-pointer ${isSelected
+                    ? 'bg-[#0b1a30] text-white shadow-2xs'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+                    }`}
                 >
                   {cat.label}
                 </button>

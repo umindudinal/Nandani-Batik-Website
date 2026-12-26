@@ -84,10 +84,10 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
           </div>
 
           {/* Desktop Navigation Links - Single row, no line wraps */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 flex-nowrap whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 flex-nowrap whitespace-nowrap">
             <button
               onClick={() => handleNavClick('home')}
-              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'home'
+              className={`px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'home'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -95,20 +95,30 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               Home
             </button>
 
-            {/* Saree Collection Link */}
+            {/* Batik Sarees Link */}
             <button
               onClick={() => handleNavClick('shop', 'all')}
-              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'shop'
+              className={`px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'shop'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
             >
-              Saree Collection
+              Batik Sarees
+            </button>
+
+            <button
+              onClick={() => handleNavClick('handloom', 'handloom')}
+              className={`px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'handloom'
+                ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
+                : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
+                }`}
+            >
+              Handloom Sarees
             </button>
 
             <button
               onClick={() => handleNavClick('about')}
-              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'about'
+              className={`px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'about'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -118,7 +128,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
 
             <button
               onClick={() => handleNavClick('contact')}
-              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'contact'
+              className={`px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'contact'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -128,7 +138,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
 
             <button
               onClick={() => handleNavClick('track-order')}
-              className={`px-3 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'track-order'
+              className={`px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${activePage === 'track-order'
                 ? 'text-[#0b1a30] bg-[#0b1a30]/8 font-bold'
                 : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100/80'
                 }`}
@@ -234,7 +244,16 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                 : 'text-slate-800 hover:bg-slate-50'
                 }`}
             >
-              Saree Collection
+              Batik Sarees
+            </button>
+            <button
+              onClick={() => handleNavClick('handloom', 'handloom')}
+              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'handloom'
+                ? 'bg-[#0b1a30] text-white'
+                : 'text-slate-800 hover:bg-slate-50'
+                }`}
+            >
+              Handloom Sarees
             </button>
             <button
               onClick={() => handleNavClick('about')}

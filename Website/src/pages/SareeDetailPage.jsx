@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { isHandloomSaree } from '../data/categories';
 import SareeCard from '../components/sarees/SareeCard';
 import { buildSareeWhatsAppMessage } from '../utils/whatsappMessages';
 
@@ -82,8 +83,10 @@ export default function SareeDetailPage() {
     '/sarees/saree 1.1.png';
 
   const fabricSource = saree.fabricType || saree.categoryLabel || saree.category || '';
-  const displayFabric =
-    fabricSource.toLowerCase().includes('super')
+  const isHandloom = isHandloomSaree(saree);
+  const displayFabric = isHandloom
+    ? saree.fabric || 'Pure Handloom Cotton'
+    : fabricSource.toLowerCase().includes('super')
       ? 'Super Voile Cotton'
       : fabricSource.toLowerCase().includes('normal')
         ? 'Normal Voile Cotton'
@@ -104,13 +107,12 @@ export default function SareeDetailPage() {
     setOpenAccordion(openAccordion === name ? null : name);
   };
 
-  // Related sarees (prioritize same category, then fill up to 4 from remaining collection)
-  const sameCategorySarees = sarees.filter(
-    (s) => s.id !== saree.id && s.category === saree.category
+  // Related sarees (keep Handloom recommendations within Handloom, and Batik within Batik)
+  const sameCollection = sarees.filter(
+    (s) => s.id !== saree.id && isHandloomSaree(s) === isHandloom
   );
-  const otherCategorySarees = sarees.filter(
-    (s) => s.id !== saree.id && s.category !== saree.category
-  );
+  const sameCategorySarees = sameCollection.filter((s) => s.category === saree.category);
+  const otherCategorySarees = sameCollection.filter((s) => s.category !== saree.category);
   const relatedSarees = [...sameCategorySarees, ...otherCategorySarees].slice(0, 4);
 
   const normalizedTags = Array.isArray(saree.tags)
@@ -134,24 +136,28 @@ export default function SareeDetailPage() {
             <span className="text-stone-300">/</span>
             <button
               onClick={() => {
-                if (setSelectedCategory) setSelectedCategory('all');
-                setActivePage('shop');
+                if (setSelectedCategory) setSelectedCategory(isHandloom ? 'handloom' : 'all');
+                setActivePage(isHandloom ? 'handloom' : 'shop');
               }}
               className="hover:text-stone-900 transition-colors"
             >
-              Collection
+              {isHandloom ? 'Handloom Sarees' : 'Batik Sarees'}
             </button>
             <span className="text-stone-300">/</span>
-            <button
-              onClick={() => {
-                if (setSelectedCategory) setSelectedCategory(saree.category);
-                setActivePage('shop');
-              }}
-              className="hover:text-stone-900 transition-colors"
-            >
-              {saree.categoryLabel || saree.category}
-            </button>
-            <span className="text-stone-300">/</span>
+            {!isHandloom && (
+              <>
+                <button
+                  onClick={() => {
+                    if (setSelectedCategory) setSelectedCategory(saree.category);
+                    setActivePage('shop');
+                  }}
+                  className="hover:text-stone-900 transition-colors"
+                >
+                  {saree.categoryLabel || saree.category}
+                </button>
+                <span className="text-stone-300">/</span>
+              </>
+            )}
             <span className="text-stone-900 font-semibold normal-case truncate max-w-55">
               {saree.name}
             </span>
@@ -159,13 +165,13 @@ export default function SareeDetailPage() {
 
           <button
             onClick={() => {
-              setActivePage('shop');
+              setActivePage(isHandloom ? 'handloom' : 'shop');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 transition-colors tracking-normal normal-case font-medium"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Collection</span>
+            <span>Back to {isHandloom ? 'Handloom Sarees' : 'Batik Sarees'}</span>
           </button>
         </div>
 
@@ -480,7 +486,9 @@ export default function SareeDetailPage() {
                       <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
                         <span className="font-medium text-stone-700">Craft Type</span>
                         <span className="col-span-2 text-stone-600">
-                          Handcrafted wax-resist Sri Lankan batik
+                          {isHandloom
+                            ? 'Handwoven on traditional Sri Lankan wooden looms'
+                            : 'Handcrafted wax-resist Sri Lankan batik'}
                         </span>
                       </div>
                       {saree.craftTime && (
@@ -498,7 +506,9 @@ export default function SareeDetailPage() {
                     </div>
 
                     <p className="text-stone-400 text-[11px]">
-                      * As each saree is individually waxed and dyed by hand, slight organic variations in wax crackle lines and shade tones are natural hallmarks of genuine batik artistry.
+                      {isHandloom
+                        ? '* Subtle weave irregularities are natural hallmarks of authentic Sri Lankan handloom textiles crafted on manual looms.'
+                        : '* As each saree is individually waxed and dyed by hand, slight organic variations in wax crackle lines and shade tones are natural hallmarks of genuine batik artistry.'}
                     </p>
                   </div>
                 )}

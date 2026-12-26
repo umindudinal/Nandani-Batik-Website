@@ -170,6 +170,14 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
               </li>
               <li>
                 <button
+                  onClick={() => handlePageClick('handloom', 'handloom')}
+                  className="hover:text-amber-200 transition-colors"
+                >
+                  Handloom Sarees
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => handlePageClick('shop', 'all')}
                   className="hover:text-amber-200 transition-colors"
                 >
