@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Heart,
-  ShoppingBag,
+  ShoppingCart,
   MessageCircle,
   Truck,
   ShieldCheck,
@@ -422,7 +422,7 @@ export default function SareeDetailPage() {
                   </button>
                 </div>
                 <span className="text-[11px] text-stone-400">
-                  Max {maxItemQuantity} per saree{inCartQty > 0 ? ` (${inCartQty} in bag)` : ''}
+                  Max {maxItemQuantity} per saree{inCartQty > 0 ? ` (${inCartQty} in cart)` : ''}
                 </span>
               </div>
 
@@ -437,8 +437,8 @@ export default function SareeDetailPage() {
                       : 'bg-stone-200 text-stone-500 cursor-not-allowed'
                   }`}
                 >
-                  <ShoppingBag className={`w-4 h-4 ${saree.inStock ? 'text-amber-300' : 'text-stone-400'}`} />
-                  <span>{saree.inStock ? 'Add to Shopping Bag' : 'Currently Sold Out'}</span>
+                  <ShoppingCart className={`w-4 h-4 ${saree.inStock ? 'text-amber-300' : 'text-stone-400'}`} />
+                  <span>{saree.inStock ? 'Add to Shopping Cart' : 'Currently Sold Out'}</span>
                 </button>
 
                 <a
@@ -701,8 +701,8 @@ export default function SareeDetailPage() {
                 : 'bg-stone-200 text-stone-500 cursor-not-allowed'
             }`}
           >
-            <ShoppingBag className={`w-4 h-4 shrink-0 ${saree.inStock ? 'text-amber-300' : 'text-stone-400'}`} />
-            <span className="truncate">{saree.inStock ? 'Add to Bag' : 'Sold Out'}</span>
+            <ShoppingCart className={`w-4 h-4 shrink-0 ${saree.inStock ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span className="truncate">{saree.inStock ? 'Add to Cart' : 'Sold Out'}</span>
           </button>
         </div>
       </div>

@@ -6,7 +6,7 @@ import {
   Search,
   Check,
   ChevronDown,
-  ShoppingBag,
+  ShoppingCart,
   Loader2,
   Sparkles,
   ArrowRight,
@@ -597,7 +597,7 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
             ) : filteredSarees.length === 0 ? (
               <div className="bg-white border border-stone-200/90 rounded-2xl p-10 sm:p-12 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto">
-                  <ShoppingBag className="w-6 h-6 stroke-[1.5]" />
+                  <ShoppingCart className="w-6 h-6 stroke-[1.5]" />
                 </div>
                 <div className="space-y-1">
                   <h3 className="font-serif text-xl text-stone-900 font-normal">

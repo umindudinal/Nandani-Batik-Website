@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, ShoppingBag, ArrowRight } from 'lucide-react';
+import { Heart, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import SoldOutOverlay from '../common/SoldOutOverlay';
 
@@ -99,10 +99,10 @@ export default function SareeCard({ saree }) {
               addToCart(saree, 1);
             }}
             className="sm:hidden absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#0b1a30]/92 active:scale-95 text-white flex items-center justify-center shadow-md z-20"
-            title="Add to Bag"
-            aria-label={`Add ${saree.name} to Bag`}
+            title="Add to Cart"
+            aria-label={`Add ${saree.name} to Cart`}
           >
-            <ShoppingBag className="w-4 h-4 text-amber-300" />
+            <ShoppingCart className="w-4 h-4 text-amber-300" />
           </button>
         )}
 
@@ -116,8 +116,8 @@ export default function SareeCard({ saree }) {
               }}
               className="w-full bg-[#0b1a30]/95 hover:bg-[#0b1a30] text-white py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-all"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
-              <span>Add to Bag</span>
+              <ShoppingCart className="w-3.5 h-3.5 text-amber-300" />
+              <span>Add to Cart</span>
             </button>
           </div>
         )}

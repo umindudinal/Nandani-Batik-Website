@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   X,
   Heart,
-  ShoppingBag,
+  ShoppingCart,
   MessageCircle,
   Truck,
   ShieldCheck,
@@ -239,8 +239,8 @@ export default function SareeDetailModal() {
                 }}
                 className="w-full bg-[#0b1a30] hover:bg-brand-blue-800 text-white py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
               >
-                <ShoppingBag className="w-4 h-4 text-amber-300" />
-                <span>Add to Bag</span>
+                <ShoppingCart className="w-4 h-4 text-amber-300" />
+                <span>Add to Cart</span>
               </button>
 
               <a

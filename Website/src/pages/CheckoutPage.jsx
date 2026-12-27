@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  ShoppingBag,
+  ShoppingCart,
   ArrowLeft,
   Truck,
   ShieldCheck,
@@ -522,15 +522,15 @@ export default function CheckoutPage() {
     );
   }
 
-  // EMPTY BAG STATE
+  // EMPTY CART STATE
   if (cart.length === 0) {
     return (
       <div className="bg-brand-cream min-h-[70vh] flex flex-col items-center justify-center p-8 text-center text-stone-900 antialiased">
         <div className="w-14 h-14 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mb-4">
-          <ShoppingBag className="w-6 h-6 stroke-[1.5]" />
+          <ShoppingCart className="w-6 h-6 stroke-[1.5]" />
         </div>
         <h2 className="font-serif text-2xl text-stone-900 font-normal">
-          Your Shopping Bag is Empty
+          Your Shopping Cart is Empty
         </h2>
         <p className="text-xs text-stone-500 mt-2 max-w-sm font-light leading-relaxed">
           Please explore our atelier catalog to select your favorite handcrafted batik saree before proceeding to checkout.
@@ -602,7 +602,7 @@ export default function CheckoutPage() {
             className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer bg-stone-50/70"
           >
             <div className="flex items-center gap-2 text-xs font-medium text-stone-800">
-              <ShoppingBag className="w-4 h-4 text-[#0b1a30]" />
+              <ShoppingCart className="w-4 h-4 text-[#0b1a30]" />
               <span>
                 {mobileSummaryOpen ? 'Hide' : 'Show'} Order Summary ({cart.length}{' '}
                 {cart.length === 1 ? 'piece' : 'pieces'})
@@ -1172,7 +1172,7 @@ export default function CheckoutPage() {
               {/* Pricing Breakdown */}
               <div className="border-t border-stone-200 pt-4 space-y-2 text-xs">
                 <div className="flex justify-between text-stone-600">
-                  <span>Bag Subtotal</span>
+                  <span>Cart Subtotal</span>
                   <span className="font-medium text-stone-900 font-serif">
                     Rs. {cartSubtotal.toLocaleString()}
                   </span>

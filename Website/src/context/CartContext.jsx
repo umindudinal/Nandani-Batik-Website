@@ -421,7 +421,7 @@ export const CartProvider = ({ children }) => {
     if (existing) {
       if (existing.quantity >= MAX_ITEM_QUANTITY) {
         showToast(
-          `Maximum ${MAX_ITEM_QUANTITY} units per saree can be added to your bag.`,
+          `Maximum ${MAX_ITEM_QUANTITY} units per saree can be added to your cart.`,
           'info'
         );
         return false;

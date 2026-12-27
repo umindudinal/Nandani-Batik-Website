@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import {
   X,
-  ShoppingBag,
+  ShoppingCart,
   Plus,
   Minus,
   ArrowRight,
@@ -50,7 +50,7 @@ export default function CartDrawer() {
   };
 
   const cartWhatsAppText = encodeURIComponent(
-    `Hello Nandani Batik! 🌸 I would like to place an order for the items in my shopping bag:\n\n` +
+    `Hello Nandani Batik! 🌸 I would like to place an order for the items in my shopping cart:\n\n` +
       cart
         .map(
           (item, idx) =>
@@ -78,7 +78,7 @@ export default function CartDrawer() {
           <div className="p-4 sm:p-6 border-b border-stone-200/80 flex items-center justify-between bg-white shrink-0">
             <div className="flex items-baseline gap-2">
               <h2 className="font-serif text-xl sm:text-2xl font-normal text-stone-900">
-                Shopping Bag
+                Shopping Cart
               </h2>
               <span className="text-xs text-stone-500 font-sans">
                 ({cart.length} {cart.length === 1 ? 'item' : 'items'})
@@ -88,21 +88,21 @@ export default function CartDrawer() {
             <button
               onClick={() => setIsCartOpen(false)}
               className="w-9 h-9 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors rounded-full hover:bg-stone-100"
-              aria-label="Close bag"
+              aria-label="Close cart"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Bag Items List */}
+          {/* Cart Items List */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-stone-200/70">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center p-6 text-stone-400">
                 <div className="w-14 h-14 rounded-full bg-stone-100 flex items-center justify-center text-stone-300 mb-4">
-                  <ShoppingBag className="w-7 h-7 stroke-1" />
+                  <ShoppingCart className="w-7 h-7 stroke-1" />
                 </div>
                 <h3 className="font-serif text-lg text-stone-700 mb-1">
-                  Your bag is empty
+                  Your cart is empty
                 </h3>
                 <p className="text-xs text-stone-500 max-w-xs mb-6 font-light">
                   Explore our handcrafted Normal Voil and Super Voil batik sarees to add timeless elegance to your collection.
@@ -208,7 +208,7 @@ export default function CartDrawer() {
             <div className="p-4 sm:p-6 pb-safe border-t border-stone-200/80 bg-white space-y-3.5 sm:space-y-4 shrink-0">
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-stone-500">
-                  <span>Bag Subtotal</span>
+                  <span>Cart Subtotal</span>
                   <span className="font-serif text-stone-800 text-sm">
                     Rs. {cartSubtotal.toLocaleString()}
                   </span>

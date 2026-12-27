@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   User,
-  ShoppingBag,
+  ShoppingCart,
   Package,
   Clock,
   CheckCircle2,
@@ -325,7 +325,7 @@ export default function CustomerProfilePage() {
                 onClick={() => (navigateTo ? navigateTo('shop') : setActivePage('shop'))}
                 className="inline-flex items-center gap-2 bg-[#1a1a1a] hover:bg-stone-800 text-white px-4 py-2.5 rounded-full text-xs font-medium transition-colors cursor-pointer"
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-stone-300" />
+                <ShoppingCart className="w-3.5 h-3.5 text-stone-300" />
                 <span>Shop Sarees</span>
               </button>
 
@@ -485,7 +485,7 @@ export default function CustomerProfilePage() {
                 ) : orders.length === 0 ? (
                   <div className="p-12 text-center bg-white border border-stone-200/80 space-y-4">
                     <div className="w-14 h-14 bg-stone-100 flex items-center justify-center mx-auto text-stone-400">
-                      <ShoppingBag className="w-6 h-6 stroke-[1.5]" />
+                      <ShoppingCart className="w-6 h-6 stroke-[1.5]" />
                     </div>
                     <div className="space-y-1">
                       <h3 className="font-serif text-lg text-stone-900">No Orders Placed Yet</h3>
