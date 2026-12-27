@@ -1,6 +1,7 @@
 import React from 'react';
 import { Heart, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import SoldOutOverlay from '../common/SoldOutOverlay';
 
 export default function SareeCard({ saree }) {
   const { addToCart, toggleWishlist, isInWishlist, openSareePage } = useCart();
@@ -29,6 +30,8 @@ export default function SareeCard({ saree }) {
           src={primaryImage}
           alt={saree.name}
           className={`w-full h-full object-cover object-center transition-all duration-700 ease-out ${
+            !saree.inStock ? 'grayscale-[25%]' : ''
+          } ${
             hoverImage
               ? 'group-hover:opacity-0 group-hover:scale-105'
               : 'group-hover:scale-105'
@@ -44,7 +47,9 @@ export default function SareeCard({ saree }) {
           <img
             src={hoverImage}
             alt={`${saree.name} Drape`}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
+            className={`absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out ${
+              !saree.inStock ? 'grayscale-[25%]' : ''
+            }`}
             loading="lazy"
             onError={(e) => {
               e.target.src = '/sarees/saree 1.2.png';
@@ -52,13 +57,11 @@ export default function SareeCard({ saree }) {
           />
         )}
 
+        {/* Corner-to-corner Diagonal Sold Out Ribbon */}
+        {!saree.inStock && <SoldOutOverlay size="card" />}
+
         {/* Minimal Badges */}
-        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
-          {!saree.inStock && (
-            <span className="bg-stone-900/90 text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full">
-              Sold Out
-            </span>
-          )}
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 z-20">
           {saree.inStock && saree.isNew && (
             <span className="bg-[#0b1a30] text-amber-200 text-[9px] font-semibold tracking-widest uppercase px-2.5 py-0.5 rounded-full">
               New
@@ -77,7 +80,7 @@ export default function SareeCard({ saree }) {
             e.stopPropagation();
             toggleWishlist(saree);
           }}
-          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 z-10 ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 z-20 ${
             inWishlist
               ? 'bg-rose-600 text-white'
               : 'bg-white/80 hover:bg-white text-stone-700 hover:text-rose-600 shadow-xs'

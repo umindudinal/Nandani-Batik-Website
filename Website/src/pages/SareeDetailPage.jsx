@@ -15,6 +15,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { isHandloomSaree } from '../data/categories';
 import SareeCard from '../components/sarees/SareeCard';
+import SoldOutOverlay from '../components/common/SoldOutOverlay';
 import { buildSareeWhatsAppMessage } from '../utils/whatsappMessages';
 
 export default function SareeDetailPage() {
@@ -211,20 +212,25 @@ export default function SareeDetailPage() {
                 src={currentImage}
                 alt={saree.name}
                 onClick={() => setIsZoomOpen(true)}
-                className="w-full h-full object-cover object-center transition-all duration-700 ease-out cursor-zoom-in"
+                className={`w-full h-full object-cover object-center transition-all duration-700 ease-out cursor-zoom-in ${
+                  !saree.inStock ? 'grayscale-[25%]' : ''
+                }`}
                 onError={(e) => {
                   e.target.src = '/sarees/saree 1.1.png';
                 }}
               />
 
+              {/* Diagonal Sold Out Banner */}
+              {!saree.inStock && <SoldOutOverlay size="detail" />}
+
               {/* Minimal Badges */}
-              <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-10">
-                {saree.isNew && (
+              <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-20">
+                {saree.inStock && saree.isNew && (
                   <span className="bg-[#0b1a30] text-amber-200 text-[10px] font-medium tracking-widest uppercase px-2.5 py-1 rounded-full">
                     New Arrival
                   </span>
                 )}
-                {saree.isBestseller && (
+                {saree.inStock && saree.isBestseller && (
                   <span className="bg-brand-gold text-white text-[10px] font-medium tracking-widest uppercase px-2.5 py-1 rounded-full">
                     Bestseller
                   </span>
@@ -237,7 +243,7 @@ export default function SareeDetailPage() {
               </div>
 
               {/* Floating Action Icons */}
-              <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+              <div className="absolute top-4 right-4 flex items-center gap-2 z-20">
                 <button
                   onClick={() => setIsZoomOpen(true)}
                   className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-700 hover:text-stone-900 flex items-center justify-center shadow-xs transition-all cursor-pointer"
@@ -406,10 +412,15 @@ export default function SareeDetailPage() {
               <div className="space-y-2.5">
                 <button
                   onClick={() => addToCart(saree, quantity)}
-                  className="w-full bg-[#0b1a30] hover:bg-[#152e54] text-white py-4 px-6 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer"
+                  disabled={!saree.inStock}
+                  className={`w-full py-4 px-6 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-200 ${
+                    saree.inStock
+                      ? 'bg-[#0b1a30] hover:bg-[#152e54] text-white cursor-pointer'
+                      : 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                  }`}
                 >
-                  <ShoppingBag className="w-4 h-4 text-amber-300" />
-                  <span>Add to Shopping Bag</span>
+                  <ShoppingBag className={`w-4 h-4 ${saree.inStock ? 'text-amber-300' : 'text-stone-400'}`} />
+                  <span>{saree.inStock ? 'Add to Shopping Bag' : 'Currently Sold Out'}</span>
                 </button>
 
                 <a
