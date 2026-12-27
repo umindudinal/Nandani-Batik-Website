@@ -313,18 +313,18 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="min-h-dvh lg:h-screen lg:max-h-screen lg:overflow-hidden bg-linear-to-br from-[#f8ece6] via-[#fbf7f4] to-[#f4e6de] flex items-center justify-center p-2.5 sm:p-4 lg:p-6 text-stone-900 antialiased selection:bg-[#0b1a30] selection:text-white">
-      {/* Outer Card Wrapper */}
-      <div className="w-full max-w-5xl lg:max-h-[96vh] bg-white rounded-2xl shadow-2xl shadow-stone-900/10 border border-stone-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+    <div className="min-h-dvh lg:h-screen lg:max-h-screen lg:overflow-hidden bg-white md:bg-linear-to-br md:from-[#f8ece6] md:via-[#fbf7f4] md:to-[#f4e6de] flex flex-col md:flex-row md:items-center md:justify-center p-0 md:p-4 lg:p-6 text-stone-900 antialiased selection:bg-[#0b1a30] selection:text-white">
+      {/* Outer Card Wrapper (Edge-to-edge full screen on mobile, centered card on desktop) */}
+      <div className="w-full flex-1 md:flex-initial min-h-dvh md:min-h-0 md:max-w-xl lg:max-w-5xl lg:max-h-[96vh] bg-white rounded-none md:rounded-2xl shadow-none md:shadow-2xl md:shadow-stone-900/10 border-0 md:border md:border-stone-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
         {/* LEFT COLUMN: Clean Form Area */}
-        <div className="p-4 sm:p-7 lg:p-7 flex flex-col justify-between overflow-y-auto lg:max-h-[96vh] space-y-3.5 scrollbar-thin">
+        <div className="px-5 pt-5 pb-safe sm:px-8 sm:py-7 lg:p-7 flex flex-col justify-between min-h-dvh md:min-h-0 overflow-y-auto lg:max-h-[96vh] gap-5 md:gap-3.5 scrollbar-thin">
           {/* Top atelier breadcrumb & back */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between shrink-0">
             <button
               onClick={handleBackToShop}
-              className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 py-1.5 text-xs sm:text-xs text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               <span>Back to Shop</span>
             </button>
 
@@ -334,7 +334,7 @@ export default function CustomerLoginPage() {
               className="flex items-center gap-2 group cursor-pointer text-left"
               title="Return to Home"
             >
-              <div className="w-6 h-6 rounded-full overflow-hidden border border-amber-500/40 group-hover:border-amber-600 transition-colors">
+              <div className="w-7 h-7 sm:w-6 sm:h-6 rounded-full overflow-hidden border border-amber-500/40 group-hover:border-amber-600 transition-colors">
                 <img
                   src="/nandani-logo.jpg"
                   alt="Nandani Logo"
@@ -347,12 +347,14 @@ export default function CustomerLoginPage() {
             </button>
           </div>
 
+          {/* Centered Form Content Body */}
+          <div className="my-auto space-y-4 md:space-y-3.5 py-2 md:py-0">
           {/* Form Header */}
-          <div className="text-center space-y-0.5">
-            <h1 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900 tracking-tight">
+          <div className="text-center space-y-1 md:space-y-0.5">
+            <h1 className="font-serif text-3xl sm:text-3xl font-normal text-stone-900 tracking-tight">
               {mode === 'login' ? 'Login' : 'Create Account'}
             </h1>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-xs md:text-[11px] text-stone-500">
               {mode === 'login'
                 ? 'Enter details to login'
                 : 'Enter details to register with Nandani Atelier'}
@@ -750,9 +752,10 @@ export default function CustomerLoginPage() {
               </button>
             </div>
         )}
+          </div>
 
           {/* Toggle between Login and Register */}
-          <div className="text-center pt-1.5 border-t border-stone-100 text-xs text-stone-600">
+          <div className="text-center pt-3 md:pt-1.5 pb-1 md:pb-0 border-t border-stone-100 text-xs text-stone-600 shrink-0">
             {mode === 'login' ? (
               <p>
                 Don't have an account?{' '}
