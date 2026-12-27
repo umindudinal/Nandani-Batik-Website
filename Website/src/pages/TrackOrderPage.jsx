@@ -134,7 +134,7 @@ export default function TrackOrderPage() {
     <div className="bg-brand-cream min-h-screen py-10 lg:py-16 text-stone-900 antialiased">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Breadcrumb */}
-        <div className="flex items-center justify-between pb-4 border-b border-stone-200/80 text-xs text-stone-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200/80 text-xs text-stone-500">
           <div className="flex items-center gap-2">
             <button
               onClick={() => handleGoTo('home')}
@@ -423,8 +423,8 @@ export default function TrackOrderPage() {
             </div>
 
             {/* Footer WhatsApp Help */}
-            <div className="px-5 sm:px-7 py-4 bg-stone-50 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-              <span className="text-stone-500 inline-flex items-center gap-1.5">
+            <div className="px-5 sm:px-7 py-4 bg-stone-50 border-t border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+              <span className="text-stone-500 inline-flex items-center justify-center sm:justify-start gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 Need an update on delivery timing?
               </span>
@@ -447,7 +447,7 @@ export default function TrackOrderPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Inquire on WhatsApp</span>

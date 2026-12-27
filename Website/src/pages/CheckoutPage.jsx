@@ -25,6 +25,7 @@ import {
   X,
   ExternalLink,
   Loader2,
+  ChevronDown,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { buildOrderWhatsAppMessage } from '../utils/whatsappMessages';
@@ -83,6 +84,7 @@ export default function CheckoutPage() {
   const [bankSlipName, setBankSlipName] = useState('');
   const [isUploadingSlip, setIsUploadingSlip] = useState(false);
   const [slipError, setSlipError] = useState('');
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   const effectiveShippingFee = formData.paymentMethod === 'bank' ? 0 : shippingFee;
   const effectiveGrandTotal = cartSubtotal + effectiveShippingFee;
@@ -373,18 +375,18 @@ export default function CheckoutPage() {
             </div>
 
             {/* Order Reference Box */}
-            <div className="p-4 bg-stone-50 border border-stone-200 rounded-xl flex items-center justify-between max-w-sm mx-auto">
-              <div className="text-left">
+            <div className="p-3.5 sm:p-4 bg-stone-50 border border-stone-200 rounded-xl flex flex-wrap items-center justify-between gap-2.5 max-w-sm mx-auto">
+              <div className="text-left min-w-0">
                 <span className="text-[10px] uppercase tracking-wider text-stone-400 block font-medium">
                   Atelier Order Reference
                 </span>
-                <span className="font-mono text-base font-bold text-stone-900">
+                <span className="font-mono text-sm sm:text-base font-bold text-stone-900 break-all">
                   {confirmedOrder.orderReference}
                 </span>
               </div>
               <button
                 onClick={handleCopy}
-                className="px-3 py-1.5 border border-stone-300 hover:border-stone-800 bg-white text-stone-700 hover:text-stone-900 rounded-full text-xs uppercase tracking-wider font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 border border-stone-300 hover:border-stone-800 bg-white text-stone-700 hover:text-stone-900 rounded-full text-xs uppercase tracking-wider font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
                 title="Copy reference code"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -398,35 +400,35 @@ export default function CheckoutPage() {
                 Delivery & Dispatch Details
               </span>
 
-              <div className="grid grid-cols-2 gap-3 text-stone-600 bg-stone-50/70 p-4 rounded-xl border border-stone-200/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-stone-600 bg-stone-50/70 p-4 rounded-xl border border-stone-200/80">
                 <div>
                   <span className="text-stone-400 block text-[10px] uppercase tracking-wider">Recipient</span>
-                  <strong className="text-stone-900 font-medium">{confirmedOrder.customerName}</strong>
+                  <strong className="text-stone-900 font-medium break-words">{confirmedOrder.customerName}</strong>
                 </div>
                 <div>
                   <span className="text-stone-400 block text-[10px] uppercase tracking-wider">Phone</span>
                   <strong className="text-stone-900 font-medium">{confirmedOrder.phone}</strong>
                 </div>
-                <div className="col-span-2 pt-1 border-t border-stone-200/60">
+                <div className="sm:col-span-2 pt-2 border-t border-stone-200/60">
                   <span className="text-stone-400 block text-[10px] uppercase tracking-wider">Delivery Address</span>
-                  <span className="text-stone-800">
+                  <span className="text-stone-800 break-words">
                     {confirmedOrder.address}, {confirmedOrder.city}, {confirmedOrder.district}
                   </span>
                 </div>
-                <div className="pt-1 border-t border-stone-200/60">
+                <div className="pt-2 border-t border-stone-200/60">
                   <span className="text-stone-400 block text-[10px] uppercase tracking-wider">Payment Method</span>
                   <span className="font-medium text-stone-900">
                     {paymentLabels[confirmedOrder.paymentMethod] || confirmedOrder.paymentMethod}
                   </span>
                 </div>
-                <div className="pt-1 border-t border-stone-200/60">
+                <div className="pt-2 border-t border-stone-200/60">
                   <span className="text-stone-400 block text-[10px] uppercase tracking-wider">Grand Total</span>
                   <strong className="text-stone-900 text-sm font-serif">
                     Rs. {confirmedOrder.grandTotal.toLocaleString()}
                   </strong>
                 </div>
                 {confirmedOrder.bankSlipUrl && (
-                  <div className="col-span-2 pt-2 border-t border-stone-200/60 flex items-center justify-between gap-2">
+                  <div className="sm:col-span-2 pt-2 border-t border-stone-200/60 flex items-center justify-between gap-2">
                     <span className="text-stone-500">Bank Transfer Slip Uploaded</span>
                     <a
                       href={confirmedOrder.bankSlipUrl}
@@ -548,7 +550,7 @@ export default function CheckoutPage() {
     <div className="bg-brand-cream min-h-screen py-10 lg:py-16 text-stone-900 antialiased selection:bg-[#0b1a30] selection:text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Breadcrumb */}
-        <div className="flex items-center justify-between pb-4 mb-8 border-b border-stone-200/80 text-xs text-stone-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 sm:mb-8 border-b border-stone-200/80 text-xs text-stone-500">
           <div className="flex items-center gap-2">
             <button
               onClick={() => (navigateTo ? navigateTo('home') : setActivePage('home'))}
@@ -577,7 +579,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Editorial Page Title */}
-        <div className="mb-10 text-center sm:text-left">
+        <div className="mb-6 sm:mb-10 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
             <span>Nandani Atelier Checkout</span>
@@ -590,6 +592,75 @@ export default function CheckoutPage() {
           <p className="font-serif italic text-xs sm:text-sm text-amber-900/80 mt-1">
             Enter your details for doorstep delivery of your Nandani Batik saree
           </p>
+        </div>
+
+        {/* Mobile Collapsible Order Summary Bar */}
+        <div className="lg:hidden mb-6 bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setMobileSummaryOpen((prev) => !prev)}
+            className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer bg-stone-50/70"
+          >
+            <div className="flex items-center gap-2 text-xs font-medium text-stone-800">
+              <ShoppingBag className="w-4 h-4 text-[#0b1a30]" />
+              <span>
+                {mobileSummaryOpen ? 'Hide' : 'Show'} Order Summary ({cart.length}{' '}
+                {cart.length === 1 ? 'piece' : 'pieces'})
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
+                  mobileSummaryOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </div>
+            <span className="font-serif text-base font-semibold text-stone-900 shrink-0">
+              Rs. {effectiveGrandTotal.toLocaleString()}
+            </span>
+          </button>
+
+          {mobileSummaryOpen && (
+            <div className="p-4 border-t border-stone-200/80 space-y-3 animate-fadeIn">
+              <div className="space-y-3 divide-y divide-stone-100 max-h-64 overflow-y-auto">
+                {cart.map((item) => (
+                  <div key={item.id} className="flex gap-3 items-center pt-2.5 first:pt-0">
+                    <div className="w-12 h-14 rounded-lg bg-stone-100 shrink-0 border border-stone-200 overflow-hidden">
+                      <img
+                        src={item.image && item.image.trim() ? item.image.trim() : '/sarees/saree 1.1.png'}
+                        alt={item.name}
+                        className="w-full h-full object-cover object-center"
+                        onError={(e) => {
+                          e.target.src = '/sarees/saree 1.1.png';
+                        }}
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-serif text-xs text-stone-900 truncate">{item.name}</p>
+                      <p className="text-[11px] text-stone-400">Qty: {item.quantity}</p>
+                    </div>
+                    <span className="font-serif text-xs font-medium text-stone-900 shrink-0">
+                      Rs. {(item.price * item.quantity).toLocaleString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-stone-200 pt-3 space-y-1.5 text-xs">
+                <div className="flex justify-between text-stone-600">
+                  <span>Subtotal</span>
+                  <span>Rs. {cartSubtotal.toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between text-stone-600">
+                  <span>Islandwide Shipping</span>
+                  <span>
+                    {effectiveShippingFee === 0 ? (
+                      <span className="font-semibold text-emerald-700">FREE</span>
+                    ) : (
+                      `Rs. ${effectiveShippingFee.toLocaleString()}`
+                    )}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Main 2-Column Checkout Layout */}
@@ -924,7 +995,7 @@ export default function CheckoutPage() {
                   </label>
 
                   {formData.paymentMethod === 'bank' && (
-                    <div className="mt-3.5 pl-6 space-y-3">
+                    <div className="mt-3.5 pl-0 sm:pl-6 space-y-3">
                       <div className="p-3 bg-white border border-stone-200 rounded-xl text-[11px] text-stone-700 space-y-1">
                         <p>
                           <strong>Bank:</strong> People&apos;s Bank
@@ -1042,7 +1113,7 @@ export default function CheckoutPage() {
             </button>
 
             {/* Reassurance Footer */}
-            <div className="text-center text-[11px] text-stone-400 flex items-center justify-center gap-4 pt-1">
+            <div className="text-center text-[11px] text-stone-400 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-1">
               <span className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-stone-600" />
                 {effectiveShippingFee === 0

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, Heart, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
@@ -14,6 +14,20 @@ export default function WishlistModal() {
     setActivePage,
   } = useCart();
 
+  useEffect(() => {
+    if (!isWishlistOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsWishlistOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isWishlistOpen, setIsWishlistOpen]);
+
   if (!isWishlistOpen) return null;
 
   return (
@@ -21,10 +35,10 @@ export default function WishlistModal() {
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={() => setIsWishlistOpen(false)} />
 
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-        <div className="w-screen max-w-md bg-brand-cream shadow-2xl flex flex-col text-stone-900 border-l border-stone-200/80">
+      <div className="absolute inset-y-0 right-0 w-full max-w-md flex">
+        <div className="w-full h-dvh bg-brand-cream shadow-2xl flex flex-col text-stone-900 border-l border-stone-200/80">
           {/* Editorial Header */}
-          <div className="p-4 sm:p-6 border-b border-stone-200/80 flex items-center justify-between bg-white">
+          <div className="p-4 sm:p-6 border-b border-stone-200/80 flex items-center justify-between bg-white shrink-0">
             <div className="flex items-baseline gap-2">
               <h2 className="font-serif text-xl sm:text-2xl font-normal text-stone-900">
                 Wishlist
@@ -36,7 +50,7 @@ export default function WishlistModal() {
 
             <button
               onClick={() => setIsWishlistOpen(false)}
-              className="p-1.5 text-stone-400 hover:text-stone-900 transition-colors rounded-full hover:bg-stone-100"
+              className="w-9 h-9 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors rounded-full hover:bg-stone-100"
               aria-label="Close wishlist"
             >
               <X className="w-5 h-5" />
@@ -44,12 +58,12 @@ export default function WishlistModal() {
           </div>
 
           {/* Understated Sub-header */}
-          <div className="py-2.5 px-6 bg-white/60 border-b border-stone-200/60 text-center text-[11px] text-stone-500 uppercase tracking-widest font-medium">
+          <div className="py-2.5 px-4 sm:px-6 bg-white/60 border-b border-stone-200/60 text-center text-[11px] text-stone-500 uppercase tracking-widest font-medium shrink-0">
             Your Curated Favorites & Saved Pieces
           </div>
 
           {/* Wishlist Items List */}
-          <div className="flex-1 overflow-y-auto p-5 sm:p-6 divide-y divide-stone-200/70">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-stone-200/70">
             {wishlist.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center p-6 text-stone-400">
                 <div className="w-14 h-14 rounded-full bg-stone-100 flex items-center justify-center text-stone-300 mb-4">
@@ -146,7 +160,7 @@ export default function WishlistModal() {
 
           {/* Footer Action */}
           {wishlist.length > 0 && (
-            <div className="p-5 sm:p-6 border-t border-stone-200/80 bg-white">
+            <div className="p-4 sm:p-6 pb-safe border-t border-stone-200/80 bg-white shrink-0">
               <button
                 onClick={() => {
                   wishlist.forEach((s) => addToCart(s, 1));

@@ -37,6 +37,7 @@ export default function SareeDetailPage() {
   const [copiedShare, setCopiedShare] = useState(false);
   const [openAccordion, setOpenAccordion] = useState('details');
   const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const [touchStartX, setTouchStartX] = useState(null);
 
   // Active saree
   const saree = selectedSaree || sarees[0];
@@ -123,11 +124,11 @@ export default function SareeDetailPage() {
       : [];
 
   return (
-    <div className="bg-brand-cream text-stone-900 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div className="bg-brand-cream text-stone-900 min-h-screen pb-24 lg:pb-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 lg:py-12">
         {/* Editorial Breadcrumb Navigation */}
-        <div className="flex items-center justify-between pb-6 mb-8 border-b border-stone-200/70 text-xs tracking-wider uppercase text-stone-500">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 pb-4 sm:pb-6 mb-5 sm:mb-8 border-b border-stone-200/70 text-[11px] sm:text-xs tracking-wider uppercase text-stone-500">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <button
               onClick={() => setActivePage('home')}
               className="hover:text-stone-900 transition-colors"
@@ -142,7 +143,7 @@ export default function SareeDetailPage() {
               }}
               className="hover:text-stone-900 transition-colors"
             >
-              {isHandloom ? 'Handloom Sarees' : 'Batik Sarees'}
+              {isHandloom ? 'Handloom' : 'Batik Sarees'}
             </button>
             <span className="text-stone-300">/</span>
             {!isHandloom && (
@@ -152,14 +153,14 @@ export default function SareeDetailPage() {
                     if (setSelectedCategory) setSelectedCategory(saree.category);
                     setActivePage('shop');
                   }}
-                  className="hover:text-stone-900 transition-colors"
+                  className="hover:text-stone-900 transition-colors hidden sm:inline"
                 >
                   {saree.categoryLabel || saree.category}
                 </button>
-                <span className="text-stone-300">/</span>
+                <span className="text-stone-300 hidden sm:inline">/</span>
               </>
             )}
-            <span className="text-stone-900 font-semibold normal-case truncate max-w-55">
+            <span className="text-stone-900 font-semibold normal-case truncate max-w-48 sm:max-w-55">
               {saree.name}
             </span>
           </div>
@@ -169,7 +170,7 @@ export default function SareeDetailPage() {
               setActivePage(isHandloom ? 'handloom' : 'shop');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 transition-colors tracking-normal normal-case font-medium"
+            className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-stone-900 transition-colors tracking-normal normal-case font-medium self-start sm:self-auto"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to {isHandloom ? 'Handloom Sarees' : 'Batik Sarees'}</span>
@@ -177,7 +178,7 @@ export default function SareeDetailPage() {
         </div>
 
         {/* Main Product Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-16 items-start">
           {/* Left Column: Photography Gallery */}
           <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4 lg:sticky lg:top-24">
             {/* Thumbnail Strip */}
@@ -207,7 +208,24 @@ export default function SareeDetailPage() {
             )}
 
             {/* Main Showcase Image */}
-            <div className="relative aspect-3/4 w-full rounded-2xl overflow-hidden bg-[#f4f2ee] shadow-xs border border-stone-200/70 group">
+            <div
+              onTouchStart={(e) => {
+                if (galleryImages.length > 1) setTouchStartX(e.touches[0].clientX);
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX === null || galleryImages.length <= 1) return;
+                const deltaX = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(deltaX) > 40) {
+                  setActiveImageIndex((prev) =>
+                    deltaX > 0
+                      ? (prev + 1) % galleryImages.length
+                      : (prev - 1 + galleryImages.length) % galleryImages.length
+                  );
+                }
+                setTouchStartX(null);
+              }}
+              className="relative aspect-3/4 w-full rounded-2xl overflow-hidden bg-[#f4f2ee] shadow-xs border border-stone-200/70 group"
+            >
               <img
                 src={currentImage}
                 alt={saree.name}
@@ -591,7 +609,7 @@ export default function SareeDetailPage() {
             </div>
 
             {/* Reassurance Bar */}
-            <div className="pt-2 flex items-center justify-between text-[11px] text-stone-500">
+            <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-2 text-[11px] text-stone-500">
               <span className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-stone-700" />
                 Islandwide COD
@@ -642,13 +660,51 @@ export default function SareeDetailPage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
               {relatedSarees.map((relSaree) => (
                 <SareeCard key={relSaree.id} saree={relSaree} />
               ))}
             </div>
           </div>
         )}
+      </div>
+
+      {/* Mobile Sticky Bottom Purchase Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200 px-3.5 pt-2.5 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div className="max-w-lg mx-auto flex items-center gap-2.5">
+          <div className="min-w-0 pr-1">
+            <span className="text-[10px] uppercase tracking-wider text-stone-400 block leading-none">
+              Price
+            </span>
+            <span className="font-serif text-base font-bold text-stone-900 whitespace-nowrap">
+              Rs. {Number(saree.price).toLocaleString()}
+            </span>
+          </div>
+
+          <a
+            href={`https://wa.me/94713955066?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center shrink-0 shadow-xs transition-all"
+            aria-label="Order via WhatsApp"
+            title="Order via WhatsApp"
+          >
+            <MessageCircle className="w-5 h-5" />
+          </a>
+
+          <button
+            onClick={() => addToCart(saree, quantity)}
+            disabled={!saree.inStock}
+            className={`flex-1 h-11 px-4 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+              saree.inStock
+                ? 'bg-[#0b1a30] hover:bg-[#152e54] active:scale-[0.99] text-white cursor-pointer'
+                : 'bg-stone-200 text-stone-500 cursor-not-allowed'
+            }`}
+          >
+            <ShoppingBag className={`w-4 h-4 shrink-0 ${saree.inStock ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span className="truncate">{saree.inStock ? 'Add to Bag' : 'Sold Out'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Fullscreen Image Zoom Lightbox */}

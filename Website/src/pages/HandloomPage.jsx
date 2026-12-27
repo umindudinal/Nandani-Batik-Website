@@ -145,12 +145,12 @@ export default function HandloomPage() {
               </div>
             </div>
 
-            {/* Colour Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Colour Filter Pills (Horizontal scroll on mobile, wrapped on desktop) */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
               <button
                 type="button"
                 onClick={() => setSelectedColour('all')}
-                className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 sm:py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer shrink-0 ${
                   selectedColour === 'all'
                     ? 'bg-[#0b1a30] text-white'
                     : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'
@@ -163,7 +163,7 @@ export default function HandloomPage() {
                   key={col.name}
                   type="button"
                   onClick={() => setSelectedColour(col.name)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer shrink-0 ${
                     selectedColour === col.name
                       ? 'bg-[#0b1a30] text-white'
                       : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'
@@ -181,7 +181,7 @@ export default function HandloomPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-medium text-amber-800 hover:text-amber-950 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 sm:py-1.5 rounded-full text-[11px] font-medium text-amber-800 hover:text-amber-950 cursor-pointer shrink-0"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset</span>

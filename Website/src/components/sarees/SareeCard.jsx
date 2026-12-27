@@ -80,10 +80,10 @@ export default function SareeCard({ saree }) {
             e.stopPropagation();
             toggleWishlist(saree);
           }}
-          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 z-20 ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 z-20 ${
             inWishlist
               ? 'bg-rose-600 text-white'
-              : 'bg-white/80 hover:bg-white text-stone-700 hover:text-rose-600 shadow-xs'
+              : 'bg-white/85 hover:bg-white text-stone-700 hover:text-rose-600 shadow-xs'
           }`}
           title={inWishlist ? 'Remove from Wishlist' : 'Save to Wishlist'}
           aria-label="Wishlist toggle"
@@ -91,7 +91,22 @@ export default function SareeCard({ saree }) {
           <Heart className={`w-4 h-4 ${inWishlist ? 'fill-current' : ''}`} />
         </button>
 
-        {/* Quick Add Overlay on Hover */}
+        {/* Quick Add Button for Mobile (Touch-friendly tap target) */}
+        {saree.inStock && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              addToCart(saree, 1);
+            }}
+            className="sm:hidden absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#0b1a30]/92 active:scale-95 text-white flex items-center justify-center shadow-md z-20"
+            title="Add to Bag"
+            aria-label={`Add ${saree.name} to Bag`}
+          >
+            <ShoppingBag className="w-4 h-4 text-amber-300" />
+          </button>
+        )}
+
+        {/* Quick Add Overlay on Hover (Desktop) */}
         {saree.inStock && (
           <div className="hidden sm:block absolute bottom-3 inset-x-3 opacity-0 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0 transition-all duration-300 z-10">
             <button
@@ -119,7 +134,7 @@ export default function SareeCard({ saree }) {
         </div>
 
         {/* Name */}
-        <h3 className="font-serif text-xs sm:text-base font-medium text-stone-900 group-hover:text-[#0b1a30] transition-colors line-clamp-1 leading-snug">
+        <h3 className="font-serif text-[13px] sm:text-base font-medium text-stone-900 group-hover:text-[#0b1a30] transition-colors line-clamp-1 leading-snug">
           {saree.name}
         </h3>
         {saree.sinhalaName && (
@@ -131,7 +146,7 @@ export default function SareeCard({ saree }) {
         {/* Price & Color */}
         <div className="flex items-center justify-between pt-0.5 sm:pt-1 gap-1">
           <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
-            <span className="text-xs sm:text-base font-semibold text-stone-900 font-serif">
+            <span className="text-[13px] sm:text-base font-semibold text-stone-900 font-serif">
               Rs. {Number(saree.price).toLocaleString()}
             </span>
             {saree.originalPrice && saree.originalPrice > saree.price && (

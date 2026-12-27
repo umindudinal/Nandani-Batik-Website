@@ -41,6 +41,24 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [touchStartX, setTouchStartX] = useState(null);
+
+  const handleTouchStart = (e) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX === null) return;
+    const deltaX = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX > 0) {
+        setCurrentSlide((prev) => (prev + 1) % slides.length);
+      } else {
+        setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+      }
+    }
+    setTouchStartX(null);
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -62,9 +80,13 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
   };
 
   return (
-    <section className="relative bg-[#091526] text-white overflow-hidden">
+    <section
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative bg-[#091526] text-white overflow-hidden"
+    >
       {/* MOBILE PHOTOGRAPH TOP (Unobstructed view of saree model) */}
-      <div className="relative md:hidden h-80 sm:h-96 w-full overflow-hidden">
+      <div className="relative md:hidden h-72 sm:h-96 w-full overflow-hidden">
         {slides.map((slide, idx) => (
           <img
             key={idx}
@@ -163,19 +185,19 @@ export default function HeroBanner({ setActivePage, setSelectedCategory }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={() =>
                 setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
               }
-              className="w-8 h-8 rounded-full border border-white/25 hover:border-white bg-[#091526]/40 hover:bg-[#091526]/70 text-white flex items-center justify-center transition-colors backdrop-blur-xs cursor-pointer"
+              className="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-white/25 hover:border-white bg-[#091526]/50 hover:bg-[#091526]/70 text-white flex items-center justify-center transition-colors backdrop-blur-xs cursor-pointer"
               aria-label="Previous Slide"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-              className="w-8 h-8 rounded-full border border-white/25 hover:border-white bg-[#091526]/40 hover:bg-[#091526]/70 text-white flex items-center justify-center transition-colors backdrop-blur-xs cursor-pointer"
+              className="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-white/25 hover:border-white bg-[#091526]/50 hover:bg-[#091526]/70 text-white flex items-center justify-center transition-colors backdrop-blur-xs cursor-pointer"
               aria-label="Next Slide"
             >
               <ChevronRight className="w-4 h-4" />

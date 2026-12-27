@@ -146,13 +146,13 @@ export default function AboutPage({ setActivePage }) {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 sm:space-y-16">
         {/* 2. DARK SAPPHIRE HIGHLIGHTS BANNER */}
-        <section className="bg-[#0b1a30] text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <section className="bg-[#0b1a30] text-white rounded-3xl p-4 sm:p-10 shadow-xl relative overflow-hidden">
           <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 relative z-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8 relative z-10">
             {highlights.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-1.5"
+                className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5 space-y-1.5"
               >
                 <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300 block">
                   {item.label}

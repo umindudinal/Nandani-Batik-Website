@@ -341,7 +341,7 @@ export default function CustomerProfilePage() {
           </div>
 
           {/* Understated Editorial Tabs */}
-          <div className="pt-4 flex items-center gap-6 overflow-x-auto scrollbar-none">
+          <div className="pt-4 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab('orders')}
               className={`pb-2 text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer border-b-2 whitespace-nowrap flex items-center gap-2 ${
@@ -615,7 +615,7 @@ export default function CustomerProfilePage() {
 
                           {/* Delivery Address Details */}
                           <div className="p-3.5 sm:p-4 bg-stone-50/40 border-t border-stone-100 text-[11px] text-stone-500 flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5 truncate max-w-md">
+                            <div className="flex items-center gap-1.5 min-w-0 max-w-full sm:max-w-md">
                               <MapPin className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                               <span className="truncate">
                                 Delivering to: {order.address || customerProfile.address}, {order.city || customerProfile.city}, {order.district || customerProfile.district}
@@ -813,24 +813,24 @@ export default function CustomerProfilePage() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
                     {wishlist.map((saree) => (
                       <div
                         key={saree.id}
-                        className="bg-white border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-sm transition-shadow group"
+                        className="bg-white border border-stone-200/80 rounded-2xl overflow-hidden shadow-xs hover:shadow-sm transition-shadow group"
                       >
                         <div className="aspect-3/4 overflow-hidden bg-stone-100 relative">
                           <img
                             src={saree.images?.[0] || saree.image || '/sarees/saree 1.1.png'}
-                            alt={saree.title}
+                            alt={saree.name || saree.title}
                             className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-500"
                           />
                         </div>
-                        <div className="p-4 space-y-2">
-                          <h4 className="font-serif text-sm font-medium text-stone-900 truncate">
-                            {saree.title}
+                        <div className="p-3 sm:p-4 space-y-1.5 sm:space-y-2">
+                          <h4 className="font-serif text-xs sm:text-sm font-medium text-stone-900 truncate">
+                            {saree.name || saree.title}
                           </h4>
-                          <p className="font-mono text-sm font-semibold text-stone-900">
+                          <p className="font-mono text-xs sm:text-sm font-semibold text-stone-900">
                             Rs. {(Number(saree.price) || 0).toLocaleString()}
                           </p>
                           <button
@@ -841,7 +841,7 @@ export default function CustomerProfilePage() {
                                 setActivePage('saree-detail');
                               }
                             }}
-                            className="w-full mt-1 inline-flex items-center justify-center gap-1.5 bg-[#1a1a1a] hover:bg-stone-800 text-white py-2 px-3 text-xs font-medium transition-colors cursor-pointer"
+                            className="w-full mt-1 inline-flex items-center justify-center gap-1.5 bg-[#1a1a1a] hover:bg-stone-800 text-white py-2 px-3 rounded-xl text-xs font-medium transition-colors cursor-pointer"
                           >
                             <span>View Saree</span>
                             <ChevronRight className="w-3.5 h-3.5" />

@@ -34,10 +34,10 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
   };
 
   return (
-    <footer className="bg-[#071120] text-stone-300 pt-16 pb-10 border-t border-stone-800">
+    <footer className="bg-[#071120] text-stone-300 pt-12 pb-24 sm:pt-16 sm:pb-10 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Subtle Heritage Reassurance Strip (Clean, understated luxury - no chunky colored boxes) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 mb-12 border-b border-stone-800/80 text-xs text-stone-400">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 pb-9 sm:pb-12 mb-9 sm:mb-12 border-b border-stone-800/80 text-xs text-stone-400">
           <div className="flex items-center gap-3.5">
             <span className="w-8 h-8 rounded-full border border-stone-700 flex items-center justify-center text-amber-300/90 shrink-0">
               <ShieldCheck className="w-4 h-4" />
@@ -82,9 +82,9 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
         </div>
 
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-12 pb-10 sm:pb-14">
           {/* Brand Info & Newsletter (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="col-span-2 lg:col-span-5 space-y-5 sm:space-y-6">
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-full overflow-hidden border border-amber-300/30 bg-white shrink-0">
                 <img
@@ -147,7 +147,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
           </div>
 
           {/* Saree Collections Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-1 lg:col-span-2 space-y-3.5 sm:space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-widest text-stone-200">
               Collections
             </h3>
@@ -188,7 +188,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
           </div>
 
           {/* Customer Concierge Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-1 lg:col-span-2 space-y-3.5 sm:space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-widest text-stone-200">
               Client Care
             </h3>
@@ -237,7 +237,7 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
           </div>
 
           {/* Atelier Contact & Concierge (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-widest text-stone-200">
               Atelier & Concierge
             </h3>
@@ -276,19 +276,19 @@ export default function Footer({ setActivePage, setSelectedCategory }) {
                 href="https://www.facebook.com/share/1EEnh2DHe5/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"
+                className="w-10 h-10 sm:w-8 sm:h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"
                 aria-label="Facebook"
               >
-                <FacebookIcon className="w-3.5 h-3.5" />
+                <FacebookIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               </a>
               <a
                 href="https://wa.me/94713955066"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"
+                className="w-10 h-10 sm:w-8 sm:h-8 rounded-full border border-stone-700 hover:border-amber-300 text-stone-300 hover:text-white flex items-center justify-center transition-colors"
                 aria-label="WhatsApp Concierge"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <WhatsAppIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               </a>
             </div>
           </div>

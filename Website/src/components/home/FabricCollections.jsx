@@ -68,10 +68,10 @@ export default function FabricCollections({ setActivePage, setSelectedCategory }
             <div
               key={col.id}
               onClick={() => handleSelectCollection(col.id)}
-              className="group relative bg-brand-cream border border-stone-200/90 hover:border-[#0b1a30]/50 rounded-2xl overflow-hidden grid grid-cols-12 transition-all duration-300 cursor-pointer shadow-2xs hover:shadow-md"
+              className="group relative bg-brand-cream border border-stone-200/90 hover:border-[#0b1a30]/50 rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-all duration-300 cursor-pointer shadow-2xs hover:shadow-md"
             >
-              {/* Left Thumbnail */}
-              <div className="col-span-5 relative aspect-3/4 bg-stone-100 overflow-hidden">
+              {/* Left / Top Thumbnail */}
+              <div className="sm:col-span-5 relative aspect-4/3 sm:aspect-3/4 bg-stone-100 overflow-hidden">
                 <img
                   src={col.image}
                   alt={col.title}
@@ -79,11 +79,11 @@ export default function FabricCollections({ setActivePage, setSelectedCategory }
                 />
               </div>
 
-              {/* Right Details */}
-              <div className="col-span-7 p-4 sm:p-7 flex flex-col justify-between">
+              {/* Right / Bottom Details */}
+              <div className="sm:col-span-7 p-4 sm:p-7 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-amber-800 font-semibold">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-amber-800 font-semibold">
                       {col.kicker}
                     </span>
                     {col.count > 0 && (
@@ -93,16 +93,16 @@ export default function FabricCollections({ setActivePage, setSelectedCategory }
                     )}
                   </div>
 
-                  <h3 className="font-serif text-lg sm:text-2xl font-medium text-[#0b1a30] group-hover:text-brand-blue-700 transition-colors">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#0b1a30] group-hover:text-brand-blue-700 transition-colors">
                     {col.title}
                   </h3>
 
-                  <p className="text-xs text-stone-600 font-light leading-relaxed line-clamp-3">
+                  <p className="text-xs sm:text-xs text-stone-600 font-light leading-relaxed line-clamp-3">
                     {col.description}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-3 border-t border-stone-200/80 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#0b1a30]">
+                <div className="pt-3.5 mt-3 border-t border-stone-200/80 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#0b1a30]">
                   <span>Explore {col.title.replace(' Sarees', '')}</span>
                   <ArrowRight className="w-4 h-4 text-amber-700 group-hover:translate-x-1 transition-transform" />
                 </div>

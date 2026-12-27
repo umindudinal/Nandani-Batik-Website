@@ -33,6 +33,20 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (pageId, categoryId = null) => {
     if (navigateTo) {
       navigateTo(pageId, categoryId);
@@ -54,12 +68,13 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
         }`}
     >
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6">
-        <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-4 flex-nowrap">
+        <div className="flex items-center justify-between gap-1 sm:gap-2 lg:gap-4 flex-nowrap">
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 text-[#0b1a30] hover:bg-slate-100 rounded-lg transition-colors shrink-0"
+            className="lg:hidden min-w-9 min-h-9 flex items-center justify-center text-[#0b1a30] hover:bg-slate-100 rounded-lg transition-colors shrink-0"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -69,15 +84,15 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 min-w-0"
           >
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-15 md:h-15 rounded-full overflow-hidden group-hover:scale-105 transition-transform duration-200 bg-white shrink-0">
+            <div className="relative w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden group-hover:scale-105 transition-transform duration-200 bg-white shrink-0">
               <img
                 src="/nandani-logo.jpg"
                 alt="Nandani Batik Logo"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="flex flex-col whitespace-nowrap">
-              <span className="font-serif text-sm sm:text-lg md:text-xl font-bold tracking-tight text-[#0b1a30] leading-tight group-hover:text-brand-blue-800 transition-colors whitespace-nowrap">
+            <div className="flex flex-col whitespace-nowrap min-w-0">
+              <span className="font-serif text-[15px] sm:text-lg md:text-xl font-bold tracking-tight text-[#0b1a30] leading-tight group-hover:text-brand-blue-800 transition-colors whitespace-nowrap">
                 Nandani Batik
               </span>
             </div>
@@ -148,27 +163,27 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
           </nav>
 
           {/* Right Action Icons & Direct Cart */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 flex-nowrap">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 flex-nowrap">
             {/* Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="p-1.5 text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100 rounded-full transition-colors shrink-0"
+              className="min-w-9 min-h-9 flex items-center justify-center text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100 rounded-full transition-colors shrink-0"
               title="Search Sarees"
               aria-label="Search Sarees"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
             </button>
 
             {/* Wishlist Button */}
             <button
               onClick={() => setIsWishlistOpen(true)}
-              className="p-1.5 text-slate-700 hover:text-red-600 hover:bg-red-50 rounded-full relative transition-colors shrink-0"
+              className="min-w-9 min-h-9 flex items-center justify-center text-slate-700 hover:text-red-600 hover:bg-red-50 rounded-full relative transition-colors shrink-0"
               title="Saved Sarees"
               aria-label="Wishlist"
             >
-              <Heart className="w-4 h-4" />
+              <Heart className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-red-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute top-0.5 right-0.5 w-4 h-4 bg-red-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
                   {wishlist.length}
                 </span>
               )}
@@ -177,7 +192,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             {/* Customer Login / Account Trigger */}
             <button
               onClick={() => handleNavClick(customerProfile ? 'profile' : 'login')}
-              className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer ${
+              className={`min-w-9 min-h-9 flex items-center justify-center gap-1.5 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer ${
                 customerProfile
                   ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100'
                   : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100'
@@ -193,10 +208,10 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                 <img
                   src={customerProfile.photoURL}
                   alt={customerProfile.fullName || 'User'}
-                  className="w-4 h-4 rounded-full object-cover"
+                  className="w-5 h-5 sm:w-4 sm:h-4 rounded-full object-cover"
                 />
               ) : (
-                <User className={`w-4 h-4 ${customerProfile ? 'text-amber-600' : 'text-slate-600'}`} />
+                <User className={`w-4 h-4 sm:w-4.5 sm:h-4.5 ${customerProfile ? 'text-amber-600' : 'text-slate-600'}`} />
               )}
               <span className="hidden sm:inline font-sans text-xs">
                 {customerProfile
@@ -208,14 +223,14 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             {/* Cart Drawer Trigger - Single sleek horizontal badge */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="flex items-center gap-1.5 bg-[#0b1a30] hover:bg-brand-blue-800 text-white px-2.5 sm:px-3 py-1.5 rounded-full shadow-xs hover:shadow-md transition-all duration-200 whitespace-nowrap shrink-0"
+              className="flex items-center justify-center gap-1.5 bg-[#0b1a30] hover:bg-brand-blue-800 text-white px-2.5 sm:px-3 min-h-9 rounded-full shadow-xs hover:shadow-md transition-all duration-200 whitespace-nowrap shrink-0 ml-0.5"
               title="Shopping Cart"
               aria-label="Shopping Cart"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-amber-300" />
-              <span className="text-xs font-semibold tracking-wide">Bag</span>
+              <ShoppingBag className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-300" />
+              <span className="hidden min-[380px]:inline text-xs font-semibold tracking-wide">Bag</span>
               {cartCount > 0 && (
-                <span className="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-4 text-center leading-tight">
+                <span className="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-4 text-center leading-none">
                   {cartCount}
                 </span>
               )}
@@ -224,98 +239,105 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown Drawer */}
+      {/* Mobile Menu Dropdown Drawer with Backdrop */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-100 bg-white px-4 pt-2.5 pb-5 shadow-xl animate-fadeIn">
-          <div className="flex flex-col space-y-1">
-            <button
-              onClick={() => handleNavClick('home')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'home'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              Home
-            </button>
-            <button
-              onClick={() => handleNavClick('shop', 'all')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'shop'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              Batik Sarees
-            </button>
-            <button
-              onClick={() => handleNavClick('handloom', 'handloom')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'handloom'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              Handloom Sarees
-            </button>
-            <button
-              onClick={() => handleNavClick('about')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'about'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              About Us
-            </button>
-            <button
-              onClick={() => handleNavClick('contact')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'contact'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              Contact Us & Showroom
-            </button>
-
-            <button
-              onClick={() => handleNavClick('track-order')}
-              className={`text-left px-3 py-2 rounded-lg text-xs font-semibold ${activePage === 'track-order'
-                ? 'bg-[#0b1a30] text-white'
-                : 'text-slate-800 hover:bg-slate-50'
-                }`}
-            >
-              Track Order
-            </button>
-
-            {/* Mobile Customer Login Link */}
-            <button
-              onClick={() => handleNavClick(customerProfile ? 'profile' : 'login')}
-              className="text-left px-3 py-2 rounded-lg text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 flex items-center justify-between transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <User className="w-4 h-4 text-amber-600" />
-                <span>
-                  {customerProfile
-                    ? `Account (${customerProfile.fullName.split(' ')[0]})`
-                    : 'Customer Login'}
-                </span>
-              </div>
-              <span className="text-[10px] uppercase font-mono tracking-wider font-bold text-amber-700">
-                {customerProfile ? 'Account' : 'Sign In'}
-              </span>
-            </button>
-
-            {/* Direct WhatsApp Callout in Mobile Menu */}
-            <div className="pt-2.5 border-t border-slate-100">
-              <a
-                href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20am%20interested%20in%20your%20sarees"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg shadow-sm"
+        <>
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className="lg:hidden absolute top-full inset-x-0 h-dvh bg-slate-950/40 backdrop-blur-2xs z-30"
+            aria-hidden="true"
+          />
+          <div className="lg:hidden absolute top-full inset-x-0 z-40 border-t border-slate-100 bg-white px-4 pt-3 pb-6 shadow-xl animate-fadeIn max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+            <div className="flex flex-col space-y-1.5">
+              <button
+                onClick={() => handleNavClick('home')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'home'
+                  ? 'bg-[#0b1a30] text-white'
+                  : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
+                  }`}
               >
-                <PhoneCall className="w-3.5 h-3.5" />
-                <span>Chat with Saree Consultant (WhatsApp)</span>
-              </a>
+                Home
+              </button>
+              <button
+                onClick={() => handleNavClick('shop', 'all')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'shop'
+                  ? 'bg-[#0b1a30] text-white'
+                  : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
+                  }`}
+              >
+                Batik Sarees
+              </button>
+              <button
+                onClick={() => handleNavClick('handloom', 'handloom')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'handloom'
+                  ? 'bg-[#0b1a30] text-white'
+                  : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
+                  }`}
+              >
+                Handloom Sarees
+              </button>
+              <button
+                onClick={() => handleNavClick('about')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'about'
+                  ? 'bg-[#0b1a30] text-white'
+                  : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
+                  }`}
+              >
+                About Us
+              </button>
+              <button
+                onClick={() => handleNavClick('contact')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'contact'
+                  ? 'bg-[#0b1a30] text-white'
+                  : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
+                  }`}
+              >
+                Contact Us & Showroom
+              </button>
+
+              <button
+                onClick={() => handleNavClick('track-order')}
+                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'track-order'
+                  ? 'bg-[#0b1a30] text-white'
+                  : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
+                  }`}
+              >
+                Track Order
+              </button>
+
+              {/* Mobile Customer Login Link */}
+              <button
+                onClick={() => handleNavClick(customerProfile ? 'profile' : 'login')}
+                className="text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 flex items-center justify-between transition-colors mt-1"
+              >
+                <div className="flex items-center gap-2.5">
+                  <User className="w-4 h-4 text-amber-600" />
+                  <span>
+                    {customerProfile
+                      ? `Account (${customerProfile.fullName.split(' ')[0]})`
+                      : 'Customer Login'}
+                  </span>
+                </div>
+                <span className="text-[11px] uppercase font-mono tracking-wider font-bold text-amber-700">
+                  {customerProfile ? 'Profile' : 'Sign In'}
+                </span>
+              </button>
+
+              {/* Direct WhatsApp Callout in Mobile Menu */}
+              <div className="pt-3 mt-1 border-t border-slate-100">
+                <a
+                  href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20am%20interested%20in%20your%20sarees"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-sm"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  <span>Chat with Saree Consultant (WhatsApp)</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

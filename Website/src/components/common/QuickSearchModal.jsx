@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, X, ArrowRight, Star } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
@@ -20,47 +20,68 @@ export default function QuickSearchModal() {
     );
   }, [query, sarees]);
 
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsSearchOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isSearchOpen, setIsSearchOpen]);
+
   if (!isSearchOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 p-4 animate-fadeIn">
-      <div className="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100">
+    <div
+      onClick={() => setIsSearchOpen(false)}
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-start justify-center pt-3 sm:pt-20 p-2.5 sm:p-4 animate-fadeIn"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100"
+      >
         {/* Search Input Bar */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center gap-3 bg-slate-50">
+        <div className="p-3.5 sm:p-5 border-b border-slate-100 flex items-center gap-2.5 sm:gap-3 bg-slate-50">
           <Search className="w-5 h-5 text-[#0b1a30] shrink-0" />
           <input
             type="text"
             autoFocus
-            placeholder="Search sarees by name, fabric (Normal Voil, Super Voil), color (blue, red)..."
+            placeholder="Search sarees by name, fabric, color..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent text-sm sm:text-base font-medium text-slate-900 focus:outline-none"
+            className="w-full bg-transparent text-base sm:text-base font-medium text-slate-900 focus:outline-none min-w-0"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="text-slate-400 hover:text-slate-600 p-1 text-xs"
+              className="text-slate-400 hover:text-slate-600 px-2 py-1 text-xs shrink-0"
             >
               Clear
             </button>
           )}
           <button
             onClick={() => setIsSearchOpen(false)}
-            className="p-1.5 rounded-full hover:bg-slate-200 text-slate-500 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-200 text-slate-500 transition-colors shrink-0"
+            aria-label="Close search"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Quick Suggestion Pills */}
-        <div className="px-5 py-3 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs text-slate-600 bg-white">
+        <div className="px-3.5 sm:px-5 py-2.5 sm:py-3 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs text-slate-600 bg-white">
           <span className="font-semibold text-slate-400 shrink-0">Popular:</span>
           {['Super Voil', 'Normal Voil', 'Dark Blue', 'Floral', 'Emerald', 'Nil Manel'].map(
             (tag) => (
               <button
                 key={tag}
                 onClick={() => setQuery(tag)}
-                className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#0b1a30] hover:text-white transition-colors shrink-0"
+                className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#0b1a30] hover:text-white transition-colors shrink-0"
               >
                 {tag}
               </button>
@@ -69,7 +90,7 @@ export default function QuickSearchModal() {
         </div>
 
         {/* Results Area */}
-        <div className="max-h-96 overflow-y-auto p-4 sm:p-5">
+        <div className="max-h-[65dvh] sm:max-h-96 overflow-y-auto p-3.5 sm:p-5">
           {!query.trim() ? (
             <div className="text-center py-10 text-slate-400 text-xs">
               Type keywords above to discover exquisite handcrafted Nandani Batik sarees.

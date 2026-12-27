@@ -7,8 +7,8 @@ export default function Toast() {
   if (!toast) return null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 animate-bounce">
-      <div className="bg-[#0b1a30] text-white px-5 py-3 rounded-2xl shadow-2xl border border-amber-300/30 flex items-center gap-3 text-xs sm:text-sm font-semibold">
+    <div className="fixed bottom-20 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-50 flex justify-center pointer-events-none animate-fadeIn">
+      <div className="pointer-events-auto max-w-md bg-[#0b1a30] text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xl border border-amber-300/30 flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold">
         {toast.type === 'info' ? (
           <Info className="w-4 h-4 text-sky-400 shrink-0" />
         ) : toast.type === 'error' ? (
@@ -16,7 +16,7 @@ export default function Toast() {
         ) : (
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
         )}
-        <span>{toast.message}</span>
+        <span className="leading-snug">{toast.message}</span>
       </div>
     </div>
   );
