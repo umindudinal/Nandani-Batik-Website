@@ -292,7 +292,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
               >
-                Contact Us & Showroom
+                Contact Us
               </button>
 
               <button
