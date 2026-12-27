@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Search,
   Heart,
-  ShoppingBag,
+  ShoppingCart,
   Menu,
   X,
   PhoneCall,
@@ -68,34 +68,37 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
         : 'border-b border-slate-100 py-1.5 sm:py-2'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6">
-        <div className="flex items-center justify-between gap-1 sm:gap-2 lg:gap-4 flex-nowrap">
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden min-w-9 min-h-9 flex items-center justify-center text-[#0b1a30] hover:bg-slate-100 rounded-lg transition-colors shrink-0"
-            aria-label="Toggle Navigation Menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-4 lg:px-6">
+        <div className="flex items-center justify-between gap-2 lg:gap-4 flex-nowrap">
+          {/* Left Group: Mobile Hamburger + Logo & Brand Identity */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden -ml-1.5 w-9 h-9 flex items-center justify-center text-[#0b1a30] hover:bg-slate-100 rounded-lg transition-colors shrink-0"
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
 
-          {/* Logo & Brand Identity */}
-          <div
-            onClick={() => handleNavClick('home')}
-            className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 min-w-0"
-          >
-            <div className="relative w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden group-hover:scale-105 transition-transform duration-200 bg-white shrink-0">
-              <img
-                src="/nandani-logo.jpg"
-                alt="Nandani Batik Logo"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col whitespace-nowrap min-w-0">
-              <span className="font-serif text-[15px] sm:text-lg md:text-xl font-bold tracking-tight text-[#0b1a30] leading-tight group-hover:text-brand-blue-800 transition-colors whitespace-nowrap">
-                Nandani Batik
-              </span>
+            {/* Logo & Brand Identity */}
+            <div
+              onClick={() => handleNavClick('home')}
+              className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 min-w-0"
+            >
+              <div className="relative w-8 h-8 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden group-hover:scale-105 transition-transform duration-200 bg-white shrink-0">
+                <img
+                  src="/nandani-logo.jpg"
+                  alt="Nandani Batik Logo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col whitespace-nowrap min-w-0">
+                <span className="font-serif text-[15px] sm:text-lg md:text-xl font-bold tracking-tight text-[#0b1a30] leading-tight group-hover:text-brand-blue-800 transition-colors whitespace-nowrap">
+                  Nandani Batik
+                </span>
+              </div>
             </div>
           </div>
 
@@ -164,27 +167,27 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
           </nav>
 
           {/* Right Action Icons & Direct Cart */}
-          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 flex-nowrap">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 flex-nowrap -mr-1.5 sm:mr-0">
             {/* Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="min-w-9 min-h-9 flex items-center justify-center text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100 rounded-full transition-colors shrink-0"
+              className="w-9 h-9 flex items-center justify-center text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100 rounded-full transition-colors shrink-0"
               title="Search Sarees"
               aria-label="Search Sarees"
             >
-              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+              <Search className="w-4.5 h-4.5 sm:w-4 sm:h-4" />
             </button>
 
             {/* Wishlist Button */}
             <button
               onClick={() => setIsWishlistOpen(true)}
-              className="min-w-9 min-h-9 flex items-center justify-center text-slate-700 hover:text-red-600 hover:bg-red-50 rounded-full relative transition-colors shrink-0"
+              className="w-9 h-9 flex items-center justify-center text-slate-700 hover:text-red-600 hover:bg-red-50 rounded-full relative transition-colors shrink-0"
               title="Saved Sarees"
               aria-label="Wishlist"
             >
-              <Heart className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+              <Heart className="w-4.5 h-4.5 sm:w-4 sm:h-4" />
               {wishlist.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 w-4 h-4 bg-red-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute top-1 right-1 w-4 h-4 bg-red-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center leading-none">
                   {wishlist.length}
                 </span>
               )}
@@ -193,7 +196,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
             {/* Customer Login / Account Trigger */}
             <button
               onClick={() => handleNavClick(customerProfile ? 'profile' : 'login')}
-              className={`min-w-9 min-h-9 flex items-center justify-center gap-1.5 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer ${
+              className={`w-9 h-9 sm:w-auto sm:h-9 flex items-center justify-center gap-1.5 sm:px-2.5 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer ${
                 customerProfile
                   ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100'
                   : 'text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100'
@@ -212,7 +215,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
                   className="w-5 h-5 sm:w-4 sm:h-4 rounded-full object-cover"
                 />
               ) : (
-                <User className={`w-4 h-4 sm:w-4.5 sm:h-4.5 ${customerProfile ? 'text-amber-600' : 'text-slate-600'}`} />
+                <User className={`w-4.5 h-4.5 sm:w-4 sm:h-4 ${customerProfile ? 'text-amber-600' : 'text-slate-700 sm:text-slate-600'}`} />
               )}
               <span className="hidden sm:inline font-sans text-xs">
                 {customerProfile
@@ -221,17 +224,16 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               </span>
             </button>
 
-            {/* Cart Drawer Trigger - Single sleek horizontal badge */}
+            {/* Cart Drawer Trigger - Clean cart icon with count badge */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="flex items-center justify-center gap-1.5 bg-[#0b1a30] hover:bg-brand-blue-800 text-white px-2.5 sm:px-3 min-h-9 rounded-full shadow-xs hover:shadow-md transition-all duration-200 whitespace-nowrap shrink-0 ml-0.5"
+              className="relative w-9 h-9 flex items-center justify-center text-slate-700 hover:text-[#0b1a30] hover:bg-slate-100 rounded-full transition-colors shrink-0 cursor-pointer"
               title="Shopping Cart"
               aria-label="Shopping Cart"
             >
-              <ShoppingBag className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-300" />
-              <span className="hidden min-[380px]:inline text-xs font-semibold tracking-wide">Bag</span>
+              <ShoppingCart className="w-4.5 h-4.5 sm:w-4 sm:h-4" />
               {cartCount > 0 && (
-                <span className="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-4 text-center leading-none">
+                <span className="absolute top-1 right-1 w-4 h-4 bg-red-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center leading-none">
                   {cartCount}
                 </span>
               )}

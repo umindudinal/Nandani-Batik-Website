@@ -3,7 +3,7 @@ import { Phone, Truck } from 'lucide-react';
 
 export default function AnnouncementBar() {
   return (
-    <div className="bg-[#0b1a30] text-slate-300 text-[10px] sm:text-[11px] py-1.5 sm:py-2 px-3 sm:px-4 border-b border-[#1b2f4f]/60 tracking-wide sm:tracking-wider">
+    <div className="bg-[#0b1a30] text-slate-300 text-[10px] sm:text-[11px] py-1.5 sm:py-2 px-3.5 sm:px-4 lg:px-6 border-b border-[#1b2f4f]/60 tracking-wide sm:tracking-wider">
       <div className="max-w-7xl mx-auto flex flex-row justify-between items-center gap-2">
         {/* Left: Craft & Delivery Notice */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
