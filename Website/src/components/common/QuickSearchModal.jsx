@@ -22,14 +22,14 @@ export default function QuickSearchModal() {
 
   useEffect(() => {
     if (!isSearchOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setIsSearchOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isSearchOpen, setIsSearchOpen]);

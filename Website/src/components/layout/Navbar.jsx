@@ -35,14 +35,14 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
@@ -61,6 +61,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
   };
 
   return (
+    <>
     <header
       className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-200 ${isScrolled
         ? 'shadow-md shadow-[#0b1a30]/8 py-1.5'
@@ -238,20 +239,52 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
           </div>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Menu Dropdown Drawer with Backdrop */}
+      {/* Mobile Navigation Slide-Over Drawer (Viewport-fixed so it always opens where you are scrolled) */}
       {mobileMenuOpen && (
-        <>
+        <div className="fixed inset-0 z-50 lg:hidden flex animate-fadeIn">
+          {/* Backdrop */}
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden absolute top-full inset-x-0 h-dvh bg-slate-950/40 backdrop-blur-2xs z-30"
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-2xs"
             aria-hidden="true"
           />
-          <div className="lg:hidden absolute top-full inset-x-0 z-40 border-t border-slate-100 bg-white px-4 pt-3 pb-6 shadow-xl animate-fadeIn max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
-            <div className="flex flex-col space-y-1.5">
+
+          {/* Slide-Over Panel */}
+          <div className="relative z-10 w-[85vw] max-w-xs h-dvh bg-white shadow-2xl flex flex-col">
+            {/* Drawer Header */}
+            <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+              <div
+                onClick={() => handleNavClick('home')}
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-200 bg-white shrink-0">
+                  <img
+                    src="/nandani-logo.jpg"
+                    alt="Nandani Batik Logo"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="font-serif text-base font-bold text-[#0b1a30]">
+                  Nandani Batik
+                </span>
+              </div>
+
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-600 transition-colors"
+                aria-label="Close Navigation Menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5">
               <button
                 onClick={() => handleNavClick('home')}
-                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'home'
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'home'
                   ? 'bg-[#0b1a30] text-white'
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
@@ -260,7 +293,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               </button>
               <button
                 onClick={() => handleNavClick('shop', 'all')}
-                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'shop'
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'shop'
                   ? 'bg-[#0b1a30] text-white'
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
@@ -269,7 +302,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               </button>
               <button
                 onClick={() => handleNavClick('handloom', 'handloom')}
-                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'handloom'
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'handloom'
                   ? 'bg-[#0b1a30] text-white'
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
@@ -278,7 +311,7 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               </button>
               <button
                 onClick={() => handleNavClick('about')}
-                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'about'
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'about'
                   ? 'bg-[#0b1a30] text-white'
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
@@ -287,17 +320,16 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               </button>
               <button
                 onClick={() => handleNavClick('contact')}
-                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'contact'
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'contact'
                   ? 'bg-[#0b1a30] text-white'
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
               >
                 Contact Us
               </button>
-
               <button
                 onClick={() => handleNavClick('track-order')}
-                className={`text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'track-order'
+                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${activePage === 'track-order'
                   ? 'bg-[#0b1a30] text-white'
                   : 'text-slate-800 hover:bg-slate-50 active:bg-slate-100'
                   }`}
@@ -306,39 +338,41 @@ export default function Navbar({ activePage, setActivePage, selectedCategory, se
               </button>
 
               {/* Mobile Customer Login Link */}
-              <button
-                onClick={() => handleNavClick(customerProfile ? 'profile' : 'login')}
-                className="text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 flex items-center justify-between transition-colors mt-1"
-              >
-                <div className="flex items-center gap-2.5">
-                  <User className="w-4 h-4 text-amber-600" />
-                  <span>
-                    {customerProfile
-                      ? `Account (${customerProfile.fullName.split(' ')[0]})`
-                      : 'Customer Login'}
-                  </span>
-                </div>
-                <span className="text-[11px] uppercase font-mono tracking-wider font-bold text-amber-700">
-                  {customerProfile ? 'Profile' : 'Sign In'}
-                </span>
-              </button>
-
-              {/* Direct WhatsApp Callout in Mobile Menu */}
-              <div className="pt-3 mt-1 border-t border-slate-100">
-                <a
-                  href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20am%20interested%20in%20your%20sarees"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-sm"
+              <div className="pt-2">
+                <button
+                  onClick={() => handleNavClick(customerProfile ? 'profile' : 'login')}
+                  className="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 flex items-center justify-between transition-colors"
                 >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>Chat with Saree Consultant (WhatsApp)</span>
-                </a>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <User className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span className="truncate">
+                      {customerProfile
+                        ? `Account (${customerProfile.fullName.split(' ')[0]})`
+                        : 'Customer Login'}
+                    </span>
+                  </div>
+                  <span className="text-[11px] uppercase font-mono tracking-wider font-bold text-amber-700 shrink-0 ml-2">
+                    {customerProfile ? 'Profile' : 'Sign In'}
+                  </span>
+                </button>
               </div>
             </div>
+
+            {/* Sticky Bottom WhatsApp Callout */}
+            <div className="px-3.5 pt-3 pb-safe border-t border-slate-100 bg-white shrink-0">
+              <a
+                href="https://wa.me/94713955066?text=Hello%20Nandani%20Batik,%20I%20am%20interested%20in%20your%20sarees"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm rounded-xl shadow-sm"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>Chat via WhatsApp</span>
+              </a>
+            </div>
           </div>
-        </>
+        </div>
       )}
-    </header>
+    </>
   );
 }

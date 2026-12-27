@@ -41,17 +41,17 @@ export default function ShopPage({ selectedCategory, setSelectedCategory }) {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [maxPrice, setMaxPrice] = useState(10000);
 
-  // Lock body scroll & close on Escape when mobile filter drawer is open
+  // Lock scroll & close on Escape when mobile filter drawer is open
   React.useEffect(() => {
     if (!mobileFilterOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileFilterOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileFilterOpen]);
