@@ -30,7 +30,7 @@ export default function SareeCard({ saree }) {
           src={primaryImage}
           alt={saree.name}
           className={`w-full h-full object-cover object-center transition-all duration-700 ease-out ${
-            !saree.inStock ? 'grayscale-[25%]' : ''
+            !saree.inStock ? 'grayscale-25' : ''
           } ${
             hoverImage
               ? 'group-hover:opacity-0 group-hover:scale-105'
@@ -48,7 +48,7 @@ export default function SareeCard({ saree }) {
             src={hoverImage}
             alt={`${saree.name} Drape`}
             className={`absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out ${
-              !saree.inStock ? 'grayscale-[25%]' : ''
+              !saree.inStock ? 'grayscale-25' : ''
             }`}
             loading="lazy"
             onError={(e) => {

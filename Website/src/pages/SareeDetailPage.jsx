@@ -213,7 +213,7 @@ export default function SareeDetailPage() {
                 alt={saree.name}
                 onClick={() => setIsZoomOpen(true)}
                 className={`w-full h-full object-cover object-center transition-all duration-700 ease-out cursor-zoom-in ${
-                  !saree.inStock ? 'grayscale-[25%]' : ''
+                  !saree.inStock ? 'grayscale-25' : ''
                 }`}
                 onError={(e) => {
                   e.target.src = '/sarees/saree 1.1.png';
