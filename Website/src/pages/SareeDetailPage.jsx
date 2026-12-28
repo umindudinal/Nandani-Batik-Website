@@ -376,7 +376,7 @@ export default function SareeDetailPage() {
                   Blouse Piece
                 </span>
                 <span className="font-medium text-stone-800">
-                  {saree.blousePiece || '1 Yard unstitched matching fabric included'}
+                  {saree.blousePiece || 'Plain Colour Blouse Piece (crafted in matching saree colours)'}
                 </span>
               </div>
               <div>
@@ -514,7 +514,12 @@ export default function SareeDetailPage() {
                       <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">
                         <span className="font-medium text-stone-700">Blouse Piece</span>
                         <span className="col-span-2 text-stone-600">
-                          {saree.blousePiece || '1 Yard unstitched matching batik blouse piece included'}
+                          {saree.blousePiece || 'Plain Colour Blouse Piece (crafted in matching saree colours)'}
+                          {saree.blousePiece && !/matching/i.test(saree.blousePiece) && (
+                            <span className="block text-[11px] text-stone-500 mt-0.5">
+                              Crafted in colours matching the saree.
+                            </span>
+                          )}
                         </span>
                       </div>
                       <div className="grid grid-cols-3 px-3.5 py-2.5 gap-2">

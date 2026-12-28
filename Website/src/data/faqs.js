@@ -13,7 +13,7 @@ export const faqs = [
   },
   {
     question: 'Does the saree include a matching blouse piece?',
-    answer: 'Yes, each of our 6-yard sarees includes a generous unstitched 1.0m to 1.25m matching blouse piece, specially detailed with matching hand-batik sleeve and back borders.',
+    answer: 'Yes, every saree includes an unstitched matching blouse piece — available in Plain Colour, Patterned Design, or Batik Crackle (Cracks) styles depending on the saree, always crafted in colours matching the saree.',
   },
   {
     question: 'Can I request a custom colorway or special batik design?',

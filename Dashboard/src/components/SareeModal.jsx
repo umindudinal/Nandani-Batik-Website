@@ -68,11 +68,9 @@ export const SAREE_LENGTH_OPTIONS = [
 ];
 
 export const BLOUSE_PIECE_OPTIONS = [
-  '1 Yard unstitched matching batik blouse piece included',
-  '1 Yard unstitched matching handloom blouse piece included',
-  '1 Yard plain contrast voile blouse piece included',
-  '0.8 Yard unstitched matching blouse piece included',
-  'Not Included (Saree drape only)',
+  'Plain Colour Blouse Piece (crafted in matching saree colours)',
+  'Patterned Design Blouse Piece (crafted in matching saree colours)',
+  'Batik Crackle (Cracks) Blouse Piece (crafted in matching saree colours)',
 ];
 
 export const CRAFTING_DURATION_OPTIONS = [
@@ -151,7 +149,7 @@ export default function SareeModal({
     additionalImages: [],
     description: '',
     palluDetails: '',
-    blousePiece: '1 Yard unstitched matching batik blouse piece included',
+    blousePiece: BLOUSE_PIECE_OPTIONS[0],
     length: '7 Yards (includes coordinated unstitched 1 yard blouse piece)',
     washCare: 'Gentle cold water hand wash separately with mild detergent; dry in shade',
     craftTime: '3-4 days of handcrafted wax resist batik',
@@ -221,7 +219,7 @@ export default function SareeModal({
         additionalImages: [],
         description: '',
         palluDetails: '',
-        blousePiece: '1 Yard unstitched matching batik blouse piece included',
+        blousePiece: BLOUSE_PIECE_OPTIONS[0],
         length: '7 Yards (includes coordinated unstitched 1 yard blouse piece)',
         washCare: 'Gentle cold water hand wash separately with mild detergent; dry in shade',
         craftTime: '3-4 days of artisan wax batik',
