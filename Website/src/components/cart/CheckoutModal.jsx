@@ -71,7 +71,7 @@ export default function CheckoutModal() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const refCode = `NB-${Math.floor(100000 + Math.random() * 900000)}`;
+    const refCode = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
     setOrderReference(refCode);
 
     // Save order to Backend API (Supabase / Database)

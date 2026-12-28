@@ -55,7 +55,7 @@ export default function TrackOrderPage() {
     const cleanPhone = (phoneVal || '').trim();
 
     if (!cleanRef || !cleanPhone) {
-      setError('Please enter both your Order Reference (e.g. NB-20261226-001) and Phone Number.');
+      setError('Please enter both your Order Reference (e.g. ORD-20261228-001) and Phone Number.');
       return;
     }
 
@@ -193,7 +193,7 @@ export default function TrackOrderPage() {
                   required
                   value={orderRef}
                   onChange={(e) => setOrderRef(e.target.value.toUpperCase())}
-                  placeholder="e.g. NB-20261226-001"
+                  placeholder="e.g. ORD-20261228-001"
                   className="w-full bg-stone-50/70 border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 font-mono focus:outline-none"
                 />
               </div>

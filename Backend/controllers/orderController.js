@@ -88,7 +88,7 @@ export async function createOrder(req, res) {
     const body = req.body;
     const explicitRef = body.orderReference ? String(body.orderReference).trim() : '';
     const dateKey = getColomboDateKey();
-    const prefix = `NB-${dateKey}-`;
+    const prefix = `ORD-${dateKey}-`;
 
     const baseOrder = {
       ...body,
@@ -358,7 +358,14 @@ export async function trackOrder(req, res) {
       });
     }
 
-    const normalizedRef = rawRef.startsWith('NB-') ? rawRef : `NB-${rawRef}`;
+    // Support new ORD- references, legacy NB- references, and prefix-less lookups
+    const candidateRefs = Array.from(
+      new Set(
+        rawRef.startsWith('ORD-') || rawRef.startsWith('NB-')
+          ? [rawRef]
+          : [rawRef, `ORD-${rawRef}`, `NB-${rawRef}`]
+      )
+    );
     const phoneTail = normalizePhoneTail(rawPhone);
 
     if (phoneTail.length < 7) {
@@ -368,10 +375,11 @@ export async function trackOrder(req, res) {
     }
 
     if (isSupabaseConfigured() && supabase) {
+      const orFilter = candidateRefs.map((ref) => `order_reference.ilike.${ref}`).join(',');
       const { data, error } = await supabase
         .from('orders')
         .select('*')
-        .or(`order_reference.ilike.${rawRef},order_reference.ilike.${normalizedRef}`)
+        .or(orFilter)
         .limit(5);
 
       if (error) throw error;
@@ -396,7 +404,7 @@ export async function trackOrder(req, res) {
     const db = getLocalDb();
     const matched = (db.orders || []).find((ord) => {
       const ordRef = String(ord.orderReference || '').trim().toUpperCase();
-      const refMatch = ordRef === rawRef || ordRef === normalizedRef;
+      const refMatch = candidateRefs.includes(ordRef);
       if (!refMatch) return false;
       const ordPhone = normalizePhoneTail(ord.phone);
       const ordWa = normalizePhoneTail(ord.whatsapp);

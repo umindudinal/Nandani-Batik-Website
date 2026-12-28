@@ -235,7 +235,7 @@ export async function shareSareePreview(req, res) {
 
 async function resolveNextSareeCode() {
   const dateKey = getColomboDateKey();
-  const prefix = `NB-${dateKey}-`;
+  const prefix = `NBS-${dateKey}-`;
 
   if (isSupabaseConfigured() && supabase) {
     const { data, error } = await supabase
@@ -258,7 +258,7 @@ async function resolveNextSareeCode() {
   return formatSequentialReference(prefix, nextSeq);
 }
 
-// Next Saree Code Preview (`NB-YYYYMMDD-001`)
+// Next Saree Code Preview (`NBS-YYYYMMDD-001`)
 export async function getNextSareeCode(req, res) {
   try {
     const code = await resolveNextSareeCode();

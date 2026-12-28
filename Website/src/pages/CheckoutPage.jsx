@@ -200,7 +200,7 @@ export default function CheckoutPage() {
       const y = parts.find((p) => p.type === 'year')?.value || '2026';
       const m = parts.find((p) => p.type === 'month')?.value || '01';
       const d = parts.find((p) => p.type === 'day')?.value || '01';
-      return `NB-${y}${m}${d}-001`;
+      return `ORD-${y}${m}${d}-001`;
     };
 
     const orderPayload = {
@@ -270,7 +270,7 @@ export default function CheckoutPage() {
         }
       }
 
-      // 2. Submit Order (Backend assigns sequential NB-YYYYMMDD-001 reference)
+      // 2. Submit Order (Backend assigns sequential ORD-YYYYMMDD-001 reference)
       const orderRes = await fetch(`${apiBase}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

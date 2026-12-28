@@ -1,5 +1,7 @@
 /**
- * Sequential date-based code helpers (`NB-YYYYMMDD-001`) shared by Orders and Sarees.
+ * Sequential date-based code helpers:
+ * - Orders: `ORD-YYYYMMDD-001`
+ * - Sarees (SKU): `NBS-YYYYMMDD-001`
  */
 export function getColomboDateKey(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {

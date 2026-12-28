@@ -102,7 +102,7 @@ function getPreviewNextSareeCode(existingSarees = []) {
     parts.find((p) => p.type === 'month')?.value || String(new Date().getMonth() + 1).padStart(2, '0');
   const d =
     parts.find((p) => p.type === 'day')?.value || String(new Date().getDate()).padStart(2, '0');
-  const prefix = `NB-${y}${m}${d}-`;
+  const prefix = `NBS-${y}${m}${d}-`;
 
   let maxSeq = 0;
   for (const s of existingSarees || []) {
@@ -579,7 +579,7 @@ export default function SareeModal({
                   disabled={Boolean(initialData)}
                   value={formData.id || ''}
                   onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                  placeholder="NB-20261226-001"
+                  placeholder="NBS-20261228-001"
                   className={`w-full text-xs p-2.5 border border-slate-200 rounded-lg font-mono focus:outline-none ${initialData
                     ? 'bg-slate-50 text-slate-500 cursor-not-allowed'
                     : 'bg-slate-50/70 text-slate-900'
